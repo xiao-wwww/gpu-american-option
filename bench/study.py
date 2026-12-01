@@ -142,8 +142,10 @@ class Runner:
         self.exe = (build / "crr_bench").resolve()
         self.rows = []
         self.run_id = 0
+        self.tag = phase
 
-    def run(self, stage, n, batch, methods, rounds, warm, reps, calibration=None, expected=None):
+    def run(self, stage, n, batch, methods, rounds, warm, reps, calibration=None, expected=None,
+            expected_reason="calibrated"):
         for k in range(rounds):
             # Cyclic Latin order, reversing alternate triplets across a longer study.
             ordered = list(methods[k % len(methods):] + methods[:k % len(methods)])
@@ -151,7 +153,7 @@ class Runner:
                 ordered.reverse()
             for method in ordered:
                 self.run_id += 1
-                run_id = self.phase + "-" + str(self.run_id)
+                run_id = self.tag + "-" + str(self.run_id)
                 cmd = [str(self.exe), method, str(n), str(batch), str(warm), str(reps)]
                 if method == "auto":
                     cmd.append(str(calibration or self.out / "calibration.csv"))
@@ -176,9 +178,11 @@ class Runner:
                     if not row.get("actual_method"):
                         row["actual_method"] = ROLL if int(row["fallback"]) else method
                     row.setdefault("selection_reason", "explicit")
-                    if method == "auto" and (row["actual_method"] != expected or not row["selection_reason"]):
+                    if method == "auto" and (row["actual_method"] != expected or
+                                             row["selection_reason"] != expected_reason):
                         (self.out / (run_id + "-failure.txt")).write_text(p.stdout)
-                        raise RuntimeError(f"auto selected {row['actual_method']} instead of {expected}: {run_id}")
+                        raise RuntimeError(f"{run_id}: auto selected {row['actual_method']}/{row['selection_reason']}, "
+                                           f"expected {expected}/{expected_reason}")
                     append_row(self.out / ("auto-samples.csv" if self.phase == "auto" else "samples.csv"), row)
                     self.rows.append(row)
         print(stage, n, batch, flush=True)
@@ -282,47 +286,114 @@ def finish(args):
     meta = json.loads((out/"session.json").read_text())
     if meta["profile"] != args.profile or fingerprint(runner.exe) != meta["fingerprint"]:
         raise RuntimeError("measurement profile or implementation fingerprint changed; recalibrate in a new directory")
-    if (out/"auto-samples.csv").exists():
-        raise ValueError("verification already produced samples; use --phase report to regenerate charts")
-    with (out/"validation-context.txt").open("w") as f:
-        print("UTC",now(),"commit",probe(["git","rev-parse","HEAD"]),file=f)
-        print("binary SHA256",hashlib.sha256(runner.exe.read_bytes()).hexdigest(),file=f)
+    progress_file = out/"validation-progress.json"
+    state = json.loads(progress_file.read_text()) if progress_file.exists() else {}
+    identity = [hashlib.sha256(runner.exe.read_bytes()).hexdigest(),
+                hashlib.sha256((out/"calibration.csv").read_bytes()).hexdigest()]
+    attempt = state.get("attempt",0)+1
+    archive = out/"verification-history"/f"before-{attempt}"
+    def preserve(names):
+        for name in names:
+            path = out/name
+            if path.exists():
+                archive.mkdir(parents=True,exist_ok=True)
+                path.rename(archive/name)
+    if state.get("identity") != identity:
+        preserve(["validation-context.txt","validation-progress.json","ctest.txt","convergence.csv",
+                  "convergence.log","auto-samples.csv","diagnostics"])
+        state = {"identity":identity}
+    state["attempt"] = attempt
+    runner.tag = f"auto-{attempt}"
+    def checkpoint():
+        temporary = progress_file.with_suffix(".tmp")
+        temporary.write_text(json.dumps(state,indent=2))
+        temporary.replace(progress_file)
+    dependencies = {
+        "ctest": [args.build/f for f in ("cpu_tests","gpu_tests","auto_tests","CTestTestfile.cmake")],
+        "convergence": [args.build/"crr_convergence"],
+        "auto": [runner.exe,out/"calibration.csv",Path(__file__)],
+        "diagnostics": [runner.exe,args.build/"gpu_tests",Path("bench/diagnostics.py")]
+    }
+    products = {
+        "ctest": ["ctest.txt"], "convergence": ["convergence.csv","convergence.log"],
+        "auto": ["auto-samples.csv"],
+        "diagnostics":["diagnostics/timing.csv","diagnostics/timing.md","diagnostics/timing-commands.txt",
+                       "diagnostics/sanitizer.txt","diagnostics/profile-archive.csv","diagnostics/limits.md"]
+    }
+    def hashes(paths):
+        return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None for p in paths}
+    def evidence(stage):
+        artifacts = {out/name for name in products[stage]}
+        if stage=="diagnostics" and (out/"diagnostics").exists():
+            artifacts.update(p for p in (out/"diagnostics").iterdir() if p.is_file())
+        return {"inputs":hashes(dependencies[stage]),"outputs":hashes(artifacts)}
+    def completed(stage):
+        current = evidence(stage)
+        return (all(current["inputs"].values()) and all(current["outputs"].values())
+                and current == state.get(stage))
+    def done(stage):
+        record = evidence(stage)
+        if not all(record["inputs"].values()) or not all(record["outputs"].values()):
+            raise RuntimeError(f"{stage} did not produce its required evidence")
+        state[stage] = record
+        checkpoint()
+    checkpoint()
+    with (out/"validation-context.txt").open("a") as f:
+        print("attempt",attempt,"UTC",now(),"commit",probe(["git","rev-parse","HEAD"]),file=f)
+        print("binary SHA256",identity[0],"table SHA256",identity[1],file=f)
     try:
-        ctest = subprocess.run(["ctest","--test-dir",str(args.build),"-V"],capture_output=True,text=True)
-        (out/"ctest.txt").write_text(clean(ctest.stdout + ctest.stderr))
-        ctest.check_returncode()
-        status(out,"CTest","passed","ctest --test-dir " + str(args.build) + " -V")
-        conv_cmd = [str((args.build/"crr_convergence").resolve()), "--gpu"]
-        if args.profile=="quick": conv_cmd.append("--quick")
-        conv = subprocess.run(conv_cmd,capture_output=True,text=True)
-        (out/"convergence.csv").write_text(conv.stdout)
-        (out/"convergence.log").write_text(clean(" ".join(conv_cmd)+"\n"+conv.stderr))
-        conv.check_returncode()
-        status(out,"convergence","passed","convergence.csv")
-        with (out/"calibration.csv").open() as stream:
-            stream.readline()
-            stream.readline()
-            selected = {(int(r["steps"]),int(r["batch"])):r["method"] for r in csv.DictReader(stream)}
-        times = groups(read_table(out/"samples.csv"),["steps","batch"])
-        def distance(shape):
-            _,t = recommend(times[tuple(map(str,shape))])
-            return abs(math.log(t[CPU]/min(t[ROLL],t[FUSED])))
-        boundary = min((shape for shape in selected if shape != TARGET),key=distance)
-        for n,b in (TARGET,boundary):
-            picked = selected[n,b]
-            # All three implementations at the same shape and in adjacent processes.
-            controls = (CPU, FUSED if picked==CPU else picked, "auto")
-            runner.run("auto-validation",n,b,controls,3,2,5,expected=picked)
-        runner.run("auto-missing",256,1,("auto",),1,1,2,calibration=out/"missing-table.csv",expected=CPU)
-        runner.run("auto-outside",255,3,("auto",),1,1,2,expected=CPU)
-        status(out,"auto","passed","auto-samples.csv")
-        subprocess.run([sys.executable,"bench/diagnostics.py",args.profile,
-                        str(args.build),str(out)],check=True)
+        if not completed("ctest"):
+            preserve(["ctest.txt"])
+            ctest = subprocess.run(["ctest","--test-dir",str(args.build),"-V"],capture_output=True,text=True)
+            (out/"ctest.txt").write_text(clean(ctest.stdout + ctest.stderr))
+            ctest.check_returncode()
+            status(out,"CTest","passed","ctest --test-dir " + str(args.build) + " -V")
+            done("ctest")
+        if not completed("convergence"):
+            preserve(["convergence.csv","convergence.log"])
+            conv_cmd = [str((args.build/"crr_convergence").resolve()), "--gpu"]
+            if args.profile=="quick": conv_cmd.append("--quick")
+            conv = subprocess.run(conv_cmd,capture_output=True,text=True)
+            (out/"convergence.csv").write_text(conv.stdout)
+            (out/"convergence.log").write_text(clean(" ".join(conv_cmd)+"\n"+conv.stderr))
+            conv.check_returncode()
+            status(out,"convergence","passed","convergence.csv")
+            done("convergence")
+        if not completed("auto"):
+            preserve(["auto-samples.csv"])
+            verify_auto(args,runner)
+            status(out,"auto","passed","auto-samples.csv")
+            done("auto")
+        if not completed("diagnostics"):
+            preserve(["diagnostics"])
+            subprocess.run([sys.executable,"bench/diagnostics.py",args.profile,
+                            str(args.build),str(out)],check=True)
+            done("diagnostics")
     except Exception as e:
         status(out,"verification","failed",str(e))
         raise
     finally:
         summarize(out)
+
+
+def verify_auto(args,runner):
+    out=args.output
+    with (out/"calibration.csv").open() as stream:
+        stream.readline()
+        stream.readline()
+        selected = {(int(r["steps"]),int(r["batch"])):r["method"] for r in csv.DictReader(stream)}
+    times = groups(read_table(out/"samples.csv"),["steps","batch"])
+    def distance(shape):
+        _,t = recommend(times[tuple(map(str,shape))])
+        return abs(math.log(t[CPU]/min(t[ROLL],t[FUSED])))
+    boundary = min((shape for shape in selected if shape != TARGET),key=distance)
+    for n,b in (TARGET,boundary):
+        picked = selected[n,b]
+        controls = (CPU, FUSED if picked==CPU else picked, "auto")
+        runner.run("auto-validation",n,b,controls,3,2,5,expected=picked)
+    runner.run("auto-missing",256,1,("auto",),1,1,2,calibration=out/"missing-table.csv",
+               expected=CPU,expected_reason="missing-calibration")
+    runner.run("auto-outside",255,3,("auto",),1,1,2,expected=CPU,expected_reason="unmeasured-shape")
 
 
 if __name__ == "__main__":
@@ -332,8 +403,35 @@ if __name__ == "__main__":
     parser.add_argument("output",type=Path)
     parser.add_argument("--phase",choices=["all","measure","finish","report"],default="all")
     args=parser.parse_args()
-    if args.phase in ("all","measure"): measure(args)
-    if args.phase in ("all","finish"): finish(args)
-    if args.phase in ("all","finish","report"):
-        from study_report import render
-        render(args.output)
+    if args.phase in ("all","measure") and args.output.exists() and any(args.output.iterdir()):
+        parser.error("previous results present; choose a new measurement directory")
+    active = args.phase
+    try:
+        if args.phase in ("all","measure"):
+            active = "measure"
+            measure(args)
+        if args.phase in ("all","finish"):
+            active = "finish"
+            finish(args)
+        if args.phase in ("all","finish","report"):
+            active = "report"
+            from study_report import render
+            render(args.output)
+    except (Exception,KeyboardInterrupt) as exc:
+        args.output.mkdir(exist_ok=True,parents=True)
+        detail=clean(str(exc)) or type(exc).__name__
+        status(args.output,active,"failed",detail)
+        report=args.output/"REPORT.md"
+        if report.exists():
+            stamp=now().replace(":","-")
+            report.rename(args.output/f"REPORT-before-failure-{stamp}.md")
+        rows=[]
+        for file in ("samples.csv","auto-samples.csv"):
+            if (args.output/file).is_file():
+                with (args.output/file).open(encoding="utf-8",errors="replace") as stream:
+                    count=max(0,sum(1 for _ in stream)-1)
+                rows.append(f"- [{file}]({file}) 已写入 {count} 行数据")
+        report.write_text(f"# 实验未完成\n\n失败阶段 `{active}`，{detail}。\n\n"
+                          f"执行命令 `{clean(' '.join(sys.argv))}`。退出状态为失败。\n\n"
+                          +"\n".join(rows)+"\n\n[阶段状态](status.csv)\n",encoding="utf-8")
+        raise
