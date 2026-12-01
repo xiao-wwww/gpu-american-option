@@ -1,5 +1,6 @@
 #include "crr.hpp"
 #include "crr_identity.hpp"
+#include "crr_auto.hpp"
 #ifdef CRR_ENABLE_CUDA
 #include "crr_gpu.hpp"
 #endif
@@ -47,9 +48,23 @@ struct Run {
     std::size_t shared_bytes = 0, shared_limit_bytes = 0;
     bool fallback = false;
     double host_window_ms = 0, raw_window_ms = 0;
+    std::string actual_method, selection_reason;
 };
 
-Run price(const std::string& method, const std::vector<crr::Option>& options, int steps, bool probe) {
+Run priced_result(crr::GpuResult result, crr::GpuClockTrace trace,
+                  std::string actual, std::string reason) {
+    return {std::move(result.prices), result.device_ms, result.workspace_bytes, result.allocated_bytes,
+            result.fused_levels, result.threads_per_block, result.active_blocks_per_sm, result.shared_bytes,
+            result.shared_limit_bytes, result.fallback, trace.host_window_ms, trace.raw_window_ms,
+            std::move(actual),std::move(reason)};
+}
+
+Run price(const std::string& method, const std::vector<crr::Option>& options, int steps, bool probe,
+          const std::string& calibration) {
+    if (method == "auto") {
+        auto run = crr::price_auto(options,steps,calibration);
+        return priced_result(std::move(run.result),{},std::move(run.actual_method),std::move(run.selection_reason));
+    }
 #ifdef CRR_ENABLE_CUDA
     if (method.rfind("gpu-", 0) == 0) {
         using M = crr::GpuMethod;
@@ -62,10 +77,8 @@ Run price(const std::string& method, const std::vector<crr::Option>& options, in
         if (entry == std::end(methods)) throw std::invalid_argument("unknown method: " + method);
         crr::GpuClockTrace trace;
         auto result = crr::gpu(options, steps, entry->second, probe ? &trace : nullptr);
-        return {std::move(result.prices), result.device_ms, result.workspace_bytes,
-                result.allocated_bytes, result.fused_levels, result.threads_per_block,
-                result.active_blocks_per_sm, result.shared_bytes, result.shared_limit_bytes, result.fallback,
-                trace.host_window_ms, trace.raw_window_ms};
+        const char* actual = result.fallback ? "gpu-rolling" : method.c_str();
+        return priced_result(std::move(result),trace,actual,"explicit");
     }
 #endif
     if (method != "cpu-full" && method != "cpu-rolling")
@@ -73,6 +86,8 @@ Run price(const std::string& method, const std::vector<crr::Option>& options, in
     const bool full = method == "cpu-full";
     const std::uint64_t n = steps;
     Run run;
+    run.actual_method = method;
+    run.selection_reason = "explicit";
     run.workspace = sizeof(double) * (2*n + 1 + (full ? (n+1)*(n+2)/2 : n+1));
     run.prices.reserve(options.size());
     for (const auto& option : options)
@@ -87,9 +102,12 @@ int main(int argc, char** argv) try {
         return 0;
     }
     const bool probe = argc == 7 && std::string_view(argv[6]) == "--clock-probe";
-    if (argc != 6 && !probe) throw std::invalid_argument(
-        "usage: crr_bench METHOD STEPS BATCH WARMUPS REPETITIONS [--clock-probe]");
+    const bool auto_file = argc == 7 && std::string_view(argv[1]) == "auto" && !probe;
+    if (argc != 6 && !probe && !auto_file) throw std::invalid_argument(
+        "usage: crr_bench METHOD STEPS BATCH WARMUPS REPETITIONS [CALIBRATION_FILE or --clock-probe]");
     const std::string method = argv[1];
+    if (probe && method.rfind("gpu-",0) != 0) throw std::invalid_argument("probe requires explicit GPU method");
+    const std::string calibration = auto_file ? argv[6] : "";
     const int steps = positive(argv[2]), batch = positive(argv[3]);
     const int warmups = positive(argv[4]), reps = positive(argv[5]);
     const auto options = portfolio(batch);
@@ -98,12 +116,12 @@ int main(int argc, char** argv) try {
 
     std::cout << "method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,"
                  "workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,"
-                 "active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback";
+                 "active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback,actual_method,selection_reason";
     if (probe) std::cout << ",host_event_window_ms,raw_event_window_ms";
     std::cout << '\n' << std::setprecision(17);
     for (int i = -warmups; i < reps; ++i) {
         const auto start = std::chrono::steady_clock::now();
-        auto run = price(method, options, steps, probe);
+        auto run = price(method, options, steps, probe, calibration);
         const auto stop = std::chrono::steady_clock::now();
         const double ms = std::chrono::duration<double,std::milli>(stop-start).count();
         if (run.prices.size() != reference.size()) throw std::runtime_error("wrong batch size");
@@ -116,10 +134,11 @@ int main(int argc, char** argv) try {
         if (i >= 0 || error > 1e-8) {
             std::cout << method << ',' << steps << ',' << batch << ',' << warmups << ','
                       << i+1 << ',' << ms << ',' << batch*1000.0/ms << ',';
-            if (method.rfind("gpu-",0) == 0) std::cout << run.device_ms;
+            if (run.actual_method.rfind("gpu-",0) == 0) std::cout << run.device_ms;
             std::cout << ',' << run.workspace << ',' << run.allocated << ',' << error
                       << ',' << run.fused_levels << ',' << run.threads_per_block << ',' << run.active_blocks_per_sm
-                      << ',' << run.shared_bytes << ',' << run.shared_limit_bytes << ',' << run.fallback;
+                      << ',' << run.shared_bytes << ',' << run.shared_limit_bytes << ',' << run.fallback
+                      << ',' << run.actual_method << ',' << run.selection_reason;
             if (probe) std::cout << ',' << run.host_window_ms << ',' << run.raw_window_ms;
             std::cout << '\n';
         }
