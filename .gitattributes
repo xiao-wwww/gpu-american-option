@@ -1,4 +1,13 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.patch text eol=lf
+bench/legacy-auto-probe.patch whitespace=-blank-at-eol
 SHA256SUMS text eol=lf
+# Validation checkpoints hash the original bytes, including CSV record endings.
+results/repro-*/** -text whitespace=cr-at-eol
+results/auto-*/** -text whitespace=cr-at-eol
+results/delivery/** -text whitespace=cr-at-eol
+results/pr-review/*.txt -text
+results/pr-review/probes/*.csv -text
+# Preserve the vendor's verbatim diagnostic separators and their trailing spaces.
+results/repro-*/diagnostics/sanitizer.txt whitespace=-blank-at-eol,cr-at-eol

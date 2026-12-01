@@ -1,0 +1,40 @@
+build-delivery-cpu/crr_convergence --quick
+python3 -m unittest discover -s tests -v
+test_both_published_paths_must_win (test_auto_policy.Admission) ... ok
+test_explicit_gpu_wins_but_published_auto_loses (test_auto_policy.Admission) ... ok
+test_final_is_evaluated_without_editing_the_frozen_decision (test_auto_policy.Admission) ... ok
+test_incomplete_processes_block_acceptance (test_auto_policy.Admission) ... ok
+test_invalid_raw_sample_blocks_acceptance (test_auto_policy.Admission) ... ok
+test_no_data_is_unmeasured (test_auto_policy.Admission) ... ok
+test_pooled_median_and_nearest_rank_tail (test_auto_policy.Admission) ... ok
+test_rejected_gpu_is_remeasured_as_cpu_control (test_auto_policy.Admission) ... ok
+test_failed_command_propagates_through_offline_cli (test_auto_policy.Report) ... ok
+test_fresh_revision_keeps_history_and_excludes_prior_gpu_failure (test_auto_policy.Report) ... ok
+test_gpu_cannot_reappear_after_revocation (test_auto_policy.Report) ... ok
+test_init_and_cold_call_are_paired_before_aggregation (test_auto_policy.Report) ... ok
+test_missing_or_slower_final_does_not_pass (test_auto_policy.Report) ... ok
+test_offline_report_and_exact_process_sample_counts (test_auto_policy.Report) ... ok
+test_process_reuse_between_stages_or_revisions (test_auto_policy.Report) ... ok
+test_comparison_requires_actual_paired_rounds (test_auto_summary.OverallReport) ... ok
+test_offline_reports_counterexamples_and_real_sample_counts (test_auto_summary.OverallReport) ... ok
+test_release_must_match_frozen_table (test_auto_summary.OverallReport) ... ok
+test_family_requires_device_architecture_evidence (test_external_review.ExternalReview) ... ok
+test_linux_power_records_policy_and_unknown_fields (test_external_review.ExternalReview) ... ok
+test_peak_joins_fresh_completed_pid_on_one_gpu (test_external_review.ExternalReview) ... ok
+test_peak_persists_preflight_failure_and_limit (test_external_review.ExternalReview) ... ok
+test_plan_and_empty_sandbox (test_external_review.ExternalReview) ... ok
+test_release_matches_recorded_freeze_and_fresh_input (test_external_review.ExternalReview) ... ok
+test_release_rehashes_explicit_samples_after_admission (test_external_review.ExternalReview) ... ok
+test_release_rejects_two_identically_modified_tables (test_external_review.ExternalReview) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.275s
+
+OK
+limited inventory unavailable
+python3 tests/check_calibration_identity.py
+README.md: calibrated-cpu
+bench/auto_policy.py: stale-calibration
+include/crr_workload.hpp: stale-calibration
+bench/benchmark.cpp: stale-calibration
+src/auto.cpp: stale-calibration

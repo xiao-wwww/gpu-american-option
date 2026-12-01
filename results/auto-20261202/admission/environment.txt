@@ -1,0 +1,24 @@
+UTC start 2026-12-01T16:46:43.938+00:00
+Command bench/auto_study.py full build-auto-v2 results/repro-20261201/samples.csv results/auto-20261202/admission
+Source commit ccf0276486da80202f1bd4b66ef6664567628098
+Binary SHA256 53fbe3eac16e4b1fcd2836cf3fcd29f16ca28e34d713256c38d2a43582c8ee3d
+CMake CMAKE_BUILD_TYPE:STRING=Release
+CMake CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=120
+CMake CMAKE_CUDA_FLAGS:STRING=-lineinfo
+CMake CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMake CMAKE_CXX_FLAGS:STRING=
+CMake CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+auto_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+cpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_auto.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_bench.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_convergence.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_gpu.dir CUDA_FLAGS = -lineinfo -O3 -DNDEBUG -std=c++17 "--generate-code=arch=compute_120,code=[compute_120,sm_120]"
+crr_identity.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+gpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+selector_device_test.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+Kernel Linux 6.6.87.2-microsoft-standard-WSL2
+GPU NVIDIA GeForce RTX 5060 Laptop GPU, 621.14, 8151 MiB
+Power source Online
+Power scheme 电源方案 GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)

@@ -1,0 +1,10 @@
+{
+  "profile": "full",
+  "start_utc": "2026-12-01T14:34:56.952+00:00",
+  "power_start": "Online\n电源方案 GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)",
+  "fingerprint": "crr-v1|engine=8016fd7a88a8c81e6479a8cf177f97f3e4a03ced493377632904b20d7abb958e|config=Release|host=x86_64|6.6.87.2-microsoft-standard-WSL2| AMD Ryzen 9 8940HX with Radeon Graphics|gpu=NVIDIA GeForce RTX 5060 Laptop GPU|cc=12.0|sm=26|shared=101376|vram=8518369280|runtime=12090|driver_api=13050|driver=621.14",
+  "binary_sha256": "557c83f85e6fa5859e7251bd0b439f7e7c2ee4234dc2fa46b916aa5959ae5ce6",
+  "end_utc": "2026-12-01T14:38:34.343+00:00",
+  "power_end": "Online\n电源方案 GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)",
+  "last_fused_step": 6335
+}

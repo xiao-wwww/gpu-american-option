@@ -1,0 +1,19 @@
+name: CPU build and tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Configure CPU-only Release
+        run: cmake -S . -B build-ci -DCMAKE_BUILD_TYPE=Release -DCRR_ENABLE_CUDA=OFF
+      - run: cmake --build build-ci --parallel 2
+      - name: CPU pricing, auto fallback and convergence
+        run: |
+          ctest --test-dir build-ci --output-on-failure
+          python3 demo/run.py build-ci
+          build-ci/crr_convergence --quick > build-ci/convergence.csv
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 tests/check_calibration_identity.py

@@ -1,0 +1,20 @@
+MATCH fusion-layers-20261201T140747Z/raw-ncu.log
+MATCH fusion-sanitizer/memcheck.txt
+MATCH fusion-sanitizer/racecheck.txt
+MATCH fusion-sanitizer/synccheck.txt
+MATCH gpu-rolling-n1024-b1024-20261201T134512Z/capture.log
+MATCH gpu-rolling-n1024-b1024-20261201T134512Z/report.nsys-rep
+MATCH gpu-rolling-n1024-b1024-20261201T134512Z/report.sqlite
+MATCH gpu-rolling-n1024-b1024-20261201T141328Z/capture.log
+MATCH gpu-rolling-n1024-b1024-20261201T141328Z/report.nsys-rep
+MATCH gpu-rolling-n1024-b1024-20261201T141328Z/report.sqlite
+MATCH gpu-rolling-n1024-b64-20261201T134209Z/capture.log
+MATCH gpu-rolling-n1024-b64-20261201T134209Z/report.nsys-rep
+MATCH gpu-rolling-n1024-b64-20261201T134209Z/report.sqlite
+MATCH gpu-values256-n1024-b1024-20261201T141333Z/capture.log
+MATCH gpu-values256-n1024-b1024-20261201T141333Z/report.nsys-rep
+MATCH gpu-values256-n1024-b1024-20261201T141333Z/report.sqlite
+MATCH smoke/report.nsys-rep
+MATCH smoke/report.sqlite
+matched=18/18 verified_bytes=2836071
+backup_copy=unverified

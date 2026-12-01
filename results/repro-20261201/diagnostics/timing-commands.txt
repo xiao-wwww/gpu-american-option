@@ -1,0 +1,8 @@
+./build-study/crr_bench gpu-rolling 1024 1024 2 9 --clock-probe
+./build-study/crr_bench gpu-values256 1024 1024 2 9 --clock-probe
+./build-study/crr_bench gpu-rolling 1024 1024 2 9 --clock-probe
+./build-study/crr_bench gpu-values256 1024 1024 2 9 --clock-probe
+./build-study/crr_bench gpu-rolling 1024 1024 2 9 --clock-probe
+./build-study/crr_bench gpu-values256 1024 1024 2 9 --clock-probe
+./build-study/crr_bench gpu-rolling 1024 1024 2 9 --clock-probe
+./build-study/crr_bench gpu-values256 1024 1024 2 9 --clock-probe

@@ -1,0 +1,8 @@
++ .local/toolchain/fusion/nsight-compute-2026.4.0/opt/nvidia/nsight-compute/2026.4.0/ncu --kernel-name-base function -k rollback --launch-skip 1024 --launch-count 1 --clock-control none --cache-control none --section ComputeWorkloadAnalysis --section MemoryWorkloadAnalysis --section InstructionStats --section Occupancy --section SchedulerStats --section WarpStateStats --section SourceCounters --export .local/profiles/fusion-layers-20261201T140747Z/width-1024 build-gpu/crr_bench gpu-rolling 1024 1024 1 1
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 367 (<repo>/build-gpu/crr_bench)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,workspace_bytes,device_allocated_bytes,max_abs_error
+gpu-rolling,1024,1024,1,1,345.25659200000001,2965.9100614652421,338.73944091796875,33579008,33628160,1.5987211554602254e-14
+==PROF== Disconnected from process 367

@@ -1,0 +1,53 @@
+{
+  "identity": [
+    "02e4efc6e36717e216c5d7e3a5961080d471b5d4d173d7749b2d4649f9080fbc",
+    "ed98c2d84f642261fecee116b49272cd342dff8eb6fb75566ee6275347f2153b"
+  ],
+  "attempt": 1,
+  "ctest": {
+    "inputs": {
+      "cpu_tests": "9d46da34b9db737192aea7e3312423e13f1958b71382ce1266927043f26a4343",
+      "gpu_tests": "76ffb4ec7e6a905a3ee33967e4091b562d2f5ef5ef5ec5a31076e74e9959731a",
+      "auto_tests": "9650f0fc35e964064e04b134e8be9c6337f9e9049eeea28d34e3d52a9a2762b6",
+      "CTestTestfile.cmake": "45a2c99c4b3e5c47e3a8984e17e05054034b171de3f2fd9fe0aa174fec3b3486"
+    },
+    "outputs": {
+      "ctest.txt": "f2ff0fd01b08c499b7ad9615e2f93b703870264a3991ae07509ed6cc78b2e90f"
+    }
+  },
+  "convergence": {
+    "inputs": {
+      "crr_convergence": "6917fa56ad9ccaf8b1fd3024da21cbadba2ba45a89108d4cafc41200c8520b7e"
+    },
+    "outputs": {
+      "convergence.csv": "84788a54d6ff7689f703d74fb8c3eb9b30117e01ded326539394306a53c9b7af",
+      "convergence.log": "71f61c7fd596022a70d60e7287080fc2f78b449a553a1ba1b473d3763ce41c7a"
+    }
+  },
+  "auto": {
+    "inputs": {
+      "crr_bench": "02e4efc6e36717e216c5d7e3a5961080d471b5d4d173d7749b2d4649f9080fbc",
+      "calibration.csv": "ed98c2d84f642261fecee116b49272cd342dff8eb6fb75566ee6275347f2153b",
+      "study.py": "26df0f79cdb20d87ad5629dff26959edaf5a089499fbea5dee521087549c3fef"
+    },
+    "outputs": {
+      "auto-samples.csv": "a90eccd994c9f70d91a88bc0af1d06b112bb04ec16db5c728291d92afe7f7d90"
+    }
+  },
+  "diagnostics": {
+    "inputs": {
+      "crr_bench": "02e4efc6e36717e216c5d7e3a5961080d471b5d4d173d7749b2d4649f9080fbc",
+      "gpu_tests": "76ffb4ec7e6a905a3ee33967e4091b562d2f5ef5ef5ec5a31076e74e9959731a",
+      "diagnostics.py": "59a671fa70488a6eb17657ec481c12594dbda5438f2d10b055770ed30f62c266"
+    },
+    "outputs": {
+      "timing.md": "492c33167331d4b365a54f5f83a24fa3b6284d045e082210c2bbc4ee75c9a2e5",
+      "timing.csv": "3484496fd9ac70250ab81a97fb2dd9b03a3306a51855b72c4e06a8efa756a8d7",
+      "limits.md": "9bfdb789cecfea99297ba63822ab95658bf3d4866244085eb288219ad9eebd3c",
+      "timing-commands.txt": "3d2c527e846c2d5c2a52eb7029cf8c07ccc2cc69f308e940688fcbd04e0312cd",
+      "sanitizer.txt": "741591e7350d181282297c3a45f29f4d00eaedca703a415c5eab72ba777404f4",
+      "profile-archive.csv": "3107b061243277255195755f9f69bee5f34f74cbe981e9643e586f2a1d592b1c",
+      "process-memory.csv": "04aa25f3175281b8e654de72d1f2b7caf2307bba4c3e22860f33d1133acc2dc7"
+    }
+  }
+}

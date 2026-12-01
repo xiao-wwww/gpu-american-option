@@ -1,0 +1,19 @@
+utc,round,scenario,method,command,exit_code
+2026-12-01T16:42:04.933+00:00,1,gpu,auto,./build-auto-v1-probe/crr_bench auto 256 256 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:05.165+00:00,1,cpu,auto,./build-auto-v1-probe/crr_bench auto 256 32 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:05.261+00:00,1,missing,auto,./build-auto-v1-probe/crr_bench auto 256 64 2 5 results/auto-20261202/v1-probe/missing.csv,0
+2026-12-01T16:42:05.511+00:00,1,stale,auto,./build-auto-v1-probe/crr_bench auto 256 256 2 5 results/auto-20261202/v1-probe/stale.csv,0
+2026-12-01T16:42:05.789+00:00,1,unmeasured,auto,./build-auto-v1-probe/crr_bench auto 255 3 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:06.198+00:00,1,edge,auto,./build-auto-v1-probe/crr_bench auto 256 64 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:06.725+00:00,2,gpu,auto,./build-auto-v1-probe/crr_bench auto 256 256 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:06.953+00:00,2,cpu,auto,./build-auto-v1-probe/crr_bench auto 256 32 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:07.052+00:00,2,missing,auto,./build-auto-v1-probe/crr_bench auto 256 64 2 5 results/auto-20261202/v1-probe/missing.csv,0
+2026-12-01T16:42:07.306+00:00,2,stale,auto,./build-auto-v1-probe/crr_bench auto 256 256 2 5 results/auto-20261202/v1-probe/stale.csv,0
+2026-12-01T16:42:07.533+00:00,2,unmeasured,auto,./build-auto-v1-probe/crr_bench auto 255 3 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:07.957+00:00,2,edge,auto,./build-auto-v1-probe/crr_bench auto 256 64 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:08.375+00:00,3,gpu,auto,./build-auto-v1-probe/crr_bench auto 256 256 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:08.593+00:00,3,cpu,auto,./build-auto-v1-probe/crr_bench auto 256 32 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:08.691+00:00,3,missing,auto,./build-auto-v1-probe/crr_bench auto 256 64 2 5 results/auto-20261202/v1-probe/missing.csv,0
+2026-12-01T16:42:08.986+00:00,3,stale,auto,./build-auto-v1-probe/crr_bench auto 256 256 2 5 results/auto-20261202/v1-probe/stale.csv,0
+2026-12-01T16:42:09.240+00:00,3,unmeasured,auto,./build-auto-v1-probe/crr_bench auto 255 3 2 5 results/repro-20261201/calibration.csv,0
+2026-12-01T16:42:09.686+00:00,3,edge,auto,./build-auto-v1-probe/crr_bench auto 256 64 2 5 results/repro-20261201/calibration.csv,0

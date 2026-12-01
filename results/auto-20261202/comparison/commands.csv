@@ -1,0 +1,49 @@
+utc,run_id,command,exit_code
+2026-12-01T16:55:10.213+00:00,compare-256-64-1-cpu,./build-auto-v2/crr_bench cpu-rolling 256 64 2 7,0
+2026-12-01T16:55:10.639+00:00,compare-256-64-1-v1,./build-study/crr_bench auto 256 64 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:10.752+00:00,compare-256-64-1-v2,./build-auto-v2/crr_bench auto 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:10.847+00:00,compare-256-64-1-context,./build-auto-v2/crr_bench auto-reuse 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:11.566+00:00,compare-256-64-2-v1,./build-study/crr_bench auto 256 64 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:11.682+00:00,compare-256-64-2-v2,./build-auto-v2/crr_bench auto 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:11.779+00:00,compare-256-64-2-context,./build-auto-v2/crr_bench auto-reuse 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:11.871+00:00,compare-256-64-2-cpu,./build-auto-v2/crr_bench cpu-rolling 256 64 2 7,0
+2026-12-01T16:55:12.299+00:00,compare-256-64-3-v2,./build-auto-v2/crr_bench auto 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:12.393+00:00,compare-256-64-3-context,./build-auto-v2/crr_bench auto-reuse 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:12.484+00:00,compare-256-64-3-cpu,./build-auto-v2/crr_bench cpu-rolling 256 64 2 7,0
+2026-12-01T16:55:12.891+00:00,compare-256-64-3-v1,./build-study/crr_bench auto 256 64 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:13.305+00:00,compare-256-64-4-context,./build-auto-v2/crr_bench auto-reuse 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:13.396+00:00,compare-256-64-4-cpu,./build-auto-v2/crr_bench cpu-rolling 256 64 2 7,0
+2026-12-01T16:55:13.832+00:00,compare-256-64-4-v1,./build-study/crr_bench auto 256 64 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:13.947+00:00,compare-256-64-4-v2,./build-auto-v2/crr_bench auto 256 64 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:16.406+00:00,compare-1024-1024-1-cpu,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 7,0
+2026-12-01T16:55:17.375+00:00,compare-1024-1024-1-v1,./build-study/crr_bench auto 1024 1024 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:18.297+00:00,compare-1024-1024-1-v2,./build-auto-v2/crr_bench auto 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:19.194+00:00,compare-1024-1024-1-context,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:20.435+00:00,compare-1024-1024-2-v1,./build-study/crr_bench auto 1024 1024 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:21.345+00:00,compare-1024-1024-2-v2,./build-auto-v2/crr_bench auto 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:22.250+00:00,compare-1024-1024-2-context,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:24.333+00:00,compare-1024-1024-2-cpu,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 7,0
+2026-12-01T16:55:25.627+00:00,compare-1024-1024-3-v2,./build-auto-v2/crr_bench auto 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:26.569+00:00,compare-1024-1024-3-context,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:28.692+00:00,compare-1024-1024-3-cpu,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 7,0
+2026-12-01T16:55:29.667+00:00,compare-1024-1024-3-v1,./build-study/crr_bench auto 1024 1024 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:30.881+00:00,compare-1024-1024-4-context,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:32.947+00:00,compare-1024-1024-4-cpu,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 7,0
+2026-12-01T16:55:33.876+00:00,compare-1024-1024-4-v1,./build-study/crr_bench auto 1024 1024 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:34.786+00:00,compare-1024-1024-4-v2,./build-auto-v2/crr_bench auto 1024 1024 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:35.201+00:00,compare-256-32-1-cpu,./build-auto-v2/crr_bench cpu-rolling 256 32 2 7,0
+2026-12-01T16:55:35.420+00:00,compare-256-32-1-v1,./build-study/crr_bench auto 256 32 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:35.538+00:00,compare-256-32-1-v2,./build-auto-v2/crr_bench auto 256 32 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:33.961+00:00,compare-256-32-1-context,./build-auto-v2/crr_bench auto-reuse 256 32 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:34.544+00:00,compare-256-32-2-v1,./build-study/crr_bench auto 256 32 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:34.654+00:00,compare-256-32-2-v2,./build-auto-v2/crr_bench auto 256 32 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:34.744+00:00,compare-256-32-2-context,./build-auto-v2/crr_bench auto-reuse 256 32 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:34.840+00:00,compare-256-32-2-cpu,./build-auto-v2/crr_bench cpu-rolling 256 32 2 7,0
+2026-12-01T16:55:35.292+00:00,compare-256-32-3-v2,./build-auto-v2/crr_bench auto 256 32 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:35.385+00:00,compare-256-32-3-context,./build-auto-v2/crr_bench auto-reuse 256 32 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:35.479+00:00,compare-256-32-3-cpu,./build-auto-v2/crr_bench cpu-rolling 256 32 2 7,0
+2026-12-01T16:55:35.706+00:00,compare-256-32-3-v1,./build-study/crr_bench auto 256 32 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:36.122+00:00,compare-256-32-4-context,./build-auto-v2/crr_bench auto-reuse 256 32 2 7 results/auto-20261202/admission/calibration.csv,0
+2026-12-01T16:55:36.211+00:00,compare-256-32-4-cpu,./build-auto-v2/crr_bench cpu-rolling 256 32 2 7,0
+2026-12-01T16:55:36.445+00:00,compare-256-32-4-v1,./build-study/crr_bench auto 256 32 2 7 results/repro-20261201/calibration.csv,0
+2026-12-01T16:55:36.559+00:00,compare-256-32-4-v2,./build-auto-v2/crr_bench auto 256 32 2 7 results/auto-20261202/admission/calibration.csv,0

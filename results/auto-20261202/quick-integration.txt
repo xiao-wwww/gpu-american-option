@@ -1,0 +1,32 @@
+target 1024 1024
+coarse 256 1
+coarse 256 64
+coarse 1024 1
+coarse 1024 64
+full-tree-check 256 1
+revision-1 selection 256 64 cpu-rolling cpu-control
+revision-1 selection 1024 1024 gpu-values256 accepted
+revision-1 selection 256 1 cpu-rolling cpu-control
+revision-1 final 256 64 cpu-rolling cpu-control
+revision-1 final 1024 1024 gpu-values256 accepted
+revision-1 final 256 1 cpu-rolling cpu-control
+auto-validation 1024 1024
+auto-validation 256 64
+auto-missing 256 1
+auto-outside 255 3
+N=256 · 实测范围均为 CPU 较快，未观测交界 · 近似平手、样本不足或跨轮不一致的 batch: 1, 64
+N=1024 · 1–64 (CPU→GPU) · 近似平手、样本不足或跨轮不一致的 batch: 1, 64
+exit=0: python3 bench/study.py quick build-auto-v2 build-auto-v2/quick-integrated
+utc,item,status,detail
+2026-12-01T16:55:58.733+00:00,explicit matrix,passed,5 measured shapes
+2026-12-01T16:55:59.786+00:00,full-tree safety,passed,"(256,1) measured. Other estimates and decisions in full-tree-plan.csv"
+2026-12-01T16:56:00.054+00:00,nomination,passed,5 explicit cells for independent admission
+2026-12-01T16:56:01.690+00:00,CTest,passed,ctest --test-dir build-auto-v2 -V
+2026-12-01T16:56:02.041+00:00,convergence,passed,convergence.csv
+2026-12-01T16:56:42.444+00:00,auto,passed,auto-samples.csv
+2026-12-01T16:56:44.762+00:00,timing probe,passed,18 independent diagnostic samples; historical cause unresolved
+2026-12-01T16:56:44.853+00:00,memcheck,skipped,quick profile
+2026-12-01T16:56:44.858+00:00,racecheck,skipped,quick profile
+2026-12-01T16:56:44.896+00:00,synccheck,skipped,quick profile
+2026-12-01T16:56:45.184+00:00,second GPU architecture,external,only current device measured; independent recalibration required
+2026-12-01T16:56:45.189+00:00,process VRAM peak,limited,instantaneous snapshots cannot establish a process peak

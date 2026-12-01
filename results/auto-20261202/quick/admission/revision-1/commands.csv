@@ -1,0 +1,41 @@
+run_id,start_utc,end_utc,command,exit_code
+debcf3e8d235-revision-1-selection-256-64-1-cpu-rolling,2026-12-01T16:56:04.929+00:00,2026-12-01T16:56:05.125+00:00,./build-auto-v2/crr_bench cpu-rolling 256 64 2 3,0
+debcf3e8d235-revision-1-selection-256-64-1-auto,2026-12-01T16:56:05.151+00:00,2026-12-01T16:56:05.199+00:00,./build-auto-v2/crr_bench auto 256 64 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-256-64-1-auto-reuse,2026-12-01T16:56:05.228+00:00,2026-12-01T16:56:05.428+00:00,./build-auto-v2/crr_bench auto-reuse 256 64 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-256-64-2-cpu-rolling,2026-12-01T16:56:05.458+00:00,2026-12-01T16:56:05.703+00:00,./build-auto-v2/crr_bench cpu-rolling 256 64 2 3,0
+debcf3e8d235-revision-1-selection-256-64-2-auto-reuse,2026-12-01T16:56:05.735+00:00,2026-12-01T16:56:05.782+00:00,./build-auto-v2/crr_bench auto-reuse 256 64 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-256-64-2-auto,2026-12-01T16:56:05.815+00:00,2026-12-01T16:56:06.040+00:00,./build-auto-v2/crr_bench auto 256 64 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-1024-1024-1-cpu-rolling,2026-12-01T16:56:06.078+00:00,2026-12-01T16:56:06.189+00:00,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 3,0
+debcf3e8d235-revision-1-selection-1024-1024-1-auto,2026-12-01T16:56:06.220+00:00,2026-12-01T16:56:06.989+00:00,./build-auto-v2/crr_bench auto 1024 1024 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-1024-1024-1-auto-reuse,2026-12-01T16:56:07.021+00:00,2026-12-01T16:56:07.719+00:00,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-1024-1024-1-gpu-values256,2026-12-01T16:56:07.750+00:00,2026-12-01T16:56:08.653+00:00,./build-auto-v2/crr_bench gpu-values256 1024 1024 2 3,0
+debcf3e8d235-revision-1-selection-1024-1024-2-cpu-rolling,2026-12-01T16:56:08.689+00:00,2026-12-01T16:56:10.170+00:00,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 3,0
+debcf3e8d235-revision-1-selection-1024-1024-2-gpu-values256,2026-12-01T16:56:10.203+00:00,2026-12-01T16:56:10.927+00:00,./build-auto-v2/crr_bench gpu-values256 1024 1024 2 3,0
+debcf3e8d235-revision-1-selection-1024-1024-2-auto-reuse,2026-12-01T16:56:10.958+00:00,2026-12-01T16:56:11.712+00:00,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-1024-1024-2-auto,2026-12-01T16:56:11.742+00:00,2026-12-01T16:56:12.653+00:00,./build-auto-v2/crr_bench auto 1024 1024 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-256-1-1-cpu-rolling,2026-12-01T16:56:12.693+00:00,2026-12-01T16:56:12.891+00:00,./build-auto-v2/crr_bench cpu-rolling 256 1 2 3,0
+debcf3e8d235-revision-1-selection-256-1-1-auto,2026-12-01T16:56:12.921+00:00,2026-12-01T16:56:12.967+00:00,./build-auto-v2/crr_bench auto 256 1 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-256-1-1-auto-reuse,2026-12-01T16:56:12.997+00:00,2026-12-01T16:56:13.191+00:00,./build-auto-v2/crr_bench auto-reuse 256 1 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-256-1-2-cpu-rolling,2026-12-01T16:56:13.223+00:00,2026-12-01T16:56:13.418+00:00,./build-auto-v2/crr_bench cpu-rolling 256 1 2 3,0
+debcf3e8d235-revision-1-selection-256-1-2-auto-reuse,2026-12-01T16:56:13.448+00:00,2026-12-01T16:56:13.484+00:00,./build-auto-v2/crr_bench auto-reuse 256 1 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-selection-256-1-2-auto,2026-12-01T16:56:13.514+00:00,2026-12-01T16:56:13.719+00:00,./build-auto-v2/crr_bench auto 256 1 2 3 build-auto-v2/quick-integrated/admission/trial.csv,0
+debcf3e8d235-revision-1-final-256-64-1-cpu-rolling,2026-12-01T16:56:13.792+00:00,2026-12-01T16:56:13.999+00:00,./build-auto-v2/crr_bench cpu-rolling 256 64 2 3,0
+debcf3e8d235-revision-1-final-256-64-1-auto,2026-12-01T16:56:14.030+00:00,2026-12-01T16:56:14.081+00:00,./build-auto-v2/crr_bench auto 256 64 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-256-64-1-auto-reuse,2026-12-01T16:56:14.112+00:00,2026-12-01T16:56:14.312+00:00,./build-auto-v2/crr_bench auto-reuse 256 64 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-256-64-2-cpu-rolling,2026-12-01T16:56:14.344+00:00,2026-12-01T16:56:14.546+00:00,./build-auto-v2/crr_bench cpu-rolling 256 64 2 3,0
+debcf3e8d235-revision-1-final-256-64-2-auto-reuse,2026-12-01T16:56:14.576+00:00,2026-12-01T16:56:14.618+00:00,./build-auto-v2/crr_bench auto-reuse 256 64 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-256-64-2-auto,2026-12-01T16:56:14.649+00:00,2026-12-01T16:56:14.871+00:00,./build-auto-v2/crr_bench auto 256 64 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-1024-1024-1-cpu-rolling,2026-12-01T16:56:14.909+00:00,2026-12-01T16:56:16.324+00:00,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 3,0
+debcf3e8d235-revision-1-final-1024-1024-1-auto,2026-12-01T16:56:16.355+00:00,2026-12-01T16:56:17.153+00:00,./build-auto-v2/crr_bench auto 1024 1024 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-1024-1024-1-auto-reuse,2026-12-01T16:56:17.186+00:00,2026-12-01T16:56:17.921+00:00,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-1024-1024-1-gpu-values256,2026-12-01T16:56:17.952+00:00,2026-12-01T16:56:18.828+00:00,./build-auto-v2/crr_bench gpu-values256 1024 1024 2 3,0
+debcf3e8d235-revision-1-final-1024-1024-2-cpu-rolling,2026-12-01T16:56:18.860+00:00,2026-12-01T16:56:20.307+00:00,./build-auto-v2/crr_bench cpu-rolling 1024 1024 2 3,0
+debcf3e8d235-revision-1-final-1024-1024-2-gpu-values256,2026-12-01T16:56:20.338+00:00,2026-12-01T16:56:21.040+00:00,./build-auto-v2/crr_bench gpu-values256 1024 1024 2 3,0
+debcf3e8d235-revision-1-final-1024-1024-2-auto-reuse,2026-12-01T16:56:21.071+00:00,2026-12-01T16:56:21.802+00:00,./build-auto-v2/crr_bench auto-reuse 1024 1024 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-1024-1024-2-auto,2026-12-01T16:56:21.835+00:00,2026-12-01T16:56:22.762+00:00,./build-auto-v2/crr_bench auto 1024 1024 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-256-1-1-cpu-rolling,2026-12-01T16:56:22.803+00:00,2026-12-01T16:56:23.004+00:00,./build-auto-v2/crr_bench cpu-rolling 256 1 2 3,0
+debcf3e8d235-revision-1-final-256-1-1-auto,2026-12-01T16:56:23.035+00:00,2026-12-01T16:56:23.081+00:00,./build-auto-v2/crr_bench auto 256 1 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-256-1-1-auto-reuse,2026-12-01T16:56:23.112+00:00,2026-12-01T16:56:23.400+00:00,./build-auto-v2/crr_bench auto-reuse 256 1 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-256-1-2-cpu-rolling,2026-12-01T16:56:23.436+00:00,2026-12-01T16:56:23.656+00:00,./build-auto-v2/crr_bench cpu-rolling 256 1 2 3,0
+debcf3e8d235-revision-1-final-256-1-2-auto-reuse,2026-12-01T16:56:23.691+00:00,2026-12-01T16:56:23.736+00:00,./build-auto-v2/crr_bench auto-reuse 256 1 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0
+debcf3e8d235-revision-1-final-256-1-2-auto,2026-12-01T16:56:23.772+00:00,2026-12-01T16:56:24.093+00:00,./build-auto-v2/crr_bench auto 256 1 2 3 build-auto-v2/quick-integrated/admission/revision-1/frozen.csv,0

@@ -1,0 +1,1 @@
+./build-auto-v2/crr_convergence --gpu --quick

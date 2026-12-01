@@ -1,0 +1,124 @@
+UTC start 2026-12-01T14:09:21.004+00:00
+Command bench/fusion_study.py screen build-fusion/crr_bench results/fusion/screen
+Source commit a0942aea2401d90b4f6f8bec31dfcdf3044eca1b
+Binary SHA256 2ef1a5e9caa2326faea6fb4533ecc8e32d6802cdea89248a4f0e395b3af87a2d
+CMake CMAKE_BUILD_TYPE:STRING=Release
+CMake CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=120
+CMake CMAKE_CUDA_FLAGS:STRING=-lineinfo
+CMake CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMake CMAKE_CXX_FLAGS:STRING=
+CMake CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+cpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_bench.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_gpu.dir CUDA_FLAGS = -lineinfo -O3 -DNDEBUG -std=c++17 "--generate-code=arch=compute_120,code=[compute_120,sm_120]"
+gpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+Kernel Linux 6.6.87.2-microsoft-standard-WSL2
+GPU NVIDIA GeForce RTX 5060 Laptop GPU, 621.14, 8151 MiB
+Power source Online
+Power scheme 电源方案 GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)
+2026-12-01T14:09:21.805+00:00 1 round 1 pair cpu-reference $ crr_bench cpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:23.914+00:00 2 round 1 pair gpu-tail128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:25.000+00:00 3 round 1 pair gpu-tail128 $ crr_bench gpu-tail128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:26.040+00:00 4 round 1 pair gpu-tail256 $ crr_bench gpu-tail256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:27.035+00:00 5 round 1 pair gpu-tail256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:28.070+00:00 6 round 1 pair gpu-values128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:29.103+00:00 7 round 1 pair gpu-values128 $ crr_bench gpu-values128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:30.017+00:00 8 round 1 pair gpu-values256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:30.865+00:00 9 round 1 pair gpu-values256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:31.810+00:00 10 round 1 pair gpu-stocks128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:32.770+00:00 11 round 1 pair gpu-stocks128 $ crr_bench gpu-stocks128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:33.623+00:00 12 round 1 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:34.461+00:00 13 round 1 pair gpu-stocks256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:35.404+00:00 14 round 2 pair gpu-tail256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:36.339+00:00 15 round 2 pair gpu-tail256 $ crr_bench gpu-tail256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:37.290+00:00 16 round 2 pair gpu-values128 $ crr_bench gpu-values128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:38.136+00:00 17 round 2 pair gpu-values128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:39.092+00:00 18 round 2 pair gpu-values256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:40.034+00:00 19 round 2 pair gpu-values256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:39.475+00:00 20 round 2 pair gpu-stocks128 $ crr_bench gpu-stocks128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:40.325+00:00 21 round 2 pair gpu-stocks128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:41.285+00:00 22 round 2 pair gpu-stocks256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:42.260+00:00 23 round 2 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:43.098+00:00 24 round 2 pair gpu-tail128 $ crr_bench gpu-tail128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:44.047+00:00 25 round 2 pair gpu-tail128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:44.992+00:00 26 round 2 pair cpu-reference $ crr_bench cpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:47.006+00:00 27 round 3 pair cpu-reference $ crr_bench cpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:49.114+00:00 28 round 3 pair gpu-values128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:50.183+00:00 29 round 3 pair gpu-values128 $ crr_bench gpu-values128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:51.102+00:00 30 round 3 pair gpu-values256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:52.050+00:00 31 round 3 pair gpu-values256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:53.106+00:00 32 round 3 pair gpu-stocks128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:54.160+00:00 33 round 3 pair gpu-stocks128 $ crr_bench gpu-stocks128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:55.105+00:00 34 round 3 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:09:56.022+00:00 35 round 3 pair gpu-stocks256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:57.061+00:00 36 round 3 pair gpu-tail128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:09:58.086+00:00 37 round 3 pair gpu-tail128 $ crr_bench gpu-tail128 1024 1024 2 7
+exit 0
+2026-12-01T14:09:59.103+00:00 38 round 3 pair gpu-tail256 $ crr_bench gpu-tail256 1024 1024 2 7
+exit 0
+2026-12-01T14:10:00.100+00:00 39 round 3 pair gpu-tail256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:10:01.135+00:00 40 round 4 pair gpu-values256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:10:02.154+00:00 41 round 4 pair gpu-values256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:10:03.071+00:00 42 round 4 pair gpu-stocks128 $ crr_bench gpu-stocks128 1024 1024 2 7
+exit 0
+2026-12-01T14:10:04.127+00:00 43 round 4 pair gpu-stocks128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:10:05.292+00:00 44 round 4 pair gpu-stocks256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:10:06.453+00:00 45 round 4 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:10:07.472+00:00 46 round 4 pair gpu-tail128 $ crr_bench gpu-tail128 1024 1024 2 7
+exit 0
+2026-12-01T14:10:08.555+00:00 47 round 4 pair gpu-tail128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:10:09.639+00:00 48 round 4 pair gpu-tail256 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:10:10.813+00:00 49 round 4 pair gpu-tail256 $ crr_bench gpu-tail256 1024 1024 2 7
+exit 0
+2026-12-01T14:10:12.635+00:00 50 round 4 pair gpu-values128 $ crr_bench gpu-values128 1024 1024 2 7
+exit 0
+2026-12-01T14:10:13.705+00:00 51 round 4 pair gpu-values128 $ crr_bench gpu-rolling 1024 1024 2 7
+exit 0
+2026-12-01T14:10:14.884+00:00 52 round 4 pair cpu-reference $ crr_bench cpu-rolling 1024 1024 2 7
+exit 0
+UTC end 2026-12-01T14:10:17.116+00:00

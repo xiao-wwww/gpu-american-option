@@ -1,0 +1,13 @@
+steps,batch,version,actual,reason,samples,median_ms,p95_ms
+256,64,cpu,cpu-rolling,explicit,28,0.8866965,0.922397
+256,64,v1,gpu-values256,calibrated,28,2.9974505000000002,6.361051
+256,64,v2,cpu-rolling,calibrated-cpu,28,3.2867319999999998,3.961565
+256,64,context,cpu-rolling,calibrated-cpu,28,0.8781559999999999,0.925704
+1024,1024,cpu,cpu-rolling,explicit,28,200.61820749999998,206.104407
+1024,1024,v1,gpu-values256,calibrated,28,38.045468,41.012123
+1024,1024,v2,gpu-values256,calibrated,28,38.107797500000004,39.244586
+1024,1024,context,gpu-values256,calibrated,28,35.397062500000004,36.566259
+256,32,cpu,cpu-rolling,explicit,28,0.4324595,0.460944
+256,32,v1,cpu-rolling,calibrated,28,2.3231960000000003,2.955645
+256,32,v2,cpu-rolling,calibrated-cpu,28,2.8196364999999997,3.571503
+256,32,context,cpu-rolling,calibrated-cpu,28,0.42017649999999995,0.452614

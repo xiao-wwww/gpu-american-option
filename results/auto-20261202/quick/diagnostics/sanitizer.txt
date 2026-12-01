@@ -1,0 +1,5 @@
+memcheck: skipped (quick profile)
+
+racecheck: skipped (quick profile)
+
+synccheck: skipped (quick profile)

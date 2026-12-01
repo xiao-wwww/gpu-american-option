@@ -1,0 +1,7 @@
+stage,steps,batch,expected,rounds,reps
+selection,256,64,cpu-rolling,2,3
+selection,1024,1024,gpu-values256,2,3
+selection,256,1,cpu-rolling,2,3
+final,256,64,cpu-rolling,2,3
+final,1024,1024,gpu-values256,2,3
+final,256,1,cpu-rolling,2,3

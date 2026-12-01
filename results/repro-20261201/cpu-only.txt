@@ -1,0 +1,113 @@
++ cmake -S . -B build-cpu-study -DCMAKE_BUILD_TYPE=Release -DCRR_ENABLE_CUDA=OFF
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (3.0s)
+-- Generating done (0.6s)
+-- Build files have been written to: <repo>/build-cpu-study
++ cmake --build build-cpu-study --parallel 2
+gmake: Warning: File 'Makefile' has modification time 1.2 s in the future
+gmake[1]: Warning: File 'CMakeFiles/Makefile2' has modification time 1.2 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr.dir/flags.make' has modification time 0.7 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr_identity.dir/flags.make' has modification time 0.75 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File 'CMakeFiles/crr_identity.dir/flags.make' has modification time 0.72 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr.dir/flags.make' has modification time 0.68 s in the future
+[ 14%] Building CXX object CMakeFiles/crr.dir/src/crr.cpp.o
+[ 14%] Building CXX object CMakeFiles/crr_identity.dir/src/identity.cpp.o
+[ 21%] Linking CXX static library libcrr_identity.a
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 21%] Built target crr_identity
+[ 28%] Linking CXX static library libcrr.a
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 28%] Built target crr
+gmake[2]: Warning: File 'CMakeFiles/crr_convergence.dir/flags.make' has modification time 0.14 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr_auto.dir/flags.make' has modification time 0.038 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File 'CMakeFiles/crr_convergence.dir/flags.make' has modification time 0.11 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr_auto.dir/flags.make' has modification time 0.01 s in the future
+[ 42%] Building CXX object CMakeFiles/crr_auto.dir/src/auto.cpp.o
+[ 42%] Building CXX object CMakeFiles/crr_convergence.dir/tests/convergence.cpp.o
+[ 50%] Linking CXX executable crr_convergence
+[ 57%] Linking CXX static library libcrr_auto.a
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 57%] Built target crr_auto
+gmake[2]: Warning: File 'libcrr.a' has modification time 0.57 s in the future
+[ 64%] Building CXX object CMakeFiles/cpu_tests.dir/tests/cpu.cpp.o
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 64%] Built target crr_convergence
+gmake[2]: Warning: File 'libcrr_auto.a' has modification time 1.4 s in the future
+[ 71%] Building CXX object CMakeFiles/auto_tests.dir/tests/auto.cpp.o
+[ 78%] Linking CXX executable cpu_tests
+[ 85%] Linking CXX executable auto_tests
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 85%] Built target cpu_tests
+gmake[2]: Warning: File 'libcrr_auto.a' has modification time 0.27 s in the future
+[ 92%] Building CXX object CMakeFiles/crr_bench.dir/bench/benchmark.cpp.o
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 92%] Built target auto_tests
+[100%] Linking CXX executable crr_bench
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target crr_bench
+gmake[1]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake: warning:  Clock skew detected.  Your build may be incomplete.
++ ctest --test-dir build-cpu-study -V
+Internal ctest changing into directory: <repo>/build-cpu-study
+UpdateCTestConfiguration  from :<repo>/build-cpu-study/DartConfiguration.tcl
+UpdateCTestConfiguration  from :<repo>/build-cpu-study/DartConfiguration.tcl
+Test project <repo>/build-cpu-study
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: cpu
+
+1: Test command: <repo>/build-cpu-study/cpu_tests
+1: Working Directory: <repo>/build-cpu-study
+1: Test timeout computed to be: 10000000
+1: max_abs_full_minus_rolling=0 max_abs_rolling_minus_path_oracle=7.105427357601e-14
+1: call steps=16 tree=9.10652621293335 BS=9.22700550815404 abs_error=0.120479295220687
+1: call steps=64 tree=9.19669075894302 BS=9.22700550815404 abs_error=0.030314749211021
+1: call steps=256 tree=9.21941543013259 BS=9.22700550815404 abs_error=0.00759007802144573
+1: call steps=1024 tree=9.22510728938975 BS=9.22700550815404 abs_error=0.00189821876428731
+1: put steps=16 tree=6.20960133232922 BS=6.33008062754993 abs_error=0.120479295220706
+1: put steps=64 tree=6.29976587833887 BS=6.33008062754993 abs_error=0.0303147492110574
+1: put steps=256 tree=6.32249054952842 BS=6.33008062754993 abs_error=0.00759007802150791
+1: put steps=1024 tree=6.32818240878561 BS=6.33008062754993 abs_error=0.00189821876431484
+1: PASS 261 checks
+1/2 Test #1: cpu ..............................   Passed    0.01 sec
+test 2
+    Start 2: auto
+
+2: Test command: <repo>/build-cpu-study/auto_tests
+2: Working Directory: <repo>/build-cpu-study
+2: Test timeout computed to be: 10000000
+2: steps=31 batch=3 actual=cpu-rolling reason=calibrated fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=missing-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=stale-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=34 batch=3 actual=cpu-rolling reason=unmeasured-shape fallback=0
+2: steps=31 batch=2 actual=cpu-rolling reason=unmeasured-shape fallback=0
+2: steps=32 batch=3 actual=cpu-rolling reason=unsupported-portfolio fallback=0
+2: steps=32 batch=3 actual=cpu-rolling reason=unsupported-portfolio fallback=0
+2: steps=32 batch=3 actual=cpu-rolling reason=unsupported-portfolio fallback=0
+2: steps=32 batch=3 actual=cpu-rolling reason=no-gpu fallback=0
+2: steps=33 batch=3 actual=cpu-rolling reason=no-gpu fallback=0
+2: Auto pricing checks passed
+2/2 Test #2: auto .............................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.04 sec
++ build-cpu-study/crr_convergence --quick

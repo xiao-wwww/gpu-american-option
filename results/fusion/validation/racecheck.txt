@@ -1,0 +1,18 @@
++ .local/toolchain/fusion/cuda-sanitizer-13-5/usr/local/cuda-13.5/compute-sanitizer/compute-sanitizer --tool racecheck --error-exitcode 2 build-fusion/gpu_tests --sanitizer
+========= COMPUTE-SANITIZER
+========= Error: Failed to initialize WDDM debugger interface. Please run EnableDebuggerInterface.bat as an administrator
+=========
+========= Error: Device not supported. Please refer to the "Supported Devices" section of the sanitizer documentation
+=========
+mode=full steps=257 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+mode=rolling steps=257 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+mode=tail128 steps=257 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=1.0658141036401503e-14
+mode=tail256 steps=257 batch=6 active=4 fused_levels=256 shared_bytes=4112 fallback=0 max_abs_error=1.0658141036401503e-14
+mode=values128 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=4128 fallback=0 max_abs_error=1.0658141036401503e-14
+mode=values256 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=4128 fallback=0 max_abs_error=1.0658141036401503e-14
+mode=stocks128 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=8248 fallback=0 max_abs_error=1.0658141036401503e-14
+mode=stocks256 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=8248 fallback=0 max_abs_error=1.0658141036401503e-14
+GPU sanitizer workload passed
+========= Error: process didn't terminate successfully
+========= Target application returned an error
+========= RACECHECK SUMMARY: 2 hazards displayed (2 errors, 0 warnings)

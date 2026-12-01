@@ -1,0 +1,14 @@
++ python3 demo/run.py /var/tmp/crr-pr-review-PDCPmLNP/build-cuda --gpu --calibration results/auto-20261202/admission/calibration.csv
+Fixed V2 American CRR portfolio: steps=512, batch=256, K=100, T=1, r=0.04
+put[0] S=90: 11.223808673496801   call[1] S=91: 4.4538570119781893
+Context route=gpu-values256 reason=calibrated; max abs error vs same-N CPU (256 prices)=1.2434497875801753e-14
+One fresh benchmark process per method, 2 warmups and 3 measured calls; times in ms.
+requested actual reason init first_call init_plus_first warm_median
+cpu-rolling cpu-rolling explicit - 14.272454 14.272454 14.575688
+gpu-rolling gpu-rolling explicit - 227.487398 227.487398 8.195523
+gpu-values256 gpu-values256 explicit - 223.972127 223.972127 3.918245
+auto gpu-values256 calibrated - 262.902489 262.902489 3.762200
+auto-reuse gpu-values256 calibrated 0.126569 270.401513 270.528082 3.893713
+init = reusable table construction; first_call = first warmup in that process.
+warm_median includes each call's complete pricing workspace, transfers and synchronization.
++ set +x

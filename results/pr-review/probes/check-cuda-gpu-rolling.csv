@@ -1,0 +1,2 @@
+method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback,actual_method,selection_reason,init_ms,first_call_ms
+gpu-rolling,512,256,1,1,7.3969870000000002,34608.685941992328,5.4325761795043945,4200448,4212736,1.2434497875801753e-14,0,0,0,0,0,0,gpu-rolling,explicit,,232.92959500000001

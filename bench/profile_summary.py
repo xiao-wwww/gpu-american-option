@@ -12,6 +12,7 @@ def main():
     parser.add_argument("database")
     parser.add_argument("steps", type=int)
     parser.add_argument("warmups", type=int)
+    parser.add_argument("--fused-levels", type=int, default=0)
     args = parser.parse_args()
     with sqlite3.connect(f"file:{args.database}?mode=ro", uri=True) as db:
         kernels = list(db.execute("""
@@ -21,7 +22,14 @@ def main():
             ORDER BY kernel.start
         """))
 
-    launches = args.steps + 2
+    if not 0 <= args.fused_levels <= args.steps:
+        parser.error("invalid number of fused levels")
+    expected = ["build_stocks"]
+    if args.fused_levels < args.steps:
+        expected += ["terminal"] + ["rollback"] * (args.steps - args.fused_levels)
+    if args.fused_levels:
+        expected.append("fused_rollback")
+    launches = len(expected)
     if not kernels or len(kernels) % launches:
         raise ValueError(f"expected groups of {launches} kernels, found {len(kernels)} total")
     output = csv.writer(sys.stdout, lineterminator="\n")
@@ -31,8 +39,7 @@ def main():
         counts = defaultdict(list)
         for start, end, name in group:
             counts[name].append(end - start)
-        if ("build_stocks" not in group[0][2] or "terminal" not in group[1][2]
-                or any("rollback" not in name for _, _, name in group[2:])):
+        if any(symbol not in kernel[2] for symbol, kernel in zip(expected, group)):
             raise ValueError("unexpected kernel sequence")
         run = offset // launches
         phase = "warmup" if run < args.warmups else "measured"

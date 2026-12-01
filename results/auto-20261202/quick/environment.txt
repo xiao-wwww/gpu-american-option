@@ -1,0 +1,36 @@
+UTC start 2026-12-01T16:55:44.050+00:00
+Command bench/study.py quick build-auto-v2 build-auto-v2/quick-integrated
+Source commit 24eb836f12336f3ba8205753882aed7d4eebbcde
+Binary SHA256 53fbe3eac16e4b1fcd2836cf3fcd29f16ca28e34d713256c38d2a43582c8ee3d
+CMake CMAKE_BUILD_TYPE:STRING=Release
+CMake CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=120
+CMake CMAKE_CUDA_FLAGS:STRING=-lineinfo
+CMake CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMake CMAKE_CXX_FLAGS:STRING=
+CMake CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+auto_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+cpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_auto.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_bench.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_convergence.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_gpu.dir CUDA_FLAGS = -lineinfo -O3 -DNDEBUG -std=c++17 "--generate-code=arch=compute_120,code=[compute_120,sm_120]"
+crr_identity.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+gpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+selector_device_test.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+Kernel Linux 6.6.87.2-microsoft-standard-WSL2
+GPU NVIDIA GeForce RTX 5060 Laptop GPU, 621.14, 8151 MiB
+Power source Online
+Power scheme 电源方案 GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)
+c++ c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+cmake cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+nvcc nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0

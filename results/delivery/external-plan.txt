@@ -1,0 +1,3 @@
+ctest --test-dir build-external --output-on-failure
+/usr/bin/python3 bench/study.py full build-external external-run/formal/explicit --phase measure
+/usr/bin/python3 bench/auto_study.py full build-external external-run/formal/explicit/samples.csv external-run/formal/admission
