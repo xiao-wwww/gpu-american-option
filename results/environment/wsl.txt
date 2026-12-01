@@ -1,0 +1,44 @@
+$ wsl.exe -d Ubuntu-22.04 -- bash results/environment/check_wsl.sh
+2026-12-01T13:31:53Z
+Linux 6.6.87.2-microsoft-standard-WSL2
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="22.04"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+VERSION_CODENAME=jammy
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=jammy
+1000
+Architecture:                         x86_64
+CPU(s):                               32
+Model name:                           AMD Ryzen 9 8940HX with Radeon Graphics
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       483Mi       6.4Gi       5.0Mi       536Mi       6.7Gi
+Swap:          2.0Gi          0B       2.0Gi
+ Size  Used Avail Use% Mounted on
+1007G   55G  902G   6% /
+ 310G  250G   61G  81% /mnt/c
+/usr/bin/git
+git version 2.34.1
+/usr/bin/g++
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+clang++ missing on PATH
+cmake missing on PATH
+nvcc missing on PATH
+/usr/lib/wsl/lib/nvidia-smi
+name, memory.total [MiB], compute_cap, driver_version
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 12.0, 621.14
+nsys missing on PATH
+ncu missing on PATH
+Nonstandard tools in /usr /opt and current user home (user paths abbreviated)
++ mkdir -p build/smoke
++ g++ -std=c++17 -O2 results/environment/cpu_smoke.cpp -o build/smoke/cpu_smoke
++ build/smoke/cpu_smoke
+sqrt(49) = 7
+exit = 0

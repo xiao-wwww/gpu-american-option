@@ -6,7 +6,30 @@ CRR binomial-tree pricing on CPU and GPU, with a focus on rolling buffers, memor
 
 ## 当前状态
 
-仓库初始化阶段。尚无已完成的定价实现、正确性测试结果或性能实验结果。
+已在 WSL Ubuntu 22.04.5 和 RTX 5060 Laptop GPU 上编译运行 CPU 完整树、CPU 单行滚动、CUDA 完整树和 CUDA 双缓冲四种实现。CPU 通过 261 项检查，CUDA 两版通过同 N 的 CPU 完整树交叉验证。
+
+首轮美式合约实验在 N=1024、batch=1024 时得到 4.09 倍端到端加速。单线程 CPU 滚动版中位数 189.75 ms，GPU 滚动版 46.36 ms，每种配置测量 7 次。N=256、batch=1 时分别为 0.012 和 3.55 ms。[原始样本](results/benchmark/samples.csv) · [实验口径](docs/BENCHMARK.md)
+
+## 构建和运行
+
+在仓库根目录执行。CPU 构建需 C++17 编译器和 CMake 3.18 或更新版本。
+
+```bash
+cmake -S . -B build-cpu-only -DCMAKE_BUILD_TYPE=Release
+cmake --build build-cpu-only --parallel
+(cd build-cpu-only && ctest --output-on-failure)
+```
+
+本机 WSL 的 CUDA 构建使用项目私有 CMake 3.31.6 和 Toolkit 12.9.1。工具来源与版本见[环境记录](results/environment/toolchain.md)。已将工具链装入 PATH 的机器可以直接从 cmake 配置命令开始；架构参数 120 对应本机 GPU。
+
+```bash
+export PATH="$PWD/.local/toolchain/cmake/bin:$PWD/.local/toolchain/cuda/bin:$PATH"
+cmake -S . -B build-gpu -DCMAKE_BUILD_TYPE=Release -DCRR_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120
+cmake --build build-gpu --parallel
+ctest --test-dir build-gpu --output-on-failure
+build-gpu/crr_bench gpu-rolling 1024 64 2 7
+python3 bench/sweep.py build-gpu/crr_bench build-gpu/new-results --gpu
+```
 
 ## 项目范围
 
@@ -22,7 +45,7 @@ CRR binomial-tree pricing on CPU and GPU, with a focus on rolling buffers, memor
 - 欧式模式与 Black-Scholes 解析解比较，并单独观察树步数带来的收敛行为。
 - 加速比使用同一台机器上的 CPU 基线，明确端到端计时范围。
 - 记录实际执行的测试与原始结果；未执行的项目标记为待验证。
-- 代表性大批量负载下超过 5 倍吞吐提升属于长期目标，目前没有实测结论。
+- 代表性大批量负载下超过 5 倍吞吐提升属于长期目标，按相同负载的实测中位数判定。
 
 ## 推进顺序
 
@@ -36,4 +59,4 @@ CRR binomial-tree pricing on CPU and GPU, with a focus on rolling buffers, memor
 构建目录、缓存、本地凭据和原始大型 profiling 文件由 `.gitignore` 排除。
 
 GitHub 保存已提交并推送的版本；被忽略的文件和仅留在本地的修改不会自动备份。
-原始大型 profiling 文件的单独归档方式将在首次采集前确定。
+原始 profiling 文件单独留存在本机 `.local/profiles/`，仓库内保存采集记录和校验值。

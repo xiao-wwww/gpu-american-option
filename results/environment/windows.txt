@@ -1,0 +1,39 @@
+> cmd /d /c 'call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" && cl /std:c++17 /EHsc /O2 results\environment\cpu_smoke.cpp /Fobuild\smoke\cpu_smoke.obj /Febuild\smoke\cpu_smoke.exe && build\smoke\cpu_smoke.exe'
+**********************************************************************
+** Visual Studio 2022 Developer Command Prompt v17.14.13
+** Copyright (c) 2025 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
+版权所有(C) Microsoft Corporation。保留所有权利。
+
+cpu_smoke.cpp
+Microsoft (R) Incremental Linker Version 14.44.35215.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+/out:build\smoke\cpu_smoke.exe
+build\smoke\cpu_smoke.obj
+sqrt(49) = 7
+exit = 0
+
+> git --version
+git version 2.56.1.windows.1
+exit = 0
+
+> nvidia-smi --query-gpu=name,memory.total,compute_cap,driver_version --format=csv
+name, memory.total [MiB], compute_cap, driver_version
+NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 12.0, 621.14
+exit = 0
+
+> Get-ItemPropertyValue -Path 'HKLM:/HARDWARE/DESCRIPTION/System/CentralProcessor/0' -Name ProcessorNameString
+AMD Ryzen 9 8940HX with Radeon Graphics
+exit = 0
+
+> [Environment]::ProcessorCount
+32
+exit = 0
+
+> wsl.exe --list --verbose
+  NAME            STATE           VERSION
+* Ubuntu-22.04    Stopped         2
+exit = 0

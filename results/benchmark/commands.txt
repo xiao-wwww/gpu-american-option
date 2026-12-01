@@ -1,0 +1,31 @@
+Code commit 7e562b5d6a76573816b6a9eee077f1df3679cbd5
+$ crr_bench cpu-full 256 1 2 7
+exit 0 
+$ crr_bench cpu-rolling 256 1 2 7
+exit 0 
+$ crr_bench gpu-full 256 1 2 7
+exit 0 
+$ crr_bench gpu-rolling 256 1 2 7
+exit 0 
+$ crr_bench cpu-full 256 64 2 7
+exit 0 
+$ crr_bench cpu-rolling 256 64 2 7
+exit 0 
+$ crr_bench gpu-full 256 64 2 7
+exit 0 
+$ crr_bench gpu-rolling 256 64 2 7
+exit 0 
+$ crr_bench cpu-full 1024 64 2 7
+exit 0 
+$ crr_bench cpu-rolling 1024 64 2 7
+exit 0 
+$ crr_bench gpu-full 1024 64 2 7
+exit 0 
+$ crr_bench gpu-rolling 1024 64 2 7
+exit 0 
+$ crr_bench cpu-full 1024 1024 2 7
+exit 0 
+$ crr_bench cpu-rolling 1024 1024 2 7
+exit 0 
+$ crr_bench gpu-rolling 1024 1024 2 7
+exit 0 

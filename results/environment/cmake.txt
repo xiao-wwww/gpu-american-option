@@ -1,0 +1,37 @@
+WSL, project-private CMake smoke; absolute checkout path replaced by <repo>.
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
++ mkdir -p build/smoke/cmake-src
++ cat
++ <repo>/.local/toolchain/cmake/bin/cmake -S build/smoke/cmake-src -B build/smoke/cmake-build -DCMAKE_CUDA_COMPILER=<repo>/.local/toolchain/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=120 -DCMAKE_BUILD_TYPE=Release
+-- The CXX compiler identification is GNU 11.4.0
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: <repo>/.local/toolchain/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Configuring done (10.7s)
+-- Generating done (0.4s)
+-- Build files have been written to: <repo>/build/smoke/cmake-build
++ <repo>/.local/toolchain/cmake/bin/cmake --build build/smoke/cmake-build
+gmake: Warning: File 'Makefile' has modification time 0.27 s in the future
+gmake[1]: Warning: File 'CMakeFiles/Makefile2' has modification time 0.13 s in the future
+gmake[2]: Warning: File 'CMakeFiles/cuda_smoke.dir/flags.make' has modification time 0.0098 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File 'CMakeFiles/cuda_smoke.dir/progress.make' has modification time 0.062 s in the future
+[ 50%] Building CUDA object CMakeFiles/cuda_smoke.dir<repo>/results/environment/cuda_smoke.cu.o
+[100%] Linking CUDA executable cuda_smoke
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target cuda_smoke
+gmake[1]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake: warning:  Clock skew detected.  Your build may be incomplete.
++ build/smoke/cmake-build/cuda_smoke
+square(7) = 49.0
+exit = 0

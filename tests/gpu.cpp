@@ -87,6 +87,7 @@ int main() {
         compare({inputs[3], inputs[8]}, 2);
         compare(inputs, 1);
         compare(inputs, 32);
+        compare(inputs, 129);
         compare({inputs[0], inputs[1], inputs[2], inputs[4]}, 513);
         rejects({}, 0);
         auto bad = inputs.front();

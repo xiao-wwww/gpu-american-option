@@ -1,0 +1,2 @@
+Installed CUDA driver version (13.5) is not supported by this build of Nsight Systems. CUDA trace will be collected using libraries for driver version 13.1
+Could not parse 1 CUPTI activity records. Please try updating the CUDA driver or use more recent profiler version.

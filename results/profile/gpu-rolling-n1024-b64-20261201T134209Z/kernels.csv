@@ -1,0 +1,9 @@
+phase,iteration,kernel,count,active_ns,span_ns
+warmup,1,build_stocks,1,34565,
+warmup,1,terminal,1,2442,
+warmup,1,rollback,1024,3135227,
+warmup,1,all,1026,3172234,9700597
+measured,1,build_stocks,1,25057,
+measured,1,terminal,1,2537,
+measured,1,rollback,1024,3133814,
+measured,1,all,1026,3161408,13208848

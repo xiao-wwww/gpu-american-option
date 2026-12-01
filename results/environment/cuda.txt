@@ -1,0 +1,13 @@
+$ wsl.exe -d Ubuntu-22.04 -- bash results/environment/check_cuda.sh
++ cuda_root=.local/toolchain/cuda
++ .local/toolchain/cuda/bin/nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
++ mkdir -p build/smoke
++ .local/toolchain/cuda/bin/nvcc -std=c++17 -O2 -arch=sm_120 -L.local/toolchain/cuda/lib results/environment/cuda_smoke.cu -o build/smoke/cuda_smoke
++ build/smoke/cuda_smoke
+square(7) = 49.0
+exit = 0

@@ -1,0 +1,32 @@
++ git rev-parse HEAD
+7e562b5d6a76573816b6a9eee077f1df3679cbd5
++ sha256sum build-gpu/crr_bench
+734a799c80f0d2cf6038cd6647afe471552043b9b0942969e785827a573f7843  build-gpu/crr_bench
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys --version
+NVIDIA Nsight Systems version 2026.5.2.323-265239015215v0
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys profile --sample=none --cpuctxsw=none --trace=cuda -o .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report build-gpu/crr_bench gpu-rolling 1024 1024 1 1
+method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,workspace_bytes,device_allocated_bytes,max_abs_error
+gpu-rolling,1024,1024,1,1,48.163181999999999,21261.053723568348,45.113121032714844,33579008,33628160,1.5987211554602254e-14
+Collecting data...
+Generating '/tmp/<nsys-session>/nsys-report-dbd5.qdstrm'
+
+Generated:
+	.local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.nsys-rep
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys export --type=sqlite -o .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.sqlite .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.nsys-rep
+Processing 4272 events:
+
++ sha256sum .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.nsys-rep .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.sqlite
++ cat results/profile/gpu-rolling-n1024-b1024-20261201T134512Z/SHA256SUMS
+1372811f768df33f4b4193b3947effc4bb68d1f501e3e496310d6bb0e6a10874  .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.nsys-rep
+c2e619ee31b776566fb752c2c6ef5b29b718514e7df7f59c3e9182f0a676cae2  .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.sqlite
++ python3 bench/profile_summary.py .local/profiles/gpu-rolling-n1024-b1024-20261201T134512Z/report.sqlite 1024 1
++ cat results/profile/gpu-rolling-n1024-b1024-20261201T134512Z/kernels.csv
+phase,iteration,kernel,count,active_ns,span_ns
+warmup,1,build_stocks,1,345716,
+warmup,1,terminal,1,27522,
+warmup,1,rollback,1024,37776246,
+warmup,1,all,1026,38149484,42755085
+measured,1,build_stocks,1,396311,
+measured,1,terminal,1,30882,
+measured,1,rollback,1024,40053743,
+measured,1,all,1026,40480936,45084215
