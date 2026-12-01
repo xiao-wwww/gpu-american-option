@@ -31,18 +31,18 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
-def schedule(candidates, round_no):
+def schedule(candidates, round_no, control=BASE, include_cpu=True):
     """Keep each candidate next to its own control, reversing order across rounds."""
     pairs = []
     start = (round_no - 1) % len(candidates)
     for j in range(len(candidates)):
         idx = (start + j) % len(candidates)
         candidate = candidates[idx]
-        methods = [BASE, candidate]
+        methods = [control, candidate]
         if (round_no + idx) % 2 == 0:
             methods.reverse()
         pairs.extend((candidate, method) for method in methods)
-    cpu = [("cpu-reference", "cpu-rolling")]
+    cpu = [("cpu-reference", "cpu-rolling")] if include_cpu else []
     return cpu + pairs if round_no % 2 else pairs + cpu
 
 
@@ -100,7 +100,7 @@ def telemetry(table, run_id, position):
                     "" if good else response])
 
 
-def summarize(rows, output):
+def summarize(rows, output, control=BASE):
     groups = defaultdict(list)
     controls = defaultdict(dict)
     for row in rows:
@@ -126,10 +126,11 @@ def summarize(rows, output):
                             max(float(row["max_abs_error"]) for row in group), *resources])
     with (output / "pairs.csv").open("w", newline="") as out:
         table = csv.writer(out)
-        table.writerow(["steps", "batch", "round", "candidate", "order", "original_median_ms",
-                        "candidate_median_ms", "original_div_candidate", "saved_ms"])
+        label = "original" if control == BASE else control
+        table.writerow(["steps", "batch", "round", "candidate", "order", label + "_median_ms",
+                        "candidate_median_ms", label + "_div_candidate", "saved_ms"])
         for (steps, batch, round_no, candidate), pair in controls.items():
-            a, b = statistics.median(pair[BASE]), statistics.median(pair[candidate])
+            a, b = statistics.median(pair[control]), statistics.median(pair[candidate])
             table.writerow([steps, batch, round_no, candidate, " ".join(pair), a, b, a/b, a-b])
 
 
@@ -138,8 +139,13 @@ def run(args):
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         raise ValueError("select an empty output directory to preserve previous measurements")
-    matrix = [TARGET] if args.stage == "screen" else EXPANSION
-    candidates = CANDIDATES if args.stage == "screen" else [args.winner]
+    matrix = EXPANSION if args.stage == "expand" else [TARGET]
+    control = BASE
+    candidates = CANDIDATES
+    if args.stage == "expand":
+        candidates = [args.winner]
+    elif args.stage == "finalists":
+        control, candidates = "gpu-values256", ["gpu-stocks256"]
     all_rows = []
     with (output / "commands.txt").open("w", encoding="utf-8") as log, (
         output / "samples.csv").open("w", newline="") as raw, (
@@ -151,7 +157,7 @@ def run(args):
         run_id = 0
         for n, batch in matrix:
             for round_no in range(1, args.rounds+1):
-                for pair, method in schedule(candidates, round_no):
+                for pair, method in schedule(candidates, round_no, control, args.stage != "finalists"):
                     run_id += 1
                     cmd = [str(args.exe.resolve()), method, str(n), str(batch),
                            str(args.warmups), str(args.repeats)]
@@ -184,20 +190,22 @@ def run(args):
                     raw.flush()
                 print(f"N={n} batch={batch} round {round_no}/{args.rounds}", flush=True)
         print("UTC end", now(), file=log)
-    summarize(all_rows, output)
+    summarize(all_rows, output, control)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("screen", "expand"))
+    parser.add_argument("stage", choices=("screen", "finalists", "expand"))
     parser.add_argument("exe", type=pathlib.Path)
     parser.add_argument("output", type=pathlib.Path)
     parser.add_argument("--winner", choices=CANDIDATES)
     parser.add_argument("--cache", type=pathlib.Path)
-    parser.add_argument("--rounds", type=int, default=4)
+    parser.add_argument("--rounds", type=int)
     parser.add_argument("--warmups", type=int, default=2)
     parser.add_argument("--repeats", type=int, default=7)
     arguments = parser.parse_args()
+    if arguments.rounds is None:
+        arguments.rounds = 6 if arguments.stage == "finalists" else 4
     if arguments.stage == "expand" and not arguments.winner:
         parser.error("expand requires --winner")
     if min(arguments.rounds, arguments.warmups, arguments.repeats) < 1:
