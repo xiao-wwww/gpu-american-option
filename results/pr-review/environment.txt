@@ -1,0 +1,24 @@
+source_commit=647e4aad4b8ab1d4604015d4b7ef495357c69b58
+start_utc=2026-12-01T17:36:12+00:00
+validation_root=/var/tmp/crr-pr-review-PDCPmLNP
+WSL_DISTRO_NAME=Ubuntu-22.04
+/      /dev/sdd ext4
+6.6.87.2-microsoft-standard-WSL2
+c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+cmake version 3.31.6
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+Python 3.10.12
+name, driver_version, compute_cap
+NVIDIA GeForce RTX 5060 Laptop GPU, 621.14, 12.0
+d32964d6226898d7bd1abd4ecb32f0d714dfdbc14c1e1486d0644ad7c1352112  results/auto-20261202/admission/calibration.csv
+end_utc=2026-12-01T17:37:24+00:00

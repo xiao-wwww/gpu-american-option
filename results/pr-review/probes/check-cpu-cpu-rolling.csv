@@ -1,0 +1,2 @@
+method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback,actual_method,selection_reason,init_ms,first_call_ms
+cpu-rolling,512,256,1,1,12.71425,20134.888019348371,,12304,0,0,0,0,0,0,0,0,cpu-rolling,explicit,,12.627034999999999

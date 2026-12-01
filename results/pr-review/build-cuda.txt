@@ -1,0 +1,71 @@
++ cmake -S . -B /var/tmp/crr-pr-review-PDCPmLNP/build-cuda -DCMAKE_BUILD_TYPE=Release -DCRR_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DCMAKE_CUDA_FLAGS=-lineinfo
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 11.4.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: <repo>/.local/toolchain/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: <repo>/.local/toolchain/cuda/include (found version "12.9.86")
+-- Configuring done (56.0s)
+-- Generating done (0.6s)
+-- Build files have been written to: /var/tmp/crr-pr-review-PDCPmLNP/build-cuda
++ cmake --build /var/tmp/crr-pr-review-PDCPmLNP/build-cuda --parallel 4
+[  4%] Building CXX object CMakeFiles/crr_identity.dir/src/identity.cpp.o
+[  8%] Building CXX object CMakeFiles/crr.dir/src/crr.cpp.o
+[ 13%] Linking CXX static library libcrr.a
+[ 13%] Built target crr
+[ 17%] Building CXX object CMakeFiles/selector_device_test.dir/tests/device_switch.cpp.o
+[ 21%] Building CXX object CMakeFiles/cpu_tests.dir/tests/cpu.cpp.o
+[ 26%] Building CUDA object CMakeFiles/crr_gpu.dir/src/crr_gpu.cu.o
+[ 30%] Linking CXX static library libcrr_identity.a
+[ 30%] Built target crr_identity
+[ 34%] Building CXX object CMakeFiles/selector_device_test.dir/src/auto.cpp.o
+[ 39%] Linking CXX executable cpu_tests
+[ 39%] Built target cpu_tests
+[ 43%] Linking CXX executable selector_device_test
+[ 43%] Built target selector_device_test
+[ 47%] Linking CXX static library libcrr_gpu.a
+[ 47%] Built target crr_gpu
+[ 52%] Building CXX object CMakeFiles/crr_auto.dir/src/auto.cpp.o
+[ 56%] Building CXX object CMakeFiles/crr_convergence.dir/tests/convergence.cpp.o
+[ 60%] Building CXX object CMakeFiles/gpu_tests.dir/tests/gpu.cpp.o
+[ 65%] Linking CXX executable crr_convergence
+[ 69%] Linking CXX executable gpu_tests
+[ 73%] Linking CXX static library libcrr_auto.a
+[ 73%] Built target crr_auto
+[ 78%] Building CXX object CMakeFiles/crr_bench.dir/bench/benchmark.cpp.o
+[ 82%] Building CXX object CMakeFiles/crr_demo_prices.dir/bench/demo_prices.cpp.o
+[ 82%] Built target crr_convergence
+[ 86%] Building CXX object CMakeFiles/auto_tests.dir/tests/auto.cpp.o
+[ 86%] Built target gpu_tests
+[ 91%] Linking CXX executable crr_demo_prices
+[ 95%] Linking CXX executable crr_bench
+[ 95%] Built target crr_demo_prices
+[ 95%] Built target crr_bench
+[100%] Linking CXX executable auto_tests
+[100%] Built target auto_tests
++ ctest --test-dir /var/tmp/crr-pr-review-PDCPmLNP/build-cuda --output-on-failure
+Internal ctest changing into directory: /var/tmp/crr-pr-review-PDCPmLNP/build-cuda
+Test project /var/tmp/crr-pr-review-PDCPmLNP/build-cuda
+    Start 1: cpu
+1/4 Test #1: cpu ..............................   Passed    0.00 sec
+    Start 2: auto
+2/4 Test #2: auto .............................   Passed    0.51 sec
+    Start 3: selector-device-simulation
+3/4 Test #3: selector-device-simulation .......   Passed    0.01 sec
+    Start 4: gpu
+4/4 Test #4: gpu ..............................   Passed    0.77 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.30 sec
++ set +x

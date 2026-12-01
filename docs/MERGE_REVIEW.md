@@ -1,13 +1,13 @@
 # 合并审阅说明
 
-拟议标题为 **交付 GPU 美式期权单卡基线、校准选择器与外部复核包**。目标分支为 `main`，送审分支为 `delivery/single-gpu-baseline`。本说明供维护者审阅和决定合并。单卡实测冻结在 `study/auto-admission` 的 `f1aae4f8ab5d1343bcc1c2941bbe26490fd79ef1`。[代码比较](https://github.com/xiao-wwww/gpu-american-option/compare/main...delivery/single-gpu-baseline) · [阶段技术报告](SINGLE_GPU_REPORT.md)
+**单卡阶段基线交付**从 `delivery/single-gpu-baseline` 送审至 `main`。单卡实测版本为 `f1aae4f8ab5d1343bcc1c2941bbe26490fd79ef1`，冻结标签为 `baseline/single-gpu-20261202`。[代码比较](https://github.com/xiao-wwww/gpu-american-option/compare/main...delivery/single-gpu-baseline) · [阶段技术报告](SINGLE_GPU_REPORT.md)
 
 ## 差异分两段审阅
 
 | 范围 | 内容 | 单独检查的原因 |
 | --- | --- | --- |
 | `4716d06953f9bb93f5ec11b5d67a1d250d53b58c..f1aae4f` | CUDA 融合及资源回退、选择器和失效、校准统计、测试、CPU CI、分阶段原始结果 | 前者是核验时的远端 main 及共同祖先。共 12 个提交、187 个变更文件，其中 147 个在 results/，其余 40 个为实现、测试、实验脚本及项目文档。 |
-| `f1aae4f..delivery/single-gpu-baseline` | 申报要求对照、阶段技术报告、最小 Demo 与运行记录、第二架构配置、profiling 清单和备份核验、合并说明 | 这是单卡数据冻结后的交付层。审核运行说明能否在新机产生独立证据，并核验新报告引用的单卡数值。 |
+| `f1aae4f..delivery/single-gpu-baseline` | 已审阅的 `647e4aa` 包含申报要求对照、技术报告、Demo、外机配置和备份清单。其后的送审增量包含最终构建验证与下一阶段待办。 | 逐项核对单卡性能的原始样本，并用 [WSL Linux 文件系统构建记录](../results/pr-review/README.md) 查看被测源码版本、工具链、CTest、Demo 与时间戳警告。 |
 
 **可复算差异。** 以下 Git 命令在仓库根目录执行。远端分支若有后续推进，以明确 SHA 复核本次固定的第一段，最后再查看当前目标分支与送审分支的差异。
 
@@ -37,4 +37,23 @@ git diff --check origin/main...origin/delivery/single-gpu-baseline
 | 环境覆盖 | WDDM Sanitizer、受限硬件计数器、可靠的进程显存峰值、第二类物理架构仍待环境复核。CPU CI 中模拟设备切换覆盖选择器逻辑。 | [受限检查](../results/repro-20261201/diagnostics/limits.md) · [设备切换模拟](../tests/device_switch.cpp) |
 | 原始 profiling | Git 保存摘要和哈希。原始报告、SQLite 和日志已在源端逐件回读，独立副本仍待获准位置和目标端回读。 | [文件清单](../results/delivery/profile-inventory.csv) · [备份核验](PROFILE_BACKUP.md) |
 
-如需在评审环境绕开自动选路，可直接用 `cpu-rolling`、`gpu-rolling` 或 `gpu-values256` 运行相同输入。单卡阶段可随时按冻结 SHA 检出并复核。新的 kernel 优化另行立项。
+## 下一阶段待办及验收
+
+同一台外机先完成无 profiler 的正式测量，再串行进行三项诊断。诊断工具如遇权限或接口限制，保留原始日志，逐项登记受限状态。[外机实验配置与完整命令](EXTERNAL_REVIEW.md)
+
+| 待办及当前状态 | 所需条件与执行入口 | 完成证据 |
+| --- | --- | --- |
+| 第二种 GPU 架构，尚未实测 | 取得与 Blackwell 不同家族的授权 GPU，在目标机器按其计算能力构建，运行 `bench/external_review.py calibrate --profile full`。以新机同轮单线程 CPU rolling 为分母，从该机自己的显式样本重新校准。 | 设备家族与 UUID、构建指纹、`review.json`、新机原始样本和冻结表，以及独立验收各格的误差、实际路径、分轮中位数和 P95。[外机入口](../bench/external_review.py) |
+| Compute Sanitizer，本机 WDDM 调试接口受限 | 取得支持调试的驱动和工具，在实卡上对 `gpu_tests --sanitizer` 分别运行 memcheck、racecheck、synccheck。 | 各工具版本、原始日志和退出码，确认价格检查完成、工具初始化成功且摘要无错误。逐条复核 racecheck 的 hazard 和 warning。[动态检查命令](EXTERNAL_REVIEW.md) |
+| 硬件计数器，本机权限受限 | 在有 Nsight Compute 和计数器读取权限的机器执行 `bench/profile_layers.sh`，对原 rolling 反推的层宽 1024、512、32 各采一个 kernel。 | 三层对应的原始报告、散列和导出 CSV，并按硬件支持情况报告 FP64、访存/缓存、整数索引、占用率、有效线程和等待指标。[采样脚本](../bench/profile_layers.sh) |
+| 进程显存峰值，尚无可靠读数 | 在支持驱动 accounting 且已核实宿主 PID 命名空间的机器运行 `bench/external_review.py peak --host-pids`，逐项测 `gpu-rolling` 和 `gpu-values256`。 | 每种方法的 `pricing.csv` 实际路径、`peak.json` 内同设备 UUID、新 PID 的已结束 accounting 记录及 `peak_mib`。只有快照时保留采样下界，峰值继续待办。[峰值复核流程](EXTERNAL_REVIEW.md) |
+| Profiling 独立备份，源端已核实 | 取得独立磁盘或存储服务的授权目录，预留约 4 MiB。登记已有副本或按采集子目录复制，再执行 `python3 bench/verify_profile_backup.py --backup <副本根目录>`。 | 记录目标存储与源盘的独立性、回读时间、访问责任方，以及 18 个文件合计 2,836,071 字节的逐件大小和 SHA256 匹配结果。[备份清单与命令](PROFILE_BACKUP.md) |
+| 正式结题材料，现有阶段稿 | 按确认的报送版逐项核对第四节成果 7 和第五节结项阶段，用技术报告、样本和 Demo 编制结题报告及答辩 PPT。若采用 B/C 稿，附预算执行说明、原始记录与复现归档。 | 最终版报告、答辩 PPT、对应版本所需附件以及提交回执。预算执行说明中的支出可回溯到实际凭证。[申报书版本及逐项要求](REQUIREMENTS.md) · [阶段稿](SINGLE_GPU_REPORT.md) |
+
+**尚缺三项信息**，分别影响正式结题、跨架构复核和独立备份。
+
+1. 正式报送的申报书原件或可与 A/B/C 的文件哈希对应的回执。B/C 的第三至五节正文一致，现有材料无法确定报送版本。
+2. 获准使用的第二架构 GPU 型号、可用主机或作业入口及访问方式。设备分配后记录实际 UUID，并核实诊断工具的可用权限。
+3. 获准写入或可回读现有副本的准确目录，以及目标存储与实验机源盘的关系。
+
+如需在评审环境复跑显式方法，可用 `cpu-rolling`、`gpu-rolling` 或 `gpu-values256` 运行相同输入。新的 kernel 优化另行立项。
