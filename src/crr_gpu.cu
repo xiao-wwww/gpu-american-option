@@ -112,9 +112,94 @@ __global__ void rollback(const DeviceOption* options, const double* stocks, size
     }
 }
 
+// One block owns one contract for the entire fused interval. The two global
+// buffers passed for a partial tail are disjoint even after root compaction.
+template<bool cache_stocks>
+__global__ void fused_rollback(const DeviceOption* options, const double* stock_table,
+                               int n, int depth, const double* input, double* roots) {
+    extern __shared__ double shared[];
+    const size_t c = blockIdx.x;
+    const auto o = options[c];
+    const size_t stock_width = 2 * static_cast<size_t>(n) + 1;
+    const double* stocks = stock_table + c * stock_width;
+    double* child = shared;
+    double* parent = child + depth + 1;
+    if constexpr (cache_stocks) {
+        double* cached = parent + depth + 1;
+        for (int k = threadIdx.x; k < static_cast<int>(stock_width); k += blockDim.x)
+            cached[k] = stocks[k];
+        __syncthreads();
+        stocks = cached;
+    }
+    for (int j = threadIdx.x; j <= depth; j += blockDim.x) {
+        child[j] = input ? input[c * (depth + 1) + j] : payoff(o, stocks[2*j]);
+    }
+    __syncthreads();
+    for (int level = depth - 1; level >= 0; --level) {
+        const double* layer = stocks + (n - level);
+        for (int j = threadIdx.x; j <= level; j += blockDim.x) {
+            const double hold = o.discount * ((1.0 - o.probability) * child[j] +
+                                              o.probability * child[j+1]);
+            parent[j] = o.style == Style::American ? fmax(hold, payoff(o, layer[2*j])) : hold;
+        }
+        __syncthreads();
+        double* tmp = child;
+        child = parent;
+        parent = tmp;
+    }
+    if (threadIdx.x == 0) roots[c] = child[0];
+}
+
+bool caches_stocks(GpuMethod method) {
+    return method == GpuMethod::Stocks128 || method == GpuMethod::Stocks256;
+}
+
+void configure_fusion(GpuMethod method, int steps, size_t batch, GpuResult& result) {
+    int depth = steps, threads = 256;
+    switch (method) {
+        case GpuMethod::Full:
+        case GpuMethod::Rolling: return;
+        case GpuMethod::Tail128: depth = std::min(steps, 128); break;
+        case GpuMethod::Tail256: depth = std::min(steps, 256); break;
+        case GpuMethod::Values128:
+        case GpuMethod::Stocks128: threads = 128; break;
+        case GpuMethod::Values256:
+        case GpuMethod::Stocks256: break;
+        default: throw std::invalid_argument("unknown GPU method");
+    }
+    const size_t row_cells = 2 * (static_cast<size_t>(depth) + 1);
+    const size_t stock_cells = caches_stocks(method) ? 2 * static_cast<size_t>(steps) + 1 : 0;
+    const size_t bytes = (row_cells + stock_cells) * sizeof(double);
+    auto kernel = caches_stocks(method) ? fused_rollback<true> : fused_rollback<false>;
+    int device;
+    check(cudaGetDevice(&device), "current device");
+    cudaDeviceProp prop{};
+    check(cudaGetDeviceProperties(&prop, device), "device resource limits");
+    result.shared_limit_bytes = std::max(prop.sharedMemPerBlock, prop.sharedMemPerBlockOptin);
+    // No static shared arrays in either specialization. Enable the device's
+    // full opt-in limit when needed so concurrent calls use the same setting.
+    if (bytes <= result.shared_limit_bytes && batch <= static_cast<size_t>(prop.maxGridSize[0]) &&
+        threads <= prop.maxThreadsPerBlock) {
+        if (bytes > prop.sharedMemPerBlock)
+            check(cudaFuncSetAttribute(kernel, cudaFuncAttributeMaxDynamicSharedMemorySize,
+                                       static_cast<int>(result.shared_limit_bytes)), "opt-in shared memory");
+        int blocks_per_sm;
+        check(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&blocks_per_sm, kernel, threads, bytes),
+              "calculate fused occupancy");
+        if (blocks_per_sm > 0) {
+            result.fused_levels = depth;
+            result.threads_per_block = threads;
+            result.shared_bytes = bytes;
+            result.active_blocks_per_sm = blocks_per_sm;
+            return;
+        }
+    }
+    result.fallback = true;
+}
+
 }  // namespace
 
-GpuResult gpu(const std::vector<Option>& options, int steps, bool rolling) {
+GpuResult gpu(const std::vector<Option>& options, int steps, GpuMethod method) {
     if (steps <= 0) {
         throw std::invalid_argument("steps must be positive");
     }
@@ -138,10 +223,14 @@ GpuResult gpu(const std::vector<Option>& options, int steps, bool rolling) {
     }
 
     const size_t batch = active.size();
+    configure_fusion(method, steps, batch, result);
+    const bool rolling = method != GpuMethod::Full;
+    const bool shared_terminal = result.fused_levels == steps;
     const size_t n = static_cast<size_t>(steps);
     const size_t stock_count = product(2 * n + 1, batch);
     const size_t row_count = product(n + 1, batch);
-    const size_t values_per_contract = rolling ? 2 * (n + 1) : product(n + 1, n + 2) / 2;
+    const size_t rolling_cells = shared_terminal ? 1 : 2 * (n + 1);
+    const size_t values_per_contract = rolling ? rolling_cells : product(n + 1, n + 2) / 2;
     const size_t value_bytes = product(product(values_per_contract, batch), sizeof(double));
     const size_t stock_bytes = product(stock_count, sizeof(double));
     const size_t param_bytes = product(batch, sizeof(DeviceOption));
@@ -159,10 +248,13 @@ GpuResult gpu(const std::vector<Option>& options, int steps, bool rolling) {
     build_stocks<<<blocks(stock_count), block_size>>>(params.data, batch, n, stocks.data);
     check(cudaGetLastError(), "build_stocks launch");
     double* children = rolling ? values.data : values.data + (value_bytes / sizeof(double) - row_count);
-    double* parents = rolling ? values.data + row_count : nullptr;
-    terminal<<<blocks(row_count), block_size>>>(params.data, stocks.data, batch, n, children);
-    check(cudaGetLastError(), "terminal launch");
-    for (int level = steps - 1; level >= 0; --level) {
+    double* parents = nullptr;
+    if (!shared_terminal) {
+        if (rolling) parents = values.data + row_count;
+        terminal<<<blocks(row_count), block_size>>>(params.data, stocks.data, batch, n, children);
+        check(cudaGetLastError(), "terminal launch");
+    }
+    for (int level = steps - 1; level >= result.fused_levels; --level) {
         const size_t count = batch * (static_cast<size_t>(level) + 1);
         if (!rolling) {
             parents = children - count;
@@ -171,6 +263,15 @@ GpuResult gpu(const std::vector<Option>& options, int steps, bool rolling) {
                                                 children, parents);
         check(cudaGetLastError(), "rollback launch");
         std::swap(parents, children);
+    }
+    if (result.fused_levels) {
+        auto fused = caches_stocks(method) ? fused_rollback<true> : fused_rollback<false>;
+        double* output = shared_terminal ? values.data : parents;
+        fused<<<static_cast<unsigned>(batch), result.threads_per_block, result.shared_bytes>>>(
+            params.data, stocks.data, steps, result.fused_levels,
+            shared_terminal ? nullptr : children, output);
+        check(cudaGetLastError(), "fused rollback launch");
+        children = output;
     }
     check(cudaEventRecord(end.handle), "record end");
     check(cudaEventSynchronize(end.handle), "synchronize rollback");
@@ -188,6 +289,10 @@ GpuResult gpu(const std::vector<Option>& options, int steps, bool rolling) {
         result.prices[indices[i]] = roots[i];
     }
     return result;
+}
+
+GpuResult gpu(const std::vector<Option>& options, int steps, bool rolling) {
+    return gpu(options, steps, rolling ? GpuMethod::Rolling : GpuMethod::Full);
 }
 
 }  // namespace crr

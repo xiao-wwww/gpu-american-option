@@ -42,14 +42,26 @@ struct Run {
     double device_ms = 0;
     std::uint64_t workspace = 0;
     std::uint64_t allocated = 0;
+    int fused_levels = 0, threads_per_block = 0, active_blocks_per_sm = 0;
+    std::size_t shared_bytes = 0, shared_limit_bytes = 0;
+    bool fallback = false;
 };
 
 Run price(const std::string& method, const std::vector<crr::Option>& options, int steps) {
 #ifdef CRR_ENABLE_CUDA
-    if (method == "gpu-full" || method == "gpu-rolling") {
-        auto result = crr::gpu(options, steps, method == "gpu-rolling");
+    if (method.rfind("gpu-", 0) == 0) {
+        using M = crr::GpuMethod;
+        static constexpr std::pair<std::string_view,M> methods[]{
+            {"gpu-rolling",M::Rolling}, {"gpu-full",M::Full}, {"gpu-tail128",M::Tail128},
+            {"gpu-tail256",M::Tail256}, {"gpu-values128",M::Values128}, {"gpu-values256",M::Values256},
+            {"gpu-stocks128",M::Stocks128}, {"gpu-stocks256",M::Stocks256}};
+        auto entry = std::find_if(std::begin(methods), std::end(methods),
+                                  [&](const auto& item) { return item.first == method; });
+        if (entry == std::end(methods)) throw std::invalid_argument("unknown method: " + method);
+        auto result = crr::gpu(options, steps, entry->second);
         return {std::move(result.prices), result.device_ms, result.workspace_bytes,
-                result.allocated_bytes};
+                result.allocated_bytes, result.fused_levels, result.threads_per_block,
+                result.active_blocks_per_sm, result.shared_bytes, result.shared_limit_bytes, result.fallback};
     }
 #endif
     if (method != "cpu-full" && method != "cpu-rolling")
@@ -76,7 +88,8 @@ int main(int argc, char** argv) try {
     for (const auto& option : options) reference.push_back(crr::rolling(option, steps));
 
     std::cout << "method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,"
-                 "workspace_bytes,device_allocated_bytes,max_abs_error\n" << std::setprecision(17);
+                 "workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,"
+                 "active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback\n" << std::setprecision(17);
     for (int i = -warmups; i < reps; ++i) {
         const auto start = std::chrono::steady_clock::now();
         auto run = price(method, options, steps);
@@ -93,7 +106,9 @@ int main(int argc, char** argv) try {
             std::cout << method << ',' << steps << ',' << batch << ',' << warmups << ','
                       << i+1 << ',' << ms << ',' << batch*1000.0/ms << ',';
             if (method.rfind("gpu-",0) == 0) std::cout << run.device_ms;
-            std::cout << ',' << run.workspace << ',' << run.allocated << ',' << error << '\n';
+            std::cout << ',' << run.workspace << ',' << run.allocated << ',' << error
+                      << ',' << run.fused_levels << ',' << run.threads_per_block << ',' << run.active_blocks_per_sm
+                      << ',' << run.shared_bytes << ',' << run.shared_limit_bytes << ',' << run.fallback << '\n';
         }
         if (error > 1e-8) throw std::runtime_error("absolute tolerance exceeded");
     }
