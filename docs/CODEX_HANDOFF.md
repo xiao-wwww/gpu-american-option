@@ -1,8 +1,10 @@
 # GPU 美式期权项目交接
 
-更新于 2026-12-02。当前分支 `study/auto-admission` 从 `study/calibrated-pricing` 的 `949365d` 延续。V2 选择器、功能测试和正式验收对应 `ccf0276`。同轮 V1/V2 对照使用旧分支已核对 SHA256 的发布二进制。报告重绘和插桩诊断与正式性能验收分开执行。[当前归档](../results/auto-20261202/REPORT.md) · [阶段状态](ROADMAP.md)
+阶段送审分支为 `delivery/single-gpu-baseline`，单卡定价与性能基线固定为 `f1aae4f8ab5d1343bcc1c2941bbe26490fd79ef1`（标签 `baseline/single-gpu-20261202`）。接续时先对照[申报书条款](REQUIREMENTS.md)和[合并说明](MERGE_REVIEW.md)。本机可实跑[最小 Demo](../demo/README.md)；取得另一架构后按[外部复核](EXTERNAL_REVIEW.md)重测该机 CPU、重新校准并独立验收。18 个原始 profiling 文件的源端回读和副本状态见[备份记录](PROFILE_BACKUP.md)。新 kernel 实验应另开任务。
 
-## 从本轮继续
+更新于 2026-12-02。基线分支 `study/auto-admission` 从 `study/calibrated-pricing` 的 `949365d` 延续。V2 选择器、功能测试和正式验收对应 `ccf0276`。同轮 V1/V2 对照使用旧分支已核对 SHA256 的发布二进制。报告重绘和插桩诊断与正式性能验收分开执行。[当前归档](../results/auto-20261202/REPORT.md) · [阶段状态](ROADMAP.md)
+
+## 复现本机 auto 验收
 
 使用 [Auto V2 复测说明](AUTO.md) 在新目录运行。当前发布表在 [admission/calibration.csv](../results/auto-20261202/admission/calibration.csv)，其来源、冻结时间与各次独立验收在 [manifest.json](../results/auto-20261202/admission/manifest.json)。只将通过准入与独立复核的 GPU 格点用于性能对外结论。CPU 控制格另列，尤其要检查读表开销是否超过该批次的定价耗时。
 

@@ -4,9 +4,20 @@
 
 CRR binomial-tree pricing on CPU and GPU, with a focus on rolling buffers, memory layout, and batched workloads.
 
-## 当前状态
+## 单卡阶段交付
 
-当前工作分支 `study/auto-admission` 使用 V2 校准表。原路径入口 `price_auto` 逐次读取当前文件，`CalibrationContext` 在构造和显式刷新时读取文件。只有完整单次调用与复用调用都在独立实验中胜过同轮单线程 CPU，GPU 推荐才可发布。校准覆盖逐份可检查的有序基准合约和精确格点。各格的实际路径、性能反例、首次调用和初始化成本见 [本轮自动报告](results/auto-20261202/REPORT.md)；复测入口与并发语义见 [Auto V2](docs/AUTO.md)。
+单卡基线固定在 [baseline/single-gpu-20261202](https://github.com/xiao-wwww/gpu-american-option/tree/baseline/single-gpu-20261202)（`f1aae4f`）。本次送审分支为 `delivery/single-gpu-baseline`。报告给出同轮单线程 CPU、显式 GPU、单次 auto 和复用 auto 的独立验收及首次调用成本。auto 的性能覆盖限于本机已验收格点与固定有序基准合约。
+
+| 评审入口 | 可检查的内容 |
+| --- | --- |
+| [申报要求与证据](docs/REQUIREMENTS.md) | 三份申报文本的版本差异、条款和各项完成状态 |
+| [阶段技术报告](docs/SINGLE_GPU_REPORT.md) · [最小 Demo](demo/README.md) | 同 N 数值结果、吞吐与波动、初始化与首次调用、CPU/GPU 实跑命令 |
+| [第二架构复核](docs/EXTERNAL_REVIEW.md) | 新机 CPU 分母、本机重新校准、动态检查、计数器和进程显存峰值 |
+| [原始 profiling 与独立备份](docs/PROFILE_BACKUP.md) · [合并审阅说明](docs/MERGE_REVIEW.md) | 源文件回读、容量与副本状态、相对 main 的审阅范围和剩余限制 |
+
+## 冻结基线的实测结果
+
+基线分支 `study/auto-admission` 使用 V2 校准表。原路径入口 `price_auto` 逐次读取当前文件，`CalibrationContext` 在构造和显式刷新时读取文件。只有完整单次调用与复用调用都在独立实验中胜过同轮单线程 CPU，GPU 推荐才可发布。校准覆盖逐份可检查的有序基准合约和精确格点。各格的实际路径、性能反例、首次调用和初始化成本见 [本轮自动报告](results/auto-20261202/REPORT.md)；复测入口与并发语义见 [Auto V2](docs/AUTO.md)。
 
 35 格最终发布 12 个 GPU 推荐、23 个 CPU 控制格。N=batch=1024 的独立验收中，直接 CPU 为 **198.069 ms**，V2 单次 **40.041 ms（4.947×）**，复用 **36.728 ms（5.393×）**。五轮分别有两轮和五轮达到 5×。N=256、batch=64 已撤销 GPU 推荐；另一次 V1/V2 同轮对照中，直接 CPU、旧单次、新单次和新复用分别为 **0.887、2.997、3.287、0.878 ms**。本机 DrvFS 上逐次读表仍影响小批量，CPU 控制格单列成本。[独立验收](results/auto-20261202/admission/revision-1/REPORT.md) · [前后对照](results/auto-20261202/comparison/summary.csv)
 
@@ -73,4 +84,4 @@ python3 bench/sweep.py build-gpu/crr_bench build-gpu/new-results --gpu
 
 GitHub 保存已提交并推送的版本；被忽略的文件和仅留在本地的修改不会自动备份。
 原始 profiling 文件单独留存在本机 `.local/profiles/`，仓库内保存采集记录和校验值。
-本轮逐件盘点了 10 个报告与 SQLite 文件，独立备份尚未核实。[路径、大小、校验结果和备份状态](results/repro-20261201/diagnostics/profile-archive.csv)
+交付时回读了 10 个报告与 SQLite 文件及 8 个原始日志，共 2,836,071 字节。独立备份目的地和副本仍待核实。[路径、容量、校验结果和备份状态](docs/PROFILE_BACKUP.md)

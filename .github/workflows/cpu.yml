@@ -13,6 +13,7 @@ jobs:
       - name: CPU pricing, auto fallback and convergence
         run: |
           ctest --test-dir build-ci --output-on-failure
+          python3 demo/run.py build-ci
           build-ci/crr_convergence --quick > build-ci/convergence.csv
           python3 -m unittest discover -s tests -p 'test_*.py' -v
           python3 tests/check_calibration_identity.py

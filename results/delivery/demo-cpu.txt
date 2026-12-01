@@ -1,0 +1,11 @@
+python3 demo/run.py build-delivery-cpu
+Fixed V2 American CRR portfolio: steps=512, batch=256, K=100, T=1, r=0.04
+put[0] S=90: 11.223808673496803   call[1] S=91: 4.4538570119781893
+Context route=cpu-rolling reason=missing-calibration; max abs error vs same-N CPU (256 prices)=0
+One fresh benchmark process per method, 2 warmups and 3 measured calls; times in ms.
+requested actual reason init first_call init_plus_first warm_median
+cpu-rolling cpu-rolling explicit - 13.392104 13.392104 13.423874
+auto cpu-rolling missing-calibration - 13.385892 13.385892 13.281775
+auto-reuse cpu-rolling missing-calibration 0.018826 13.246659 13.265485 13.234977
+init = reusable table construction; first_call = first warmup in that process.
+warm_median includes each call's complete pricing workspace, transfers and synchronization.

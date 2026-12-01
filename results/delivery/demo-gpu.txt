@@ -1,0 +1,13 @@
+python3 demo/run.py build-delivery-gpu --gpu --calibration results/auto-20261202/admission/calibration.csv
+Fixed V2 American CRR portfolio: steps=512, batch=256, K=100, T=1, r=0.04
+put[0] S=90: 11.223808673496801   call[1] S=91: 4.4538570119781893
+Context route=gpu-values256 reason=calibrated; max abs error vs same-N CPU (256 prices)=1.2434497875801753e-14
+One fresh benchmark process per method, 2 warmups and 3 measured calls; times in ms.
+requested actual reason init first_call init_plus_first warm_median
+cpu-rolling cpu-rolling explicit - 13.676858 13.676858 13.932017
+gpu-rolling gpu-rolling explicit - 222.019618 222.019618 8.892614
+gpu-values256 gpu-values256 explicit - 232.843130 232.843130 3.713132
+auto gpu-values256 calibrated - 252.794210 252.794210 5.835853
+auto-reuse gpu-values256 calibrated 2.809282 231.668875 234.478157 3.433947
+init = reusable table construction; first_call = first warmup in that process.
+warm_median includes each call's complete pricing workspace, transfers and synchronization.

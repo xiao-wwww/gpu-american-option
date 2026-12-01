@@ -1,0 +1,94 @@
+cmake -S . -B build-delivery-gpu -DCMAKE_BUILD_TYPE=Release -DCRR_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DCMAKE_CUDA_FLAGS=-lineinfo
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 11.4.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: <repo>/.local/toolchain/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: <repo>/.local/toolchain/cuda/include (found version "12.9.86")
+-- Configuring done (60.5s)
+-- Generating done (1.2s)
+-- Build files have been written to: <repo>/build-delivery-gpu
+gmake: Warning: File 'Makefile' has modification time 0.44 s in the future
+gmake[1]: Warning: File 'CMakeFiles/Makefile2' has modification time 0.32 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr.dir/progress.make' has modification time 0.22 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr_identity.dir/progress.make' has modification time 0.27 s in the future
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: Warning: File 'CMakeFiles/crr_identity.dir/progress.make' has modification time 0.24 s in the future
+gmake[2]: Warning: File 'CMakeFiles/crr.dir/progress.make' has modification time 0.18 s in the future
+[  8%] Building CXX object CMakeFiles/crr.dir/src/crr.cpp.o
+[  8%] Building CXX object CMakeFiles/crr_identity.dir/src/identity.cpp.o
+[ 13%] Linking CXX static library libcrr.a
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 13%] Built target crr
+gmake[2]: Warning: File 'libcrr.a' has modification time 0.58 s in the future
+[ 21%] Building CXX object CMakeFiles/cpu_tests.dir/tests/cpu.cpp.o
+[ 21%] Building CUDA object CMakeFiles/crr_gpu.dir/src/crr_gpu.cu.o
+[ 26%] Building CXX object CMakeFiles/selector_device_test.dir/tests/device_switch.cpp.o
+[ 30%] Linking CXX static library libcrr_identity.a
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 30%] Built target crr_identity
+gmake[2]: Warning: File 'libcrr.a' has modification time 0.1 s in the future
+[ 34%] Building CXX object CMakeFiles/selector_device_test.dir/src/auto.cpp.o
+[ 39%] Linking CXX executable cpu_tests
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 39%] Built target cpu_tests
+[ 43%] Linking CXX executable selector_device_test
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 43%] Built target selector_device_test
+[ 47%] Linking CXX static library libcrr_gpu.a
+[ 47%] Built target crr_gpu
+gmake[2]: Warning: File 'libcrr_gpu.a' has modification time 0.44 s in the future
+gmake[2]: Warning: File 'libcrr_gpu.a' has modification time 0.44 s in the future
+[ 60%] Building CXX object CMakeFiles/crr_convergence.dir/tests/convergence.cpp.o
+[ 60%] Building CXX object CMakeFiles/crr_auto.dir/src/auto.cpp.o
+[ 60%] Building CXX object CMakeFiles/gpu_tests.dir/tests/gpu.cpp.o
+[ 65%] Linking CXX executable gpu_tests
+[ 69%] Linking CXX executable crr_convergence
+[ 73%] Linking CXX static library libcrr_auto.a
+[ 73%] Built target crr_auto
+gmake[2]: Warning: File 'libcrr_auto.a' has modification time 0.4 s in the future
+gmake[2]: Warning: File 'libcrr_auto.a' has modification time 0.39 s in the future
+[ 82%] Building CXX object CMakeFiles/crr_demo_prices.dir/bench/demo_prices.cpp.o
+[ 82%] Building CXX object CMakeFiles/crr_bench.dir/bench/benchmark.cpp.o
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 82%] Built target gpu_tests
+[ 82%] Built target crr_convergence
+gmake[2]: Warning: File 'libcrr_auto.a' has modification time 0.049 s in the future
+[ 86%] Building CXX object CMakeFiles/auto_tests.dir/tests/auto.cpp.o
+[ 91%] Linking CXX executable crr_demo_prices
+[ 95%] Linking CXX executable crr_bench
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 95%] Built target crr_demo_prices
+[100%] Linking CXX executable auto_tests
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target crr_bench
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target auto_tests
+gmake[1]: warning:  Clock skew detected.  Your build may be incomplete.
+gmake: warning:  Clock skew detected.  Your build may be incomplete.
+Internal ctest changing into directory: <repo>/build-delivery-gpu
+Test project <repo>/build-delivery-gpu
+    Start 1: cpu
+1/4 Test #1: cpu ..............................   Passed    0.01 sec
+    Start 2: auto
+2/4 Test #2: auto .............................   Passed    0.46 sec
+    Start 3: selector-device-simulation
+3/4 Test #3: selector-device-simulation .......   Passed    0.01 sec
+    Start 4: gpu
+4/4 Test #4: gpu ..............................   Passed    0.81 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.32 sec
