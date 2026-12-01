@@ -3,6 +3,8 @@
 #include <cuda_runtime.h>
 
 #include <algorithm>
+#include <chrono>
+#include <ctime>
 #include <cmath>
 #include <limits>
 #include <stdexcept>
@@ -199,7 +201,7 @@ void configure_fusion(GpuMethod method, int steps, size_t batch, GpuResult& resu
 
 }  // namespace
 
-GpuResult gpu(const std::vector<Option>& options, int steps, GpuMethod method) {
+GpuResult gpu(const std::vector<Option>& options, int steps, GpuMethod method, GpuClockTrace* trace) {
     if (steps <= 0) {
         throw std::invalid_argument("steps must be positive");
     }
@@ -244,6 +246,16 @@ GpuResult gpu(const std::vector<Option>& options, int steps, GpuMethod method) {
           "copy contract parameters");
 
     Event begin, end;
+    std::chrono::steady_clock::time_point host_begin;
+#ifdef CLOCK_MONOTONIC_RAW
+    timespec raw_begin{}, raw_end{};
+#endif
+    if (trace) {
+        host_begin = std::chrono::steady_clock::now();
+#ifdef CLOCK_MONOTONIC_RAW
+        if (clock_gettime(CLOCK_MONOTONIC_RAW, &raw_begin)) throw std::runtime_error("read raw clock");
+#endif
+    }
     check(cudaEventRecord(begin.handle), "record begin");
     build_stocks<<<blocks(stock_count), block_size>>>(params.data, batch, n, stocks.data);
     check(cudaGetLastError(), "build_stocks launch");
@@ -275,6 +287,15 @@ GpuResult gpu(const std::vector<Option>& options, int steps, GpuMethod method) {
     }
     check(cudaEventRecord(end.handle), "record end");
     check(cudaEventSynchronize(end.handle), "synchronize rollback");
+    if (trace) {
+#ifdef CLOCK_MONOTONIC_RAW
+        if (clock_gettime(CLOCK_MONOTONIC_RAW, &raw_end)) throw std::runtime_error("read raw clock");
+        trace->raw_window_ms = 1000.0 * (raw_end.tv_sec-raw_begin.tv_sec)
+                             + 1e-6 * (raw_end.tv_nsec-raw_begin.tv_nsec);
+#endif
+        trace->host_window_ms = std::chrono::duration<double,std::milli>(
+            std::chrono::steady_clock::now()-host_begin).count();
+    }
     float elapsed;
     check(cudaEventElapsedTime(&elapsed, begin.handle, end.handle), "measure device time");
     result.device_ms = elapsed;

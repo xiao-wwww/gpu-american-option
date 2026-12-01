@@ -1,4 +1,5 @@
 #include "crr.hpp"
+#include "crr_identity.hpp"
 #ifdef CRR_ENABLE_CUDA
 #include "crr_gpu.hpp"
 #endif
@@ -45,9 +46,10 @@ struct Run {
     int fused_levels = 0, threads_per_block = 0, active_blocks_per_sm = 0;
     std::size_t shared_bytes = 0, shared_limit_bytes = 0;
     bool fallback = false;
+    double host_window_ms = 0, raw_window_ms = 0;
 };
 
-Run price(const std::string& method, const std::vector<crr::Option>& options, int steps) {
+Run price(const std::string& method, const std::vector<crr::Option>& options, int steps, bool probe) {
 #ifdef CRR_ENABLE_CUDA
     if (method.rfind("gpu-", 0) == 0) {
         using M = crr::GpuMethod;
@@ -58,10 +60,12 @@ Run price(const std::string& method, const std::vector<crr::Option>& options, in
         auto entry = std::find_if(std::begin(methods), std::end(methods),
                                   [&](const auto& item) { return item.first == method; });
         if (entry == std::end(methods)) throw std::invalid_argument("unknown method: " + method);
-        auto result = crr::gpu(options, steps, entry->second);
+        crr::GpuClockTrace trace;
+        auto result = crr::gpu(options, steps, entry->second, probe ? &trace : nullptr);
         return {std::move(result.prices), result.device_ms, result.workspace_bytes,
                 result.allocated_bytes, result.fused_levels, result.threads_per_block,
-                result.active_blocks_per_sm, result.shared_bytes, result.shared_limit_bytes, result.fallback};
+                result.active_blocks_per_sm, result.shared_bytes, result.shared_limit_bytes, result.fallback,
+                trace.host_window_ms, trace.raw_window_ms};
     }
 #endif
     if (method != "cpu-full" && method != "cpu-rolling")
@@ -78,8 +82,13 @@ Run price(const std::string& method, const std::vector<crr::Option>& options, in
 }
 
 int main(int argc, char** argv) try {
-    if (argc != 6) throw std::invalid_argument(
-        "usage: crr_bench METHOD STEPS BATCH WARMUPS REPETITIONS");
+    if (argc == 2 && std::string_view(argv[1]) == "--fingerprint") {
+        std::cout << crr::calibration_fingerprint() << '\n';
+        return 0;
+    }
+    const bool probe = argc == 7 && std::string_view(argv[6]) == "--clock-probe";
+    if (argc != 6 && !probe) throw std::invalid_argument(
+        "usage: crr_bench METHOD STEPS BATCH WARMUPS REPETITIONS [--clock-probe]");
     const std::string method = argv[1];
     const int steps = positive(argv[2]), batch = positive(argv[3]);
     const int warmups = positive(argv[4]), reps = positive(argv[5]);
@@ -89,10 +98,12 @@ int main(int argc, char** argv) try {
 
     std::cout << "method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,"
                  "workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,"
-                 "active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback\n" << std::setprecision(17);
+                 "active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback";
+    if (probe) std::cout << ",host_event_window_ms,raw_event_window_ms";
+    std::cout << '\n' << std::setprecision(17);
     for (int i = -warmups; i < reps; ++i) {
         const auto start = std::chrono::steady_clock::now();
-        auto run = price(method, options, steps);
+        auto run = price(method, options, steps, probe);
         const auto stop = std::chrono::steady_clock::now();
         const double ms = std::chrono::duration<double,std::milli>(stop-start).count();
         if (run.prices.size() != reference.size()) throw std::runtime_error("wrong batch size");
@@ -108,7 +119,9 @@ int main(int argc, char** argv) try {
             if (method.rfind("gpu-",0) == 0) std::cout << run.device_ms;
             std::cout << ',' << run.workspace << ',' << run.allocated << ',' << error
                       << ',' << run.fused_levels << ',' << run.threads_per_block << ',' << run.active_blocks_per_sm
-                      << ',' << run.shared_bytes << ',' << run.shared_limit_bytes << ',' << run.fallback << '\n';
+                      << ',' << run.shared_bytes << ',' << run.shared_limit_bytes << ',' << run.fallback;
+            if (probe) std::cout << ',' << run.host_window_ms << ',' << run.raw_window_ms;
+            std::cout << '\n';
         }
         if (error > 1e-8) throw std::runtime_error("absolute tolerance exceeded");
     }

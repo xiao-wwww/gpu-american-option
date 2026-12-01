@@ -23,7 +23,10 @@ struct GpuResult {
     bool fallback = false;
 };
 
-GpuResult gpu(const std::vector<Option>& options, int steps, GpuMethod method);
+// Optional diagnostics around cudaEventRecord(begin)..cudaEventSynchronize(end).
+struct GpuClockTrace { double host_window_ms = 0, raw_window_ms = 0; };
+GpuResult gpu(const std::vector<Option>& options, int steps, GpuMethod method,
+              GpuClockTrace* trace = nullptr);
 GpuResult gpu(const std::vector<Option>& options, int steps, bool rolling);
 
 }  // namespace crr
