@@ -13,8 +13,12 @@
 | 性能与 profiling | 15 组配置、105 个原始样本、Nsight 实测 | 比较四种方法，分别记录端到端、设备时间线与 kernel 活跃时间 | [完成首轮](../results/benchmark/summary.csv) · [profiling](../results/profile/README.md) |
 | 共享内存融合 | 尾部融合、价值行融合、价值与标的表融合 | 六个候选经 CPU 对照，实测资源回退边界；目标负载按历史 CPU 基线超过 5 倍 | [完成](../results/fusion/STUDY.md) |
 | 硬件计数器与动态诊断 | 宽/中/窄层采样、memcheck、racecheck、synccheck | 本机首次采样被驱动拒绝；三项检查均未能启用 WDDM 调试 | [受限，留存日志](../results/fusion/DIAGNOSTICS.md) |
+| 分层校准与复测 | 35 格、913 个显式样本、分轮和总体统计、三张图 | 同轮 CPU 分母，验证目标、交界及 N=6335/6336 回退两侧 | [完成](../results/repro-20261201/REPORT.md) |
+| 美式收敛与自动选择 | 6 组合约、66 行收敛结果、版本化校准表与保守 CPU 回退 | CPU-only CTest 2/2，CUDA 构建 3/3，记录选择成本和参考网格稳定性 | [正确性](../results/repro-20261201/ctest.txt) · [收敛](../results/repro-20261201/convergence.csv) · [auto](../results/repro-20261201/auto-samples.csv) |
+| 自动报告与持续集成 | quick / full / 离线重绘，GitHub 托管 CPU 构建 | 原始数据、执行清单和复跑说明可从统一入口生成 | [复现说明](REPRODUCTION.md) · [CPU 工作流](../.github/workflows/cpu.yml) |
+| 环境受限与外部复核 | WDDM 动态检查、可靠的进程显存峰值、第二种 GPU 架构、profiling 独立备份 | 当前显卡的计时探针已运行，历史时基异常原因仍未知 | [诊断与外部待办](../results/repro-20261201/diagnostics/limits.md) · [计时复核](../results/repro-20261201/diagnostics/timing.md) |
 
-首轮逐层滚动版实现 4.09 倍加速；二维线程映射对照未提升吞吐。本轮独立分支 `perf/shared-rollback` 的全程融合在 N=batch=1024 下达到 5.368 倍（固定历史 CPU）和 5.742 倍（同轮 CPU）。[首轮候选](../results/variant/README.md) · [扩展矩阵](../results/fusion/expand/summary.csv)
+首轮逐层滚动版实现 4.09 倍加速。第二轮 `perf/shared-rollback` 的全程融合在 N=batch=1024 下达到 5.742 倍（同轮 CPU）。本轮 `study/calibrated-pricing` 的九轮交错复测得到 5.891 倍；含自动选择开销的独立对照得到 5.243 倍。跨轮的功耗、时钟和尾部延迟见各轮实测记录。[首轮候选](../results/variant/README.md) · [第二轮扩展矩阵](../results/fusion/expand/summary.csv) · [本轮分轮统计](../results/repro-20261201/rounds.csv)
 
 ## 模型约定需明确的内容
 

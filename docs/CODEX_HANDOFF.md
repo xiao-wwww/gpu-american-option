@@ -1,6 +1,14 @@
 # GPU 美式期权项目交接
 
-更新于 2026-12-01。独立分支 `perf/shared-rollback` 从 `4716d069` 开始。共享内存候选代码和测试在 `a0942ae`，直接对照脚本在 `6f86276`，两种实现的时间线采集在 `09bd6dc`。下文分别记录首轮基线和本轮结果。[阶段状态](ROADMAP.md)
+更新于 2026-12-01。当前分支 `study/calibrated-pricing` 从 `perf/shared-rollback` 的 `a9bfeea` 延续。显式校准测量对应 `994600a`，auto 与 CPU CI 对应 `1ee8356`，本机整体验证对应 `e6150d7`。原始实验均按轮次独立存放。[本轮执行清单与报告](../results/repro-20261201/REPORT.md) · [阶段状态](ROADMAP.md)
+
+## 从本轮继续
+
+- 在 WSL 依照统一入口选择 `quick` 或 `full`，输出到新的空目录。通过 `--phase report` 可仅重绘已有报告。完整结果含 913 个显式样本、分轮统计、校准表和独立的 auto 验证。显式测量阶段起止均记录到交流供电、Silent 计划。逐进程遥测记录温度和时钟。热状态与供电变化后应重新校准。[复测命令](REPRODUCTION.md) · [运行条件及逐进程记录](../results/repro-20261201/telemetry.csv)
+- 目标负载的显式融合中位为 35.792 ms、P95 为 58.347 ms。auto 的独立实测为 37.714 ms，相对同轮 CPU 为 5.243×。每次调用都校验指纹并读取表，N=256、batch=64 在复核时显式 CPU 已略快于 GPU，auto 在该格进一步落后。交界附近需要复测选路的总成本。[同轮对照](../results/repro-20261201/auto-samples.csv)
+- `gpu-values256` 在 N=6335 恰好用足 101,376 字节/块。batch=16 时，从 N=6335 到 6336，显式请求的耗时从 33.040 增至 73.204 ms，后者实际执行 `gpu-rolling`。若以后改进大步数，可单独实验分段反推并保留这两点作对照。[资源、路径和各格耗时](../results/repro-20261201/summary.csv)
+- CPU-only CTest 2/2，CUDA CTest 3/3。六组合约的高步数参考采用 N=16384，另查 8192 和 16385 两张网格。WDDM 调试接口仍无法初始化，三项 Compute Sanitizer 检查均未完成。目标进程未报告可用于重建峰值的显存数据。另一类 GPU 的构建与校准需在授权环境上执行。[CPU 日志](../results/repro-20261201/cpu-only.txt) · [GPU 与 auto 日志](../results/repro-20261201/ctest.txt) · [动态检查与限制](../results/repro-20261201/diagnostics/limits.md)
+- 原筛选 125/336 行的 event 超过主机端到端。新显式测量 0/608，独立双时钟探针 0/72。已核查同步和逐行配对；历史根因仍未知。原始 Nsight 报告与 SQLite 共 10 项，8 项匹配先前登记值，2 项在本清单首次盘点，独立备份均待确认。[诊断记录](../results/repro-20261201/diagnostics/timing.md) · [文件清单](../results/repro-20261201/diagnostics/profile-archive.csv)
 
 ## 在本机继续工作
 
@@ -30,7 +38,7 @@ CPU 检查覆盖独立路径枚举、欧式 Black–Scholes 收敛、美式提�
 
 在 N=1024、batch=64 的实机跟踪中，1026 次 kernel 活跃时长合计 3.161 ms，首尾跨度 13.209 ms，间隔占 76.1%。batch=1024 时活跃时长升至 40.481 ms，占 45.084 ms 首尾跨度的 89.8%。大批量下，进一步提速需关注反推 kernel 本身。二维网格候选在该负载未缩短端到端中位数，其源码补丁和失败对照已保留。[profiling 报告与校验值](../results/profile/README.md) · [线程映射对照](../results/variant/README.md)
 
-## 接续点
+## 第二轮融合实验
 
 本轮首选方法为 `gpu-values256`，在单个 block 内为一份合约逐层交换两个 shared double 行。原版可用 `gpu-rolling` 独立复测。新接口 `gpu(options, steps, GpuMethod)` 可显式选择两种尾部融合阈值和四种全程融合配置，既有 bool 接口继续调用原逐层实现。超限时同一次调用回退到 GPU rolling，返回的 `fallback` 和 `fused_levels` 可验证实际路径。此 GPU 的 B 配置从 6336 步、C 配置从 3168 步起触发共享容量回退。[实现](../src/crr_gpu.cu) · [验证](../results/fusion/validation/ctest.txt)
 

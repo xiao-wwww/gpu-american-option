@@ -1,0 +1,39 @@
+Independent smoke run of both the combined entry point and the checkpointed finish path.
+$ python3 bench/study.py quick build-study build-study/quick-validation
+exit=0
+$ python3 bench/study.py quick build-study build-study/quick-validation --phase finish
+exit=0
+Source commit e6150d78c179281d89fc7b26132c4cb4f13a68fe
+Binary SHA256 02e4efc6e36717e216c5d7e3a5961080d471b5d4d173d7749b2d4649f9080fbc
+Explicit raw rows: 40
+Auto/control raw rows: 94
+Convergence rows: 24
+100% tests passed, 0 tests failed out of 3
+Products verified on disk (SHA256):
+acfc3476bb741f4fdfcb4546a85edad89042179fda198a07d83184b316e96b2e  memory.png
+d33d3b8f30f180fb33f215ba779cb69068e9721a8841926a5d1070c010e50d82  speedup.png
+a0ab5598c0f2c5bca9238d0ab72c93e69a586bc92d4460e508740aca43e6cae7  target-latency.png
+ec1dd1a785f2403f0c38799c86f2889c070fd63deb0e4917cde708f0820f8688  REPORT.md
+Actual stage results:
+utc,item,status,detail
+2026-12-01T14:44:33.406+00:00,explicit matrix,passed,5 measured shapes
+2026-12-01T14:44:34.407+00:00,full-tree safety,passed,"(256,1) measured. Other estimates and decisions in full-tree-plan.csv"
+2026-12-01T14:44:34.676+00:00,calibration,passed,5 exact measured cells
+2026-12-01T14:44:36.156+00:00,CTest,passed,ctest --test-dir build-study -V
+2026-12-01T14:44:36.484+00:00,convergence,passed,convergence.csv
+2026-12-01T14:44:54.284+00:00,auto,passed,auto-samples.csv
+2026-12-01T14:44:56.490+00:00,timing probe,passed,18 independent diagnostic samples; historical cause unresolved
+2026-12-01T14:44:56.567+00:00,memcheck,skipped,quick profile
+2026-12-01T14:44:56.571+00:00,racecheck,skipped,quick profile
+2026-12-01T14:44:56.578+00:00,synccheck,skipped,quick profile
+2026-12-01T14:44:56.818+00:00,second GPU architecture,external,only current device measured; independent recalibration required
+2026-12-01T14:44:56.822+00:00,process VRAM peak,limited,instantaneous snapshots cannot establish a process peak
+2026-12-01T14:47:04.694+00:00,timing probe,passed,18 independent diagnostic samples; historical cause unresolved
+2026-12-01T14:47:04.770+00:00,memcheck,skipped,quick profile
+2026-12-01T14:47:04.776+00:00,racecheck,skipped,quick profile
+2026-12-01T14:47:04.781+00:00,synccheck,skipped,quick profile
+2026-12-01T14:47:05.022+00:00,second GPU architecture,external,only current device measured; independent recalibration required
+2026-12-01T14:47:05.026+00:00,process VRAM peak,limited,instantaneous snapshots cannot establish a process peak
+Offline control: copied the complete full dataset into build-study/offline-redraw-check.
+$ python3 bench/study.py full build-study build-study/offline-redraw-check --phase report
+exit=0. REPORT.md, speedup.png, memory.png and target-latency.png each matched the full archive SHA256 after redraw.

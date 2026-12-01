@@ -1,0 +1,36 @@
+steps,batch,cpu_tree_workspace,gpu_tree_allocation,safety_budget_bytes,decision
+256,1,269328,269376,134217728,measure
+256,16,269328,4310016,134217728,skip: full tree outside crossover comparison
+256,32,269328,8620032,134217728,skip: full tree outside crossover comparison
+256,64,269328,17240064,134217728,skip: full tree outside crossover comparison
+256,256,269328,68960256,134217728,skip: full tree outside crossover comparison
+512,1,1062928,1062976,134217728,skip: full tree outside crossover comparison
+512,16,1062928,17007616,134217728,skip: full tree outside crossover comparison
+512,32,1062928,34015232,134217728,skip: full tree outside crossover comparison
+512,64,1062928,68030464,134217728,skip: full tree outside crossover comparison
+512,256,1062928,272121856,134217728,skip: allocation exceeds study budget
+1024,1,4222992,4223040,134217728,skip: full tree outside crossover comparison
+1024,4,4222992,16892160,134217728,skip: full tree outside crossover comparison
+1024,8,4222992,33784320,134217728,skip: full tree outside crossover comparison
+1024,16,4222992,67568640,134217728,skip: full tree outside crossover comparison
+1024,256,4222992,1081098240,134217728,skip: allocation exceeds study budget
+1024,1024,4222992,4324392960,134217728,skip: allocation exceeds study budget
+2048,1,16834576,16834624,134217728,skip: full tree outside crossover comparison
+2048,4,16834576,67338496,134217728,skip: full tree outside crossover comparison
+2048,8,16834576,134676992,134217728,skip: allocation exceeds study budget
+2048,16,16834576,269353984,134217728,skip: allocation exceeds study budget
+2048,256,16834576,4309663744,134217728,skip: allocation exceeds study budget
+4096,1,67223568,67223616,134217728,skip: full tree outside crossover comparison
+4096,4,67223568,268894464,134217728,skip: allocation exceeds study budget
+4096,8,67223568,537788928,134217728,skip: allocation exceeds study budget
+4096,16,67223568,1075577856,134217728,skip: allocation exceeds study budget
+4096,64,67223568,4302311424,134217728,skip: allocation exceeds study budget
+6335,1,160706296,160706344,134217728,skip: allocation exceeds study budget
+6335,16,160706296,2571301504,134217728,skip: allocation exceeds study budget
+6336,1,160757008,160757056,134217728,skip: allocation exceeds study budget
+6336,16,160757008,2572112896,134217728,skip: allocation exceeds study budget
+8192,1,268664848,268664896,134217728,skip: allocation exceeds study budget
+8192,4,268664848,1074659584,134217728,skip: allocation exceeds study budget
+8192,8,268664848,2149319168,134217728,skip: allocation exceeds study budget
+8192,16,268664848,4298638336,134217728,skip: allocation exceeds study budget
+8192,64,268664848,17194553344,134217728,skip: allocation exceeds study budget

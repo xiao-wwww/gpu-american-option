@@ -1,0 +1,166 @@
+Internal ctest changing into directory: ./build-study
+UpdateCTestConfiguration  from :./build-study/DartConfiguration.tcl
+UpdateCTestConfiguration  from :./build-study/DartConfiguration.tcl
+Test project ./build-study
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: cpu
+
+1: Test command: ./build-study/cpu_tests
+1: Working Directory: ./build-study
+1: Test timeout computed to be: 10000000
+1: max_abs_full_minus_rolling=0 max_abs_rolling_minus_path_oracle=7.105427357601e-14
+1: call steps=16 tree=9.10652621293335 BS=9.22700550815404 abs_error=0.120479295220687
+1: call steps=64 tree=9.19669075894302 BS=9.22700550815404 abs_error=0.030314749211021
+1: call steps=256 tree=9.21941543013259 BS=9.22700550815404 abs_error=0.00759007802144573
+1: call steps=1024 tree=9.22510728938975 BS=9.22700550815404 abs_error=0.00189821876428731
+1: put steps=16 tree=6.20960133232922 BS=6.33008062754993 abs_error=0.120479295220706
+1: put steps=64 tree=6.29976587833887 BS=6.33008062754993 abs_error=0.0303147492110574
+1: put steps=256 tree=6.32249054952842 BS=6.33008062754993 abs_error=0.00759007802150791
+1: put steps=1024 tree=6.32818240878561 BS=6.33008062754993 abs_error=0.00189821876431484
+1: PASS 261 checks
+1/3 Test #1: cpu ..............................   Passed    0.01 sec
+test 2
+    Start 2: auto
+
+2: Test command: ./build-study/auto_tests
+2: Working Directory: ./build-study
+2: Test timeout computed to be: 10000000
+2: steps=31 batch=3 actual=cpu-rolling reason=calibrated fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=missing-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=stale-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=31 batch=3 actual=cpu-rolling reason=invalid-calibration fallback=0
+2: steps=34 batch=3 actual=cpu-rolling reason=unmeasured-shape fallback=0
+2: steps=31 batch=2 actual=cpu-rolling reason=unmeasured-shape fallback=0
+2: steps=32 batch=3 actual=cpu-rolling reason=unsupported-portfolio fallback=0
+2: steps=32 batch=3 actual=cpu-rolling reason=unsupported-portfolio fallback=0
+2: steps=32 batch=3 actual=cpu-rolling reason=unsupported-portfolio fallback=0
+2: steps=32 batch=3 actual=gpu-rolling reason=calibrated fallback=0
+2: steps=33 batch=3 actual=gpu-values256 reason=calibrated fallback=0
+2: steps=6336 batch=1 actual=gpu-rolling reason=device-fallback fallback=1
+2: Auto pricing checks passed
+2/3 Test #2: auto .............................   Passed    0.44 sec
+test 3
+    Start 3: gpu
+
+3: Test command: ./build-study/gpu_tests
+3: Working Directory: ./build-study
+3: Test timeout computed to be: 10000000
+3: mode=full steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=rolling steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=tail128 steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=tail256 steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=values128 steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=values256 steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=stocks128 steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=stocks256 steps=1 batch=0 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=full steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=rolling steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=tail128 steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=tail256 steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=values128 steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=values256 steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=stocks128 steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=stocks256 steps=2 batch=2 active=0 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=0
+3: mode=full steps=1 batch=259 active=256 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=rolling steps=1 batch=259 active=256 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=tail128 steps=1 batch=259 active=256 fused_levels=1 shared_bytes=32 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=tail256 steps=1 batch=259 active=256 fused_levels=1 shared_bytes=32 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=values128 steps=1 batch=259 active=256 fused_levels=1 shared_bytes=32 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=values256 steps=1 batch=259 active=256 fused_levels=1 shared_bytes=32 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=stocks128 steps=1 batch=259 active=256 fused_levels=1 shared_bytes=56 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=stocks256 steps=1 batch=259 active=256 fused_levels=1 shared_bytes=56 fallback=0 max_abs_error=7.5495165674510645e-15
+3: mode=full steps=32 batch=259 active=256 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=rolling steps=32 batch=259 active=256 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=tail128 steps=32 batch=259 active=256 fused_levels=32 shared_bytes=528 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=tail256 steps=32 batch=259 active=256 fused_levels=32 shared_bytes=528 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=values128 steps=32 batch=259 active=256 fused_levels=32 shared_bytes=528 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=values256 steps=32 batch=259 active=256 fused_levels=32 shared_bytes=528 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=stocks128 steps=32 batch=259 active=256 fused_levels=32 shared_bytes=1048 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=stocks256 steps=32 batch=259 active=256 fused_levels=32 shared_bytes=1048 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=full steps=129 batch=259 active=256 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=rolling steps=129 batch=259 active=256 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=tail128 steps=129 batch=259 active=256 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=tail256 steps=129 batch=259 active=256 fused_levels=129 shared_bytes=2080 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=values128 steps=129 batch=259 active=256 fused_levels=129 shared_bytes=2080 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=values256 steps=129 batch=259 active=256 fused_levels=129 shared_bytes=2080 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=stocks128 steps=129 batch=259 active=256 fused_levels=129 shared_bytes=4152 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=stocks256 steps=129 batch=259 active=256 fused_levels=129 shared_bytes=4152 fallback=0 max_abs_error=1.4210854715202004e-14
+3: mode=full steps=513 batch=4 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=rolling steps=513 batch=4 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=tail128 steps=513 batch=4 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=tail256 steps=513 batch=4 active=4 fused_levels=256 shared_bytes=4112 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=values128 steps=513 batch=4 active=4 fused_levels=513 shared_bytes=8224 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=values256 steps=513 batch=4 active=4 fused_levels=513 shared_bytes=8224 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=stocks128 steps=513 batch=4 active=4 fused_levels=513 shared_bytes=16440 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=stocks256 steps=513 batch=4 active=4 fused_levels=513 shared_bytes=16440 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=full steps=127 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=rolling steps=127 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=tail128 steps=127 batch=6 active=4 fused_levels=127 shared_bytes=2048 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=tail256 steps=127 batch=6 active=4 fused_levels=127 shared_bytes=2048 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=values128 steps=127 batch=6 active=4 fused_levels=127 shared_bytes=2048 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=values256 steps=127 batch=6 active=4 fused_levels=127 shared_bytes=2048 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=stocks128 steps=127 batch=6 active=4 fused_levels=127 shared_bytes=4088 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=stocks256 steps=127 batch=6 active=4 fused_levels=127 shared_bytes=4088 fallback=0 max_abs_error=5.3290705182007514e-15
+3: mode=full steps=128 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=rolling steps=128 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=tail128 steps=128 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=tail256 steps=128 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=values128 steps=128 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=values256 steps=128 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=stocks128 steps=128 batch=6 active=4 fused_levels=128 shared_bytes=4120 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=stocks256 steps=128 batch=6 active=4 fused_levels=128 shared_bytes=4120 fallback=0 max_abs_error=3.5527136788005009e-15
+3: mode=full steps=255 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=rolling steps=255 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=tail128 steps=255 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=tail256 steps=255 batch=6 active=4 fused_levels=255 shared_bytes=4096 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=values128 steps=255 batch=6 active=4 fused_levels=255 shared_bytes=4096 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=values256 steps=255 batch=6 active=4 fused_levels=255 shared_bytes=4096 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=stocks128 steps=255 batch=6 active=4 fused_levels=255 shared_bytes=8184 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=stocks256 steps=255 batch=6 active=4 fused_levels=255 shared_bytes=8184 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=full steps=256 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=rolling steps=256 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=tail128 steps=256 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=tail256 steps=256 batch=6 active=4 fused_levels=256 shared_bytes=4112 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=values128 steps=256 batch=6 active=4 fused_levels=256 shared_bytes=4112 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=values256 steps=256 batch=6 active=4 fused_levels=256 shared_bytes=4112 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=stocks128 steps=256 batch=6 active=4 fused_levels=256 shared_bytes=8216 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=stocks256 steps=256 batch=6 active=4 fused_levels=256 shared_bytes=8216 fallback=0 max_abs_error=1.7763568394002505e-15
+3: mode=full steps=257 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=rolling steps=257 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=tail128 steps=257 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=tail256 steps=257 batch=6 active=4 fused_levels=256 shared_bytes=4112 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=values128 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=4128 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=values256 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=4128 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=stocks128 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=8248 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=stocks256 steps=257 batch=6 active=4 fused_levels=257 shared_bytes=8248 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=full steps=1024 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=rolling steps=1024 batch=6 active=4 fused_levels=0 shared_bytes=0 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=tail128 steps=1024 batch=6 active=4 fused_levels=128 shared_bytes=2064 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=tail256 steps=1024 batch=6 active=4 fused_levels=256 shared_bytes=4112 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=values128 steps=1024 batch=6 active=4 fused_levels=1024 shared_bytes=16400 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=values256 steps=1024 batch=6 active=4 fused_levels=1024 shared_bytes=16400 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=stocks128 steps=1024 batch=6 active=4 fused_levels=1024 shared_bytes=32792 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=stocks256 steps=1024 batch=6 active=4 fused_levels=1024 shared_bytes=32792 fallback=0 max_abs_error=1.0658141036401503e-14
+3: mode=values128 steps=6335 batch=1 active=1 fused_levels=6335 shared_bytes=101376 fallback=0 max_abs_error=2.2204460492503131e-16
+3: mode=values128 steps=6336 batch=1 active=1 fused_levels=0 shared_bytes=0 fallback=1 max_abs_error=4.9960036108132044e-16
+3: mode=values256 steps=6335 batch=1 active=1 fused_levels=6335 shared_bytes=101376 fallback=0 max_abs_error=2.2204460492503131e-16
+3: mode=values256 steps=6336 batch=1 active=1 fused_levels=0 shared_bytes=0 fallback=1 max_abs_error=4.9960036108132044e-16
+3: mode=stocks128 steps=3167 batch=1 active=1 fused_levels=3167 shared_bytes=101368 fallback=0 max_abs_error=3.3306690738754696e-16
+3: mode=stocks128 steps=3168 batch=1 active=1 fused_levels=0 shared_bytes=0 fallback=1 max_abs_error=1.1102230246251565e-16
+3: mode=stocks256 steps=3167 batch=1 active=1 fused_levels=3167 shared_bytes=101368 fallback=0 max_abs_error=3.3306690738754696e-16
+3: mode=stocks256 steps=3168 batch=1 active=1 fused_levels=0 shared_bytes=0 fallback=1 max_abs_error=1.1102230246251565e-16
+3: GPU correctness checks passed
+3/3 Test #3: gpu ..............................   Passed    0.72 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =   1.20 sec
