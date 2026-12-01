@@ -1,8 +1,16 @@
 # GPU 美式期权项目交接
 
-更新于 2026-12-01。当前分支 `study/calibrated-pricing` 从 `perf/shared-rollback` 的 `a9bfeea` 延续。显式校准测量对应 `994600a`，auto 与 CPU CI 对应 `1ee8356`，本机整体验证对应 `e6150d7`。原始实验均按轮次独立存放。[本轮执行清单与报告](../results/repro-20261201/REPORT.md) · [阶段状态](ROADMAP.md)
+更新于 2026-12-02。当前分支 `study/auto-admission` 从 `study/calibrated-pricing` 的 `949365d` 延续。V2 选择器、功能测试和正式验收对应 `ccf0276`。同轮 V1/V2 对照使用旧分支已核对 SHA256 的发布二进制。报告重绘和插桩诊断与正式性能验收分开执行。[当前归档](../results/auto-20261202/REPORT.md) · [阶段状态](ROADMAP.md)
 
 ## 从本轮继续
+
+使用 [Auto V2 复测说明](AUTO.md) 在新目录运行。当前发布表在 [admission/calibration.csv](../results/auto-20261202/admission/calibration.csv)，其来源、冻结时间与各次独立验收在 [manifest.json](../results/auto-20261202/admission/manifest.json)。只将通过准入与独立复核的 GPU 格点用于性能对外结论。CPU 控制格另列，尤其要检查读表开销是否超过该批次的定价耗时。
+
+本机 19 个原 GPU 提名中保留 12 个（9 个全程融合、3 个逐层 rolling）。冻结表独立验证的 35 个格点均通过功能测试。N=256、batch=64 在单次和复用两入口都路由到 CPU；显式 CPU 与复用时延在前后对照中接近，单次仍受读表开销影响。N=batch=1024 的五轮最终验收中，单次与复用总体分别为 4.947×、5.393×。两者使用相同的每次调用独立定价工作区。[逐格结果和原始样本](../results/auto-20261202/admission/revision-1/REPORT.md)
+
+测试 GPU 切换的 CPU CI 使用链接级模拟设备；本机另有实卡的定价与资源回退验证。后续在第二种物理 GPU 架构上仍须独立校准。文件原子替换后，复用上下文须由调用方显式刷新。外部动态检查、进程显存峰值与 profiling 独立备份仍待具备相应条件的环境。
+
+## 上一轮 V1 实验
 
 - 在 WSL 依照统一入口选择 `quick` 或 `full`，输出到新的空目录。通过 `--phase report` 可仅重绘已有报告。完整结果含 913 个显式样本、分轮统计、校准表和独立的 auto 验证。显式测量阶段起止均记录到交流供电、Silent 计划。逐进程遥测记录温度和时钟。热状态与供电变化后应重新校准。[复测命令](REPRODUCTION.md) · [运行条件及逐进程记录](../results/repro-20261201/telemetry.csv)
 - 目标负载的显式融合中位为 35.792 ms、P95 为 58.347 ms。auto 的独立实测为 37.714 ms，相对同轮 CPU 为 5.243×。每次调用都校验指纹并读取表，N=256、batch=64 在复核时显式 CPU 已略快于 GPU，auto 在该格进一步落后。交界附近需要复测选路的总成本。[同轮对照](../results/repro-20261201/auto-samples.csv)

@@ -1,0 +1,71 @@
+stage,steps,batch,expected,planned_rounds,planned_reps,functional_status,performance_status,decision,reason,one_shot_speedup,reuse_speedup,min_round_speedup
+selection,256,64,gpu-values256,3,5,passed,slower,cpu-rolling,an auto median did not beat explicit CPU,0.24806935267906458,0.9594586197177473,0.24972769752482946
+selection,1024,1024,gpu-values256,5,7,passed,accepted,gpu-values256,both auto paths met margin and won every round,5.297650634708154,5.731480378561323,4.903604397846662
+selection,256,32,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.14150448535136811,1.0277669658983024,0.1284456760884356
+selection,512,16,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.2457986134598534,1.0170552848470804,0.23682069465995645
+selection,512,32,gpu-values256,3,5,passed,slower,cpu-rolling,an auto median did not beat explicit CPU,0.4211604847666822,1.4057015455640964,0.3836500694258064
+selection,1024,8,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.36414814652843647,1.001542965287353,0.3559222266945455
+selection,1024,16,gpu-values256,3,5,passed,slower,cpu-rolling,an auto median did not beat explicit CPU,0.6208208759924384,1.2674825947722914,0.5470974042624159
+selection,2048,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.5220504019293174,0.9853189811110523,0.5078235511966208
+selection,2048,8,gpu-values256,3,5,passed,slower,cpu-rolling,an auto median did not beat explicit CPU,0.8785735112165652,1.399361577024448,0.871943179592847
+selection,4096,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.8867704948582068,0.9738860571783855,0.8568704776115867
+selection,4096,8,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,1.4663473869399872,1.7174242196767864,1.451415752293887
+selection,8192,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.9161244076160328,1.0387839770736076,0.824232103602121
+selection,8192,8,gpu-rolling,3,5,passed,uncertain,cpu-rolling,margin or round consistency insufficient,1.0320741545928858,1.0648055665822904,0.9411453081391096
+selection,256,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.0058018667984599875,1.0038037276531,0.005674347525923768
+selection,256,16,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.08383835119511693,1.0008487449666048,0.0809776203856601
+selection,256,256,gpu-values256,3,5,passed,slower,cpu-rolling,an auto median did not beat explicit CPU,0.9256560024623309,2.782791353133559,0.8642251130354003
+selection,512,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.021178319104183548,0.9914108852571379,0.019733789345525152
+selection,512,64,gpu-values256,3,5,passed,slower,cpu-rolling,an auto median did not beat explicit CPU,0.8052094019374144,2.3396460167405486,0.7874331499051969
+selection,512,256,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,1.9801773907375781,3.5611273745328136,1.9553594778758432
+selection,1024,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.07215788678426556,0.9859815557931961,0.06643814368031724
+selection,1024,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.24211041169745334,1.0032078561577074,0.2427245612158806
+selection,1024,256,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,4.0959357647364305,5.080783762400675,3.9321633344792373
+selection,2048,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.24964118455934595,1.0354917896784934,0.2403738020871292
+selection,2048,16,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,1.8002078782706195,2.8650216197999665,1.7129081773504795
+selection,2048,256,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,5.128316610112892,5.538012294821686,3.2291990690493795
+selection,4096,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.5507202673742236,1.0002765286624002,0.5372154586884422
+selection,4096,16,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,1.8799297233568748,2.1621583063338816,1.8621738373155232
+selection,4096,64,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,2.6841214331181344,2.797107985732768,2.4744267396948376
+selection,6335,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.7411304957968109,0.9952945736759615,0.7380632354860513
+selection,6335,16,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,2.134922230359745,2.220961636253429,1.9405535350955307
+selection,6336,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.7584148549712009,1.0019376753244904,0.7302386304806313
+selection,6336,16,gpu-rolling,3,5,passed,accepted,gpu-rolling,both auto paths met margin and won every round,1.229818548112416,1.249063245487134,1.1061815314299381
+selection,8192,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.7788316279835326,0.9224855177750637,0.7599442473131476
+selection,8192,16,gpu-rolling,3,5,passed,accepted,gpu-rolling,both auto paths met margin and won every round,1.4839822114070795,1.4924317820924304,1.4114324181755535
+selection,8192,64,gpu-rolling,3,5,passed,accepted,gpu-rolling,both auto paths met margin and won every round,3.5958415185799746,3.865379604025148,3.172640250833796
+final,256,64,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.23848192871421128,0.9144058746652669,0.23885118405303024
+final,1024,1024,gpu-values256,5,7,passed,accepted,gpu-values256,both auto paths met margin and won every round,4.946625405111397,5.3927998748867845,4.677212370876804
+final,256,32,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.13744747644160535,1.017615903682436,0.1281323136192494
+final,512,16,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.2249544156262042,1.0187169279875,0.21699718017368003
+final,512,32,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.371504534899555,0.9918421845700508,0.35482130443349924
+final,1024,8,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.31490180670106677,0.9931630825955916,0.30998760639745954
+final,1024,16,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.5343694440093081,0.999659777127463,0.5166636010302622
+final,2048,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.5196792904106671,1.0005939029355144,0.517585843053345
+final,2048,8,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.6449552060987975,0.9419160164243854,0.6224334101613284
+final,4096,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.7908101202530126,0.9488716578458359,0.7674808278022053
+final,4096,8,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,1.4372054137233283,1.7998299537148224,1.3745547041225694
+final,8192,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.9276218593101345,0.999837766648403,0.9326633582590349
+final,8192,8,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,both medians at or below CPU time,1.0230605192285853,1.0988279943015427,0.8601022912564805
+final,256,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.005522277737611025,0.995413178012377,0.005246669511285083
+final,256,16,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.07724425024092638,1.050095084639381,0.07122040719930582
+final,256,256,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.546285857447075,0.9892463639185689,0.5290100927291589
+final,512,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.016087290775190034,1.0058118259896247,0.014557237480143342
+final,512,64,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.5394336076307961,1.0017574258097164,0.5122146846277055
+final,512,256,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,1.9633806402837466,3.630162962931371,1.9633969494190768
+final,1024,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.06075807517429922,1.0462396362361297,0.05890533638674441
+final,1024,4,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.20196647795144243,0.9919102869613682,0.20136814714641513
+final,1024,256,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,3.992084101694662,5.2663457473768505,3.91907719546313
+final,2048,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.2171177429151846,0.987925195875112,0.1950575074781262
+final,2048,16,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,1.6935755808250363,2.89857671486329,1.664839226387686
+final,2048,256,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,5.31270678226624,5.778526986022812,4.9841439148891515
+final,4096,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.5179245207683677,1.0140988489512348,0.5083906064608565
+final,4096,16,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,2.6907256199891867,3.2249479203301328,2.6692157802383143
+final,4096,64,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,4.392736864178586,4.648866178713008,4.284599940414324
+final,6335,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.7195302767765925,0.9962991879679864,0.7031854360029098
+final,6335,16,gpu-values256,3,5,passed,accepted,gpu-values256,both auto paths met margin and won every round,2.0535080699734944,2.1800786443843934,2.048604663544619
+final,6336,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.7179761846942959,0.9911543098131199,0.6978834622142851
+final,6336,16,gpu-rolling,3,5,passed,accepted,gpu-rolling,both auto paths met margin and won every round,1.2283243550682466,1.2911080522585985,1.1945270065764881
+final,8192,1,cpu-rolling,3,5,passed,cpu-control,cpu-rolling,auto slower than explicit CPU,0.7986290202587837,1.0015854065449132,0.7892836150229208
+final,8192,16,gpu-rolling,3,5,passed,accepted,gpu-rolling,both auto paths met margin and won every round,1.7989183372432174,1.9972606216938595,1.3867951513322723
+final,8192,64,gpu-rolling,3,5,passed,accepted,gpu-rolling,both auto paths met margin and won every round,3.562299203440679,3.565472070791696,3.3740763966675056

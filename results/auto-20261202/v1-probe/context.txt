@@ -1,0 +1,4 @@
+start_utc=2026-12-01T16:42:04.404+00:00
+command=bench/selector_probe.py v1 build-auto-v1-probe/crr_bench results/repro-20261201/calibration.csv results/auto-20261202/v1-probe
+binary_sha256=d3a8b1d82277e68878696e3c458514967853d2c979fd73247c9e9f14bc439518
+table_sha256=ed98c2d84f642261fecee116b49272cd342dff8eb6fb75566ee6275347f2153b

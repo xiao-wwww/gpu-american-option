@@ -221,8 +221,24 @@ def render(folder):
              "本机、构建和协议指纹见[测量清单](admission/manifest.json)。", "",
              f"测量配置 `{meta['profile']}`，提名数据 SHA256 `{meta['source_sha256']}`。"
              "[代码版本、硬件与构建参数](admission/environment.txt)"]
+    if (folder/"toolchain.txt").is_file():
+        lines[-1] += " · [工具链版本](toolchain.txt)"
     for section in (comparison(folder), admission(folder,meta), lifecycle(folder), verification(folder)):
         lines += ["", *section]
+    if (folder/"cpu-checks.txt").is_file():
+        cpu_log = (folder/"cpu-checks.txt").read_text(encoding="utf-8")
+        cpu = re.search(r"100% tests passed, 0 tests failed out of (\d+)", cpu_log)
+        python = re.search(r"Ran (\d+) tests in .*?\n\nOK",cpu_log)
+        if not cpu or not python: raise ValueError("incomplete CPU-only test log")
+        lines += ["",f"独立 CPU-only 构建通过 {cpu[1]} 项 CTest，Python 策略与报告回归通过 {python[1]} 项。"
+                  "[CPU 检查](cpu-checks.txt) · [CPU 收敛](cpu-convergence.csv)"]
+    if (folder/"identity-check.txt").is_file():
+        lines += ["", "隔离构建回归逐项修改文档、策略、负载、定时协议和选择器源码，验证旧表的实际选路原因。"
+                  "[版本失效检查](identity-check.txt)"]
+    if (folder/"quick-integration.txt").is_file():
+        lines += ["", "完整入口的 quick 配置另在新目录运行。[集成检查日志](quick-integration.txt)"]
+        if (folder/"quick/REPORT.md").exists():
+            lines[-1] += " · [quick 报告及原始数据](quick/REPORT.md)"
     result = folder/"REPORT.md"
     tmp = result.with_suffix(".md.tmp")
     tmp.write_text("\n".join(lines)+"\n", encoding="utf-8")

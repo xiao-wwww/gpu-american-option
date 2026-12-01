@@ -1,6 +1,6 @@
 # 项目阶段清单
 
-截至 2026-12-01，基础阶段已在同一台机器完成。下表按实际验收记录更新。
+截至 2026-12-02，基础阶段及两轮自动选择实验已在同一台机器完成。下表按实际验收记录更新。
 
 | 阶段 | 产物 | 完成判据 | 当前状态 |
 | --- | --- | --- | --- |
@@ -17,6 +17,8 @@
 | 美式收敛与自动选择 | 6 组合约、66 行收敛结果、版本化校准表与保守 CPU 回退 | CPU-only CTest 2/2，CUDA 构建 3/3，记录选择成本和参考网格稳定性 | [正确性](../results/repro-20261201/ctest.txt) · [收敛](../results/repro-20261201/convergence.csv) · [auto](../results/repro-20261201/auto-samples.csv) |
 | 自动报告与持续集成 | quick / full / 离线重绘，GitHub 托管 CPU 构建 | 原始数据、执行清单和复跑说明可从统一入口生成 | [复现说明](REPRODUCTION.md) · [CPU 工作流](../.github/workflows/cpu.yml) |
 | 环境受限与外部复核 | WDDM 动态检查、可靠的进程显存峰值、第二种 GPU 架构、profiling 独立备份 | 当前显卡的计时探针已运行，历史时基异常原因仍未知 | [诊断与外部待办](../results/repro-20261201/diagnostics/limits.md) · [计时复核](../results/repro-20261201/diagnostics/timing.md) |
+| V2 选择器与校准准入 | 同调用分项探针、显式刷新上下文、严格金融负载域、可重绘报告 | 分离提名、完整 auto 准入与冻结后的独立验收，逐格记录真实进程数和所有反例 | [报告与原始数据](../results/auto-20261202/REPORT.md) · [运行方法](AUTO.md) |
+| 金融与工程回归 | 现价与执行价的弱单调性、六个有奇偶波动的回归包络、设备切换模拟、统计与离线报告测试 | CPU 托管 CI 与本机 CUDA 验证分别执行 | [金融判据](MODEL.md) · [当前硬件验证](../results/auto-20261202/admission/ctest.txt) |
 
 首轮逐层滚动版实现 4.09 倍加速。第二轮 `perf/shared-rollback` 的全程融合在 N=batch=1024 下达到 5.742 倍（同轮 CPU）。本轮 `study/calibrated-pricing` 的九轮交错复测得到 5.891 倍；含自动选择开销的独立对照得到 5.243 倍。跨轮的功耗、时钟和尾部延迟见各轮实测记录。[首轮候选](../results/variant/README.md) · [第二轮扩展矩阵](../results/fusion/expand/summary.csv) · [本轮分轮统计](../results/repro-20261201/rounds.csv)
 

@@ -1,0 +1,57 @@
+{
+  "identity": [
+    "53fbe3eac16e4b1fcd2836cf3fcd29f16ca28e34d713256c38d2a43582c8ee3d",
+    "0d3b489b1c1d9f65fa3a74eea6a87e7f9b0a0078c9552cbea56caefc3026f099"
+  ],
+  "attempt": 1,
+  "ctest": {
+    "inputs": {
+      "cpu_tests": "3648189da051ed7889af531d1e216ca2d852557ea0d42bafca01d79c41db22ad",
+      "gpu_tests": "4ed0c593afc6948c40aededa2dbc409dbd787b4184de0760e84e4065edad918c",
+      "auto_tests": "7c3a358f261bd18af18fb15ff572328fab7db4bad6ac7e60e96b2fa77d85b16c",
+      "selector_device_test": "ccdb2ecc5cd12d8c3cca98cbec2f318baf93f5f6b10c30629e7836538ced5567",
+      "CTestTestfile.cmake": "22fdb128768535810edcdaf472554c38b29e79d35f14cfe1b0b4f99a5c1d5620"
+    },
+    "outputs": {
+      "ctest.txt": "312340b6e00a102c9238af96015a3feeea0d9d404bb9b132581c1c5389b7be54"
+    }
+  },
+  "convergence": {
+    "inputs": {
+      "crr_convergence": "76511b880eb26961dd0273b003afa37f82b1bd13d4825ec4a7f5f9b65ddaa588"
+    },
+    "outputs": {
+      "convergence.csv": "c9ff1bb890b9ba1469cc0c3338607305133788fc3f57e7425adead38d38bcf2f",
+      "convergence.log": "ebd76313453b5d3e0d407e60dbf53eec139d7652f3d9e5bcff22428f1a4a8a68"
+    }
+  },
+  "auto": {
+    "inputs": {
+      "crr_bench": "53fbe3eac16e4b1fcd2836cf3fcd29f16ca28e34d713256c38d2a43582c8ee3d",
+      "samples.csv": "b336951b89edf00aec4293de65b6de6c4cdc4f15c1f8d1a6774d022d4adf4c68",
+      "study.py": "9b95b139660b70e3399178d75e398a8feb43b8cccf8bea5a19de4f6f57d07d2f",
+      "auto_study.py": "233bbb20929d4f82373199b918add82c3419468cde863921e2314e9972058171",
+      "auto_policy.py": "8277ab8979bfb9549865e8c641cfc8f0c68ba851d7d9287ec672f1cabe8561d6"
+    },
+    "outputs": {
+      "auto-samples.csv": "e72deec54e6c09ef6f7faffea45fbcf2ad6a8dcfe085c1b58dccee9ca636c197",
+      "manifest.json": "2f16cde2b32c1cd39f53bb1cffbce786557180397d8eaf2036e192abb58fdf69",
+      "calibration.csv": "084c5517c6dc457d78bffac08094d4c6930c9644629448dc7526c841a1d4069f"
+    }
+  },
+  "diagnostics": {
+    "inputs": {
+      "crr_bench": "53fbe3eac16e4b1fcd2836cf3fcd29f16ca28e34d713256c38d2a43582c8ee3d",
+      "gpu_tests": "4ed0c593afc6948c40aededa2dbc409dbd787b4184de0760e84e4065edad918c",
+      "diagnostics.py": "0b2ff48eaf4a14f6201aade21bafbb7976fc56a213d2c599c3ac67298a727ea7"
+    },
+    "outputs": {
+      "limits.md": "9bfdb789cecfea99297ba63822ab95658bf3d4866244085eb288219ad9eebd3c",
+      "profile-archive.csv": "3107b061243277255195755f9f69bee5f34f74cbe981e9643e586f2a1d592b1c",
+      "sanitizer.txt": "cebea8eb5e83cf7f0d8d732b7d93950bb8ad8d508e44c2e11a4cd4ccd2bfd21d",
+      "timing.md": "828e76bb323c8f60b207d989ed3024575e6e348ad97e5c23459bf151d4d349bf",
+      "timing-commands.txt": "504c8e4eb7996e6555f9b2642541b4663513bdd3b56e510b8ee0554324f8582c",
+      "timing.csv": "1164726e6cc64cfb71a61604546d073423b13fccef6550751c03a2fbc3816610"
+    }
+  }
+}

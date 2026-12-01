@@ -45,11 +45,13 @@ V2 指纹覆盖 CPU/内核、GPU UUID 与设备属性、CUDA runtime/driver、�
 
 ## CPU 托管 CI
 
-GitHub Actions 的 CPU 工作流配置 `-DCRR_ENABLE_CUDA=OFF`，运行 CTest 和 `crr_convergence --quick`。本地可用以下命令复核。GPU 检查由上述带 CUDA 构建的统一入口执行。
+GitHub Actions 的 CPU 工作流配置 `-DCRR_ENABLE_CUDA=OFF`，运行 CTest、收敛、统计与报告测试。独立构建检验文档改动后旧表继续有效，以及改动负载、策略、选择器或计时协议后旧表确实触发回退。GPU 定价及硬件性能验收由带 CUDA 构建的实验入口执行。
 
 ```bash
 cmake -S . -B build-ci -DCMAKE_BUILD_TYPE=Release -DCRR_ENABLE_CUDA=OFF
 cmake --build build-ci --parallel 2
 ctest --test-dir build-ci --output-on-failure
 build-ci/crr_convergence --quick
+python3 -m unittest discover -s tests -v
+python3 tests/check_calibration_identity.py
 ```

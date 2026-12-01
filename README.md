@@ -6,9 +6,15 @@ CRR binomial-tree pricing on CPU and GPU, with a focus on rolling buffers, memor
 
 ## 当前状态
 
+当前工作分支 `study/auto-admission` 使用 V2 校准表。原路径入口 `price_auto` 逐次读取当前文件，`CalibrationContext` 在构造和显式刷新时读取文件。只有完整单次调用与复用调用都在独立实验中胜过同轮单线程 CPU，GPU 推荐才可发布。校准覆盖逐份可检查的有序基准合约和精确格点。各格的实际路径、性能反例、首次调用和初始化成本见 [本轮自动报告](results/auto-20261202/REPORT.md)；复测入口与并发语义见 [Auto V2](docs/AUTO.md)。
+
+35 格最终发布 12 个 GPU 推荐、23 个 CPU 控制格。N=batch=1024 的独立验收中，直接 CPU 为 **198.069 ms**，V2 单次 **40.041 ms（4.947×）**，复用 **36.728 ms（5.393×）**。五轮分别有两轮和五轮达到 5×。N=256、batch=64 已撤销 GPU 推荐；另一次 V1/V2 同轮对照中，直接 CPU、旧单次、新单次和新复用分别为 **0.887、2.997、3.287、0.878 ms**。本机 DrvFS 上逐次读表仍影响小批量，CPU 控制格单列成本。[独立验收](results/auto-20261202/admission/revision-1/REPORT.md) · [前后对照](results/auto-20261202/comparison/summary.csv)
+
+### 上轮显式矩阵与 V1 选路
+
 `study/calibrated-pricing` 在同一台 RTX 5060 Laptop GPU 上复测了 35 个 `(N, batch)` 格点。N=batch=1024 时，单线程 CPU rolling、逐层 GPU rolling、共享价值行 `gpu-values256` 的端到端中位数依次为 **210.834、48.786、35.792 ms**，每种方法 9 个独立进程、99 个样本。融合版相对同轮 CPU 为 **5.891×**，P95 为 **58.347 ms**。目标格的同 N 最大绝对差为 1.60e-14，全显式矩阵最大为 1.954e-14。[本轮报告、热力图与全部样本](results/repro-20261201/REPORT.md)
 
-`auto` 按设备、构建和实测格点选择方法。单独复核时，目标负载含选择开销为 **37.714 ms（5.243×）**。在交界格 N=256、batch=64，auto 为 **3.034 ms**，直接调用 CPU 为 **0.881 ms**。每块共享容量为 101,376 字节的本机在 N=6336 转回逐层 GPU。其他机器、供电条件或未覆盖的格点需要各自校准。[快速检查、完整实验和跨架构复现](docs/REPRODUCTION.md) · [可用的本机校准表](results/repro-20261201/calibration.csv)
+V1 单独复核时，目标负载含选择开销为 **37.714 ms（5.243×）**。在交界格 N=256、batch=64，auto 为 **3.034 ms**，直接调用 CPU 为 **0.881 ms**。每块共享容量为 101,376 字节的本机在 N=6336 转回逐层 GPU。其他机器、供电条件或未覆盖的格点需要各自校准。[快速检查、完整实验和跨架构复现](docs/REPRODUCTION.md) · [历史 V1 校准表](results/repro-20261201/calibration.csv)
 
 ### 历史结果
 

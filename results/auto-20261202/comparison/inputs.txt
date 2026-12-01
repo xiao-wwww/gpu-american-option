@@ -1,0 +1,6 @@
+build-study/crr_bench 02e4efc6e36717e216c5d7e3a5961080d471b5d4d173d7749b2d4649f9080fbc
+results/repro-20261201/calibration.csv ed98c2d84f642261fecee116b49272cd342dff8eb6fb75566ee6275347f2153b
+crr-v1|engine=8016fd7a88a8c81e6479a8cf177f97f3e4a03ced493377632904b20d7abb958e|config=Release|host=x86_64|6.6.87.2-microsoft-standard-WSL2| AMD Ryzen 9 8940HX with Radeon Graphics|gpu=NVIDIA GeForce RTX 5060 Laptop GPU|cc=12.0|sm=26|shared=101376|vram=8518369280|runtime=12090|driver_api=13050|driver=621.14
+build-auto-v2/crr_bench 53fbe3eac16e4b1fcd2836cf3fcd29f16ca28e34d713256c38d2a43582c8ee3d
+results/auto-20261202/admission/calibration.csv d32964d6226898d7bd1abd4ecb32f0d714dfdbc14c1e1486d0644ad7c1352112
+crr-v2|engine=ef83a629fae63294b1d73cf1a97c5132e51821c5e9398bd93aa4ac856f03945c|config=Release|host=x86_64|6.6.87.2-microsoft-standard-WSL2| AMD Ryzen 9 8940HX with Radeon Graphics|gpu=NVIDIA GeForce RTX 5060 Laptop GPU|uuid=0f63e83656e082915916408b84e513b7|cc=12.0|sm=26|shared=101376|vram=8518369280|runtime=12090|driver_api=13050|driver=621.14

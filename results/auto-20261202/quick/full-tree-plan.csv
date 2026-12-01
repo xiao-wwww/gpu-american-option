@@ -1,0 +1,6 @@
+steps,batch,cpu_tree_workspace,gpu_tree_allocation,safety_budget_bytes,decision
+256,1,269328,269376,134217728,measure
+256,64,269328,17240064,134217728,skip: full tree outside crossover comparison
+1024,1,4222992,4223040,134217728,skip: full tree outside crossover comparison
+1024,64,4222992,270274560,134217728,skip: allocation exceeds study budget
+1024,1024,4222992,4324392960,134217728,skip: allocation exceeds study budget

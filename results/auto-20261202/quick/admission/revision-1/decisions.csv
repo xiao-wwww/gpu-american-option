@@ -1,0 +1,7 @@
+stage,steps,batch,expected,planned_rounds,planned_reps,functional_status,performance_status,decision,reason,one_shot_speedup,reuse_speedup,min_round_speedup
+selection,256,64,cpu-rolling,2,3,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.29493039525643716,0.959388895595946,0.27400149153856035
+selection,1024,1024,gpu-values256,2,3,passed,accepted,gpu-values256,both auto paths met margin and won every round,5.30043194043067,5.70706814792646,4.93555772029566
+selection,256,1,cpu-rolling,2,3,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.006605654126550556,0.9706052707790327,0.006544291338582677
+final,256,64,cpu-rolling,2,3,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.2799839487544924,0.9836345592146448,0.271712625580002
+final,1024,1024,gpu-values256,2,3,passed,accepted,gpu-values256,both auto paths met margin and won every round,5.146762133214252,5.618859091460631,5.065481483388637
+final,256,1,cpu-rolling,2,3,passed,cpu-control,cpu-rolling,"auto, auto-reuse slower than explicit CPU",0.005646414498289248,0.9575610081344178,0.005769945236897227

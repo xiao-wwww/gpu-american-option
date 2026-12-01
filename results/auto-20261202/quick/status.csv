@@ -1,0 +1,13 @@
+utc,item,status,detail
+2026-12-01T16:55:58.733+00:00,explicit matrix,passed,5 measured shapes
+2026-12-01T16:55:59.786+00:00,full-tree safety,passed,"(256,1) measured. Other estimates and decisions in full-tree-plan.csv"
+2026-12-01T16:56:00.054+00:00,nomination,passed,5 explicit cells for independent admission
+2026-12-01T16:56:01.690+00:00,CTest,passed,ctest --test-dir build-auto-v2 -V
+2026-12-01T16:56:02.041+00:00,convergence,passed,convergence.csv
+2026-12-01T16:56:42.444+00:00,auto,passed,auto-samples.csv
+2026-12-01T16:56:44.762+00:00,timing probe,passed,18 independent diagnostic samples; historical cause unresolved
+2026-12-01T16:56:44.853+00:00,memcheck,skipped,quick profile
+2026-12-01T16:56:44.858+00:00,racecheck,skipped,quick profile
+2026-12-01T16:56:44.896+00:00,synccheck,skipped,quick profile
+2026-12-01T16:56:45.184+00:00,second GPU architecture,external,only current device measured; independent recalibration required
+2026-12-01T16:56:45.189+00:00,process VRAM peak,limited,instantaneous snapshots cannot establish a process peak

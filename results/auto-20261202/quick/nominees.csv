@@ -1,0 +1,6 @@
+steps,batch,method
+256,1,cpu-rolling
+256,64,cpu-rolling
+1024,1,cpu-rolling
+1024,64,gpu-values256
+1024,1024,gpu-values256
