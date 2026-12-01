@@ -1,0 +1,88 @@
++ cmake -S . -B <build>/cpu -DCMAKE_BUILD_TYPE=Release
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (2.5s)
+-- Generating done (0.2s)
+-- Build files have been written to: <build>/cpu
++ cmake --build <build>/cpu --parallel 4
+[ 16%] Building CXX object CMakeFiles/crr.dir/src/crr.cpp.o
+[ 33%] Linking CXX static library libcrr.a
+[ 33%] Built target crr
+[ 50%] Building CXX object CMakeFiles/crr_bench.dir/bench/benchmark.cpp.o
+[ 66%] Building CXX object CMakeFiles/cpu_tests.dir/tests/cpu.cpp.o
+[ 83%] Linking CXX executable cpu_tests
+[100%] Linking CXX executable crr_bench
+[100%] Built target cpu_tests
+[100%] Built target crr_bench
++ ctest --test-dir <build>/cpu --output-on-failure
+Internal ctest changing into directory: <build>/cpu
+Test project <build>/cpu
+    Start 1: cpu
+1/1 Test #1: cpu ..............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec
++ cmake -S . -B <build>/gpu -DCMAKE_BUILD_TYPE=Release -DCRR_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120 -DCMAKE_CUDA_FLAGS=-lineinfo
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 11.4.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: <repo>/.local/toolchain/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Configuring done (8.6s)
+-- Generating done (0.4s)
+-- Build files have been written to: <build>/gpu
++ cmake --build <build>/gpu --parallel 4
+[ 10%] Building CXX object CMakeFiles/crr.dir/src/crr.cpp.o
+[ 20%] Linking CXX static library libcrr.a
+[ 20%] Built target crr
+[ 30%] Building CXX object CMakeFiles/cpu_tests.dir/tests/cpu.cpp.o
+[ 40%] Building CUDA object CMakeFiles/crr_gpu.dir/src/crr_gpu.cu.o
+[ 50%] Linking CXX executable cpu_tests
+[ 50%] Built target cpu_tests
+[ 60%] Linking CXX static library libcrr_gpu.a
+[ 60%] Built target crr_gpu
+[ 70%] Building CXX object CMakeFiles/gpu_tests.dir/tests/gpu.cpp.o
+[ 80%] Building CXX object CMakeFiles/crr_bench.dir/bench/benchmark.cpp.o
+[ 90%] Linking CXX executable gpu_tests
+[100%] Linking CXX executable crr_bench
+[100%] Built target gpu_tests
+[100%] Built target crr_bench
++ ctest --test-dir <build>/gpu --repeat until-fail:3 --output-on-failure
+Internal ctest changing into directory: <build>/gpu
+Test project <build>/gpu
+    Start 1: cpu
+    Test #1: cpu ..............................   Passed    0.00 sec
+    Start 1: cpu
+    Test #1: cpu ..............................   Passed    0.00 sec
+    Start 1: cpu
+1/2 Test #1: cpu ..............................   Passed    0.00 sec
+    Start 2: gpu
+    Test #2: gpu ..............................   Passed    0.77 sec
+    Start 2: gpu
+    Test #2: gpu ..............................   Passed    0.73 sec
+    Start 2: gpu
+2/2 Test #2: gpu ..............................   Passed    0.71 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   2.23 sec
++ for file in results/fusion/timelines/*/SHA256SUMS
++ sha256sum -c results/fusion/timelines/gpu-rolling-n1024-b1024-20261201T141328Z/SHA256SUMS
+.local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.nsys-rep: OK
+.local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.sqlite: OK
++ for file in results/fusion/timelines/*/SHA256SUMS
++ sha256sum -c results/fusion/timelines/gpu-values256-n1024-b1024-20261201T141333Z/SHA256SUMS
+.local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.nsys-rep: OK
+.local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.sqlite: OK

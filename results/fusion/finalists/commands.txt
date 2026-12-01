@@ -1,0 +1,44 @@
+UTC start 2026-12-01T14:11:07.193+00:00
+Command bench/fusion_study.py finalists build-fusion/crr_bench results/fusion/finalists
+Source commit 6f86276043c857fb52dff921a92601f2ea402c70
+Binary SHA256 2ef1a5e9caa2326faea6fb4533ecc8e32d6802cdea89248a4f0e395b3af87a2d
+CMake CMAKE_BUILD_TYPE:STRING=Release
+CMake CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=120
+CMake CMAKE_CUDA_FLAGS:STRING=-lineinfo
+CMake CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMake CMAKE_CXX_FLAGS:STRING=
+CMake CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+cpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_bench.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+crr_gpu.dir CUDA_FLAGS = -lineinfo -O3 -DNDEBUG -std=c++17 "--generate-code=arch=compute_120,code=[compute_120,sm_120]"
+gpu_tests.dir CXX_FLAGS = -O3 -DNDEBUG -std=c++17
+Kernel Linux 6.6.87.2-microsoft-standard-WSL2
+GPU NVIDIA GeForce RTX 5060 Laptop GPU, 621.14, 8151 MiB
+Power source Online
+Power scheme 电源方案 GUID: 64a64f24-65b9-4b56-befd-5ec1eaced9b3  (Silent)
+2026-12-01T14:11:07.912+00:00 1 round 1 pair gpu-stocks256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:08.963+00:00 2 round 1 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:09.929+00:00 3 round 2 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:10.885+00:00 4 round 2 pair gpu-stocks256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:11.872+00:00 5 round 3 pair gpu-stocks256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:12.855+00:00 6 round 3 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:13.813+00:00 7 round 4 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:14.760+00:00 8 round 4 pair gpu-stocks256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:15.657+00:00 9 round 5 pair gpu-stocks256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:16.796+00:00 10 round 5 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:17.948+00:00 11 round 6 pair gpu-stocks256 $ crr_bench gpu-stocks256 1024 1024 2 7
+exit 0
+2026-12-01T14:11:19.127+00:00 12 round 6 pair gpu-stocks256 $ crr_bench gpu-values256 1024 1024 2 7
+exit 0
+UTC end 2026-12-01T14:11:20.189+00:00

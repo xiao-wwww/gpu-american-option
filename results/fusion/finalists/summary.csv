@@ -1,0 +1,3 @@
+steps,batch,method,samples,median_ms,min_ms,max_ms,p95_nearest_rank_ms,options_per_s_at_median,device_median_ms,max_abs_error,workspace_bytes,device_allocated_bytes,fused_levels,threads_per_block,active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback
+1024,1024,gpu-values256,42,36.4364035,33.904356,59.003807,57.866195,28103.76166791544,32.77299118041992,1.5987211554602254e-14,16793600,16842752,1024,256,5,16400,101376,0
+1024,1024,gpu-stocks256,42,37.138918000000004,34.14071,60.017064,58.914293,27572.154902304905,32.91230392456055,1.5987211554602254e-14,16793600,16842752,1024,256,3,32792,101376,0

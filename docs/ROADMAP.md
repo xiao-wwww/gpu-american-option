@@ -11,8 +11,10 @@
 | 正确性验证 | 数值、模型性质、边界和解析解测试 | 261 项检查，GCC sanitizer 及 MSVC 另行通过 | [完成](../results/validation/) |
 | GPU 实现 | 逐层并行完整树与双缓冲 | RTX 5060 上运行，CPU/GPU 差符合 1e-8 | [完成](../results/validation/cmake-gpu.txt) |
 | 性能与 profiling | 15 组配置、105 个原始样本、Nsight 实测 | 比较四种方法，分别记录端到端、设备时间线与 kernel 活跃时间 | [完成首轮](../results/benchmark/summary.csv) · [profiling](../results/profile/README.md) |
+| 共享内存融合 | 尾部融合、价值行融合、价值与标的表融合 | 六个候选经 CPU 对照，实测资源回退边界；目标负载按历史 CPU 基线超过 5 倍 | [完成](../results/fusion/STUDY.md) |
+| 硬件计数器与动态诊断 | 宽/中/窄层采样、memcheck、racecheck、synccheck | 本机首次采样被驱动拒绝；三项检查均未能启用 WDDM 调试 | [受限，留存日志](../results/fusion/DIAGNOSTICS.md) |
 
-目标负载 N=batch=1024 的实测加速为 4.09 倍。候选二维线程映射已对照测量，保留基线的扁平映射。[候选实验](../results/variant/README.md)
+首轮逐层滚动版实现 4.09 倍加速；二维线程映射对照未提升吞吐。本轮独立分支 `perf/shared-rollback` 的全程融合在 N=batch=1024 下达到 5.368 倍（固定历史 CPU）和 5.742 倍（同轮 CPU）。[首轮候选](../results/variant/README.md) · [扩展矩阵](../results/fusion/expand/summary.csv)
 
 ## 模型约定需明确的内容
 
@@ -43,5 +45,5 @@ batch = 1、16、64、256、1024 及以上；不预先要求穷举全部组合�
 
 ## 暂不自动纳入基础范围
 
-CUDA Streams / Graphs、共享内存专项优化、跨合约调度、跨 GPU 架构评测、
+CUDA Streams / Graphs、工作区复用、跨合约调度、跨 GPU 架构评测、
 Greeks、复杂产品扩展及正式汇报材料，按基础实验结果另行安排。

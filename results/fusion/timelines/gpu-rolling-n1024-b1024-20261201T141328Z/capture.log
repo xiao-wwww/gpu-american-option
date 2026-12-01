@@ -1,0 +1,32 @@
++ git rev-parse HEAD
+09bd6dcdaf96f966b5afb706a2ef7ce04345a32c
++ sha256sum build-fusion/crr_bench
+2ef1a5e9caa2326faea6fb4533ecc8e32d6802cdea89248a4f0e395b3af87a2d  build-fusion/crr_bench
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys --version
+NVIDIA Nsight Systems version 2026.5.2.323-265239015215v0
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys profile --sample=none --cpuctxsw=none --trace=cuda -o .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report build-fusion/crr_bench gpu-rolling 1024 1024 1 1
+method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback
+gpu-rolling,1024,1024,1,1,49.013666000000001,20892.132410581162,46.402496337890625,33579008,33628160,1.5987211554602254e-14,0,0,0,0,0,0
+Collecting data...
+Generating '/tmp/<nsys-session>/nsys-report-5226.qdstrm'
+
+Generated:
+	.local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.nsys-rep
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys export --type=sqlite -o .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.sqlite .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.nsys-rep
+Processing 4267 events:
+
++ sha256sum .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.nsys-rep .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.sqlite
++ cat results/fusion/timelines/gpu-rolling-n1024-b1024-20261201T141328Z/SHA256SUMS
+ece14265f0b81462261f900742dcaa5c4cacfc21adf05822fbd129789c0209d7  .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.nsys-rep
+51a27f4c959af0b8a59da9e0dbba33cd19e6996c77d6196d836dfbc1f4ff5e73  .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.sqlite
++ python3 bench/profile_summary.py .local/profiles/gpu-rolling-n1024-b1024-20261201T141328Z/report.sqlite 1024 1 --fused-levels 0
++ cat results/fusion/timelines/gpu-rolling-n1024-b1024-20261201T141328Z/kernels.csv
+phase,iteration,kernel,count,active_ns,span_ns
+warmup,1,build_stocks,1,344904,
+warmup,1,terminal,1,27329,
+warmup,1,rollback,1024,37491462,
+warmup,1,all,1026,37863695,43139361
+measured,1,build_stocks,1,404905,
+measured,1,terminal,1,31073,
+measured,1,rollback,1024,41019695,
+measured,1,all,1026,41455673,46384300

@@ -1,0 +1,30 @@
++ git rev-parse HEAD
+09bd6dcdaf96f966b5afb706a2ef7ce04345a32c
++ sha256sum build-fusion/crr_bench
+2ef1a5e9caa2326faea6fb4533ecc8e32d6802cdea89248a4f0e395b3af87a2d  build-fusion/crr_bench
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys --version
+NVIDIA Nsight Systems version 2026.5.2.323-265239015215v0
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys profile --sample=none --cpuctxsw=none --trace=cuda -o .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report build-fusion/crr_bench gpu-values256 1024 1024 1 1
+method,steps,batch,warmups,rep,e2e_ms,options_per_s,device_ms,workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback
+gpu-values256,1024,1024,1,1,34.892941,29346.910024007433,32.683361053466797,16793600,16842752,1.5987211554602254e-14,1024,256,5,16400,101376,0
+Collecting data...
+Generating '/tmp/<nsys-session>/nsys-report-b345.qdstrm'
+
+Generated:
+	.local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.nsys-rep
++ .local/toolchain/nsight-2026/opt/nvidia/nsight-systems/2026.5.2/bin/nsys export --type=sqlite -o .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.sqlite .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.nsys-rep
+Processing 124 events:
+
++ sha256sum .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.nsys-rep .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.sqlite
++ cat results/fusion/timelines/gpu-values256-n1024-b1024-20261201T141333Z/SHA256SUMS
+ea18770b5a47c827bd9bd8f349518d5ceb5c42c8ebbfe0072fb32b9f85aca448  .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.nsys-rep
+c9c909c27f28d8e0f2dd32d81bc1379abeb18de3edeccb7073104357f89a0838  .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.sqlite
++ python3 bench/profile_summary.py .local/profiles/gpu-values256-n1024-b1024-20261201T141333Z/report.sqlite 1024 1 --fused-levels 1024
++ cat results/fusion/timelines/gpu-values256-n1024-b1024-20261201T141333Z/kernels.csv
+phase,iteration,kernel,count,active_ns,span_ns
+warmup,1,build_stocks,1,367725,
+warmup,1,fused_rollback,1,31872016,
+warmup,1,all,2,32239741,32243645
+measured,1,build_stocks,1,365613,
+measured,1,fused_rollback,1,32313920,
+measured,1,all,2,32679533,32681805
