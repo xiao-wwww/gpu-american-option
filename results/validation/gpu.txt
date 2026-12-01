@@ -1,0 +1,11 @@
+mode=full steps=1 batch=0 active=0 max_abs_error=0
+mode=rolling steps=1 batch=0 active=0 max_abs_error=0
+mode=full steps=2 batch=2 active=0 max_abs_error=0
+mode=rolling steps=2 batch=2 active=0 max_abs_error=0
+mode=full steps=1 batch=259 active=256 max_abs_error=7.5495165674510645e-15
+mode=rolling steps=1 batch=259 active=256 max_abs_error=7.5495165674510645e-15
+mode=full steps=32 batch=259 active=256 max_abs_error=1.0658141036401503e-14
+mode=rolling steps=32 batch=259 active=256 max_abs_error=1.0658141036401503e-14
+mode=full steps=513 batch=4 active=4 max_abs_error=3.5527136788005009e-15
+mode=rolling steps=513 batch=4 active=4 max_abs_error=3.5527136788005009e-15
+GPU correctness checks passed

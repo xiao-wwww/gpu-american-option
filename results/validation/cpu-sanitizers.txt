@@ -1,0 +1,26 @@
+2026-12-01T13:36:06Z
+WSL distribution: Ubuntu-22.04
+The first sandboxed WSL launch returned Wsl/Service/E_ACCESSDENIED, exit -1. This run uses approved WSL access.
++ g++ --version
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ g++ -std=c++17 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -Wall -Wextra -pedantic -Iinclude src/crr.cpp tests/cpu.cpp -o build/validation/cpu-sanitized
++ ASAN_OPTIONS=detect_leaks=1
++ UBSAN_OPTIONS=print_stacktrace=1
++ ./build/validation/cpu-sanitized
+max_abs_full_minus_rolling=0 max_abs_rolling_minus_path_oracle=7.105427357601e-14
+call steps=16 tree=9.10652621293335 BS=9.22700550815404 abs_error=0.120479295220687
+call steps=64 tree=9.19669075894302 BS=9.22700550815404 abs_error=0.030314749211021
+call steps=256 tree=9.21941543013259 BS=9.22700550815404 abs_error=0.00759007802144573
+call steps=1024 tree=9.22510728938975 BS=9.22700550815404 abs_error=0.00189821876428731
+put steps=16 tree=6.20960133232922 BS=6.33008062754992 abs_error=0.120479295220699
+put steps=64 tree=6.29976587833887 BS=6.33008062754992 abs_error=0.0303147492110503
+put steps=256 tree=6.32249054952842 BS=6.33008062754992 abs_error=0.0075900780215008
+put steps=1024 tree=6.32818240878561 BS=6.33008062754992 abs_error=0.00189821876430774
+PASS 261 checks
++ status=0
++ set +x
+exit = 0

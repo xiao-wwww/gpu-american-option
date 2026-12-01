@@ -1,0 +1,28 @@
+﻿build directory = build/validation
+environment = call vcvars64.bat
+2026-12-01T13:36:18.7258087Z
+> cl /std:c++17 /EHsc /O2 /W4 /I..\..\include ..\..\src\crr.cpp ..\..\tests\cpu.cpp /Fe:cpu-msvc.exe
+用于 x64 的 Microsoft (R) C/C++ 优化编译器 19.44.35215 版
+版权所有(C) Microsoft Corporation。保留所有权利。
+
+crr.cpp
+cpu.cpp
+正在生成代码...
+Microsoft (R) Incremental Linker Version 14.44.35215.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+/out:cpu-msvc.exe 
+crr.obj 
+cpu.obj 
+> cpu-msvc.exe
+max_abs_full_minus_rolling=0 max_abs_rolling_minus_path_oracle=7.105427357601e-14
+call steps=16 tree=9.10652621293335 BS=9.22700550815404 abs_error=0.120479295220687
+call steps=64 tree=9.19669075894299 BS=9.22700550815404 abs_error=0.0303147492110423
+call steps=256 tree=9.21941543013254 BS=9.22700550815404 abs_error=0.00759007802149192
+call steps=1024 tree=9.22510728938967 BS=9.22700550815404 abs_error=0.0018982187643708
+put steps=16 tree=6.20960133232922 BS=6.33008062754992 abs_error=0.120479295220699
+put steps=64 tree=6.29976587833888 BS=6.33008062754992 abs_error=0.0303147492110361
+put steps=256 tree=6.32249054952845 BS=6.33008062754992 abs_error=0.00759007802147149
+put steps=1024 tree=6.32818240878567 BS=6.33008062754992 abs_error=0.00189821876425267
+PASS 261 checks
+exit = 0
