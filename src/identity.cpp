@@ -65,25 +65,47 @@ std::string driver_release() {
 #endif
 }
 
-std::string calibration_fingerprint() {
-    static const std::string host = host_identity();
-    std::ostringstream out;
-    out << "crr-v1|engine=" << CRR_ENGINE_HASH << "|config=" << CRR_BUILD_CONFIG << "|host=" << host;
+const std::string& calibration_host_fingerprint() {
+    static const std::string prefix = std::string("crr-v2|engine=") + CRR_ENGINE_HASH +
+        "|config=" + CRR_BUILD_CONFIG + "|host=" + host_identity() + "|gpu=";
+    return prefix;
+}
+
+const std::string& calibration_device_identity() {
+    static const std::string unavailable = "none";
 #ifdef CRR_ENABLE_CUDA
-    int device = 0, runtime = 0, driver = 0;
+    int device;
+    if (cudaGetDevice(&device) != cudaSuccess) return unavailable;
+    // CUDA ordinals map to devices for the life of a runtime process. The
+    // calling thread can change its current device between any two calls.
+    thread_local int cached_device = -1;
+    thread_local std::string cached_identity;
+    if (device == cached_device) return cached_identity;
+    int runtime, driver;
     cudaDeviceProp p{};
-    if (cudaGetDevice(&device) == cudaSuccess && cudaGetDeviceProperties(&p, device) == cudaSuccess &&
-        cudaRuntimeGetVersion(&runtime) == cudaSuccess && cudaDriverGetVersion(&driver) == cudaSuccess) {
-        out << "|gpu=" << p.name << "|cc=" << p.major << '.' << p.minor << "|sm=" << p.multiProcessorCount
-            << "|shared=" << p.sharedMemPerBlockOptin << "|vram=" << p.totalGlobalMem
-            << "|runtime=" << runtime << "|driver_api=" << driver;
+    if (cudaGetDeviceProperties(&p, device) != cudaSuccess ||
+        cudaRuntimeGetVersion(&runtime) != cudaSuccess || cudaDriverGetVersion(&driver) != cudaSuccess)
+        return unavailable;
+    std::ostringstream out;
+    out << p.name << "|uuid=";
+    const char hex[] = "0123456789abcdef";
+    for (unsigned char byte : p.uuid.bytes) out << hex[byte >> 4] << hex[byte & 15];
+    out << "|cc=" << p.major << '.' << p.minor << "|sm=" << p.multiProcessorCount
+        << "|shared=" << p.sharedMemPerBlockOptin << "|vram=" << p.totalGlobalMem
+        << "|runtime=" << runtime << "|driver_api=" << driver;
 #ifdef __linux__
-        static const std::string release = driver_release();
-        out << "|driver=" << release;
+    static const std::string release = driver_release();
+    out << "|driver=" << release;
 #endif
-        return out.str();
-    }
+    cached_identity = out.str();
+    cached_device = device;
+    return cached_identity;
+#else
+    return unavailable;
 #endif
-    return out.str() + "|gpu=none";
+}
+
+std::string calibration_fingerprint() {
+    return calibration_host_fingerprint() + calibration_device_identity();
 }
 }

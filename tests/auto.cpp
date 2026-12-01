@@ -1,4 +1,5 @@
 #include "crr_auto.hpp"
+#include "crr_workload.hpp"
 
 #include <chrono>
 #include <cmath>
@@ -72,23 +73,19 @@ int main() try {
     const Tables tables;
     const std::string fingerprint = calibration_fingerprint();
     require(!fingerprint.empty(), "empty calibration fingerprint");
-    const std::string version = "CRR_CALIBRATION_V1\n";
+    const std::string version = "CRR_CALIBRATION_V2\n";
     const std::string columns = "steps,batch,method\n";
     const std::string header = version + fingerprint + "\n" + columns;
     const std::string rows = "31,3,cpu-rolling\n32,3,gpu-rolling\n33,3,gpu-values256\n";
     const auto current = tables.write("current.csv", header + rows);
-    const std::vector<Option> inputs = {
-        {91, 100, .04, .015, .22, .75, Kind::Put, Style::American},
-        {100, 100, .03, 0, .18, 1.25, Kind::Call, Style::American},
-        {115, 100, -.01, .02, .35, 2.0, Kind::Call, Style::American},
-    };
+    const std::vector<Option> inputs = {calibration_option(0), calibration_option(1), calibration_option(2)};
     auto check = [&](const std::vector<Option>& batch, int n, const std::string& path,
                      const std::string& method, const std::string& reason) {
         check_prices(price_auto(batch, n, path), batch, n, method, reason);
     };
-    check(inputs, 31, current, "cpu-rolling", "calibrated");
+    check(inputs, 31, current, "cpu-rolling", "calibrated-cpu");
     check(inputs, 31, (tables.dir / "missing.csv").string(), "cpu-rolling", "missing-calibration");
-    check(inputs, 31, tables.write("older.csv", version + fingerprint + "-other\n" + columns + rows),
+    check(inputs, 31, tables.write("older.csv", version + "changed-host:" + fingerprint + "\n" + columns + rows),
           "cpu-rolling", "stale-calibration");
     check(inputs, 31, tables.write("version.csv", "broken\n" + fingerprint + "\n" + columns + rows),
           "cpu-rolling", "invalid-calibration");
@@ -108,6 +105,50 @@ int main() try {
         if (which == 2) mixed[1].volatility = 0;
         check(mixed, 32, current, "cpu-rolling", "unsupported-portfolio");
     }
+    // Perturb each part of the measured financial workload separately.
+    for (int which = 0; which < 7; ++which) {
+        auto altered = inputs;
+        auto& o = altered[0];
+        if (which == 0) o.spot += 0.01;
+        if (which == 1) o.strike += 0.01;
+        if (which == 2) o.rate += 0.001;
+        if (which == 3) o.dividend += 0.001;
+        if (which == 4) o.volatility += 0.01;
+        if (which == 5) o.maturity += 0.01;
+        if (which == 6) o.kind = Kind::Call;
+        check(altered, 32, current, "cpu-rolling", "unsupported-portfolio");
+    }
+    check({inputs[1], inputs[0], inputs[2]}, 32, current, "cpu-rolling", "unsupported-portfolio");
+    check(inputs,31,tables.write("v1.csv","CRR_CALIBRATION_V1\n"+fingerprint+"\n"+columns+rows),
+          "cpu-rolling","stale-calibration");
+
+    // The path overload observes replacements on the next call. A context
+    // keeps its snapshot until refresh, including after a deletion.
+    const auto changing = tables.write("changing.csv",header+rows);
+    AutoTrace init;
+    CalibrationContext context(changing,&init);
+    require(init.price_ms == 0 && init.route_ms == 0, "unexpected work in initialization");
+    auto context_check = [&](const std::string& reason) {
+        AutoTrace trace;
+        check_prices(context.price(inputs,31,&trace),inputs,31,"cpu-rolling",reason);
+        require(trace.read_ms == 0 && trace.parse_ms == 0 && trace.identity_ms == 0,
+                "reused CPU decision performed file or identity work");
+    };
+    context_check("calibrated-cpu");
+    tables.write("changing.csv",header+"99,3,cpu-rolling\n");
+    check(inputs,31,changing,"cpu-rolling","unmeasured-shape");
+    context_check("calibrated-cpu");
+    context.refresh();
+    context_check("unmeasured-shape");
+    fs::remove(changing);
+    context.refresh();
+    context_check("missing-calibration");
+    tables.write("changing.csv",header+rows+"invalid\n");
+    context.refresh();
+    context_check("invalid-calibration");
+    tables.write("changing.csv",header+rows);
+    context.refresh();
+    context_check("calibrated-cpu");
     require(price_auto({}, 1, current).result.prices.empty(), "empty batch returned a price");
     check_rejects({}, 0, current);
     auto bad = inputs;

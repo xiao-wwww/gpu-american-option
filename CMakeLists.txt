@@ -4,13 +4,14 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 option(CRR_ENABLE_CUDA "Build both CUDA pricing implementations" OFF)
+find_package(Threads REQUIRED)
 
 add_library(crr src/crr.cpp)
 target_include_directories(crr PUBLIC include)
 add_library(crr_identity src/identity.cpp)
 target_include_directories(crr_identity PUBLIC include)
 add_library(crr_auto src/auto.cpp)
-target_link_libraries(crr_auto PUBLIC crr crr_identity)
+target_link_libraries(crr_auto PUBLIC crr crr_identity Threads::Threads)
 add_executable(crr_bench bench/benchmark.cpp)
 target_link_libraries(crr_bench PRIVATE crr_auto)
 add_executable(crr_convergence tests/convergence.cpp)
@@ -22,6 +23,10 @@ add_test(NAME cpu COMMAND cpu_tests)
 add_executable(auto_tests tests/auto.cpp)
 target_link_libraries(auto_tests PRIVATE crr_auto)
 add_test(NAME auto COMMAND auto_tests)
+add_executable(selector_device_test tests/device_switch.cpp src/auto.cpp)
+target_link_libraries(selector_device_test PRIVATE crr Threads::Threads)
+target_compile_definitions(selector_device_test PRIVATE CRR_ENABLE_CUDA)
+add_test(NAME selector-device-simulation COMMAND selector_device_test)
 
 if(CRR_ENABLE_CUDA)
   enable_language(CUDA)
@@ -45,7 +50,10 @@ endif()
 
 # Invalidate calibration when the priced kernels, CPU reference or build
 # configuration change. Documentation and result commits do not affect it.
-set(engine_inputs src/crr.cpp src/crr_gpu.cu include/crr.hpp include/crr_gpu.hpp src/identity.cpp)
+set(engine_inputs src/crr.cpp src/crr_gpu.cu include/crr.hpp include/crr_gpu.hpp
+    src/identity.cpp include/crr_identity.hpp src/auto.cpp include/crr_auto.hpp
+    include/crr_workload.hpp bench/benchmark.cpp bench/auto_policy.py bench/auto_study.py
+    bench/study.py)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${engine_inputs})
 set(key "${CMAKE_SYSTEM_NAME}|${CMAKE_SYSTEM_PROCESSOR}|${CMAKE_CXX_COMPILER_ID}|${CMAKE_CXX_COMPILER_VERSION}|${CMAKE_CUDA_COMPILER_VERSION}|${CMAKE_CUDA_ARCHITECTURES}|${CMAKE_CXX_FLAGS}|${CMAKE_CUDA_FLAGS}")
 foreach(cfg RELEASE DEBUG RELWITHDEBINFO MINSIZEREL)

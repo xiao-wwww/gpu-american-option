@@ -82,6 +82,35 @@ void compare_trees() {
               << " max_abs_rolling_minus_path_oracle=" << max_path << '\n';
 }
 
+void monotonicity() {
+    // Fix the tree, including probabilities and exercise dates. A change in
+    // spot scales stocks on every path, and a change in strike leaves stocks
+    // unchanged. Payoffs, nonnegative continuation weights and the American
+    // exercise maximum preserve the corresponding weak ordering.
+    for (auto price : {full, rolling}) {
+        for (auto style : {Style::American, Style::European}) {
+            for (auto kind : {Kind::Call, Kind::Put}) {
+                for (auto field : {&Option::spot, &Option::strike}) {
+                    Option o{100, 100, 0.03, 0.06, 0.26, 1.125, kind, style};
+                    const int n = 193;
+                    const bool increasing = (kind == Kind::Call) == (field == &Option::spot);
+                    o.*field = 70.;
+                    double previous = price(o, n);
+                    for (double level : {85., 100., 115., 130.}) {
+                        o.*field = level;
+                        const double next = price(o, n);
+                        const double change = increasing ? next - previous : previous - next;
+                        check(change >= -1e-11, std::string(kind == Kind::Call ? "call" : "put") +
+                              (field == &Option::spot ? " spot" : " strike") + " monotonicity at " +
+                              std::to_string(level));
+                        previous = next;
+                    }
+                }
+            }
+        }
+    }
+}
+
 double black_scholes(const Option& o) {
     auto cdf = [](double z) { return 0.5 * std::erfc(-z / std::sqrt(2.)); };
     const double vol = o.volatility * std::sqrt(o.maturity);
@@ -166,6 +195,7 @@ int main() {
     try {
         std::cout << std::setprecision(15);
         compare_trees();
+        monotonicity();
         convergence();
         boundaries();
         std::cout << "PASS " << checks << " checks\n";

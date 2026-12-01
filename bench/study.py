@@ -118,8 +118,8 @@ def statistics_rows(rows, keys):
     return summary
 
 
-def recommend(rows):
-    """Conservative exact-cell policy: a measured GPU must win every independent round."""
+def nominate_explicit(rows):
+    """Screen explicit methods only. Publication requires independent public-auto measurements."""
     by_method = groups(rows, ["method"])
     times = {m: statistics.median(float(r["e2e_ms"]) for r in by_method[(m,)]) for m in METHODS}
     per_round = groups(rows, ["round", "method"])
@@ -225,7 +225,7 @@ def measure(args):
             # Bisect each observed crossing on the discrete batch grid, including inversions.
             while full:
                 shape_rows = groups([r for r in runner.rows if int(r["steps"]) == n], ["batch"])
-                measured = sorted((int(key[0]), recommend(block)[0] != CPU) for key,block in shape_rows.items())
+                measured = sorted((int(key[0]), nominate_explicit(block)[0] != CPU) for key,block in shape_rows.items())
                 pending = []
                 for (a,left),(b,right) in zip(measured,measured[1:]):
                     interior = [v for v in BATCHES if a<v<b]
@@ -254,17 +254,13 @@ def measure(args):
         status(folder,"full-tree safety","passed","(256,1) measured. Other estimates and decisions in full-tree-plan.csv")
         points = []
         for (n,b),block in groups([r for r in runner.rows if r["method"] in METHODS],["steps","batch"]).items():
-            chosen,times = recommend(block)
+            chosen,times = nominate_explicit(block)
             points.append(dict(steps=int(n),batch=int(b),method=chosen))
         points.sort(key=lambda r:(r["steps"],r["batch"]))
-        with (folder/"calibration.csv").open("w",newline="") as out:
-            out.write("CRR_CALIBRATION_V1\n" + running["fingerprint"] + "\n")
-            writer = csv.DictWriter(out,fieldnames=list(points[0]),lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(points)
+        write_table(folder/"nominees.csv", points)
         running.update(end_utc=now(),power_end=power_state(),last_fused_step=max_fused)
         (folder/"session.json").write_text(json.dumps(running,ensure_ascii=False,indent=2))
-        status(folder,"calibration","passed",f"{len(points)} exact measured cells")
+        status(folder,"nomination","passed",f"{len(points)} explicit cells for independent admission")
     except Exception as e:
         status(folder,"measurement","failed",str(e))
         raise
@@ -289,7 +285,7 @@ def finish(args):
     progress_file = out/"validation-progress.json"
     state = json.loads(progress_file.read_text()) if progress_file.exists() else {}
     identity = [hashlib.sha256(runner.exe.read_bytes()).hexdigest(),
-                hashlib.sha256((out/"calibration.csv").read_bytes()).hexdigest()]
+                hashlib.sha256((out/"nominees.csv").read_bytes()).hexdigest()]
     attempt = state.get("attempt",0)+1
     archive = out/"verification-history"/f"before-{attempt}"
     def preserve(names):
@@ -300,7 +296,7 @@ def finish(args):
                 path.rename(archive/name)
     if state.get("identity") != identity:
         preserve(["validation-context.txt","validation-progress.json","ctest.txt","convergence.csv",
-                  "convergence.log","auto-samples.csv","diagnostics"])
+                  "convergence.log","auto-samples.csv","calibration.csv","admission","diagnostics"])
         state = {"identity":identity}
     state["attempt"] = attempt
     runner.tag = f"auto-{attempt}"
@@ -309,14 +305,14 @@ def finish(args):
         temporary.write_text(json.dumps(state,indent=2))
         temporary.replace(progress_file)
     dependencies = {
-        "ctest": [args.build/f for f in ("cpu_tests","gpu_tests","auto_tests","CTestTestfile.cmake")],
+        "ctest": [args.build/f for f in ("cpu_tests","gpu_tests","auto_tests","selector_device_test","CTestTestfile.cmake")],
         "convergence": [args.build/"crr_convergence"],
-        "auto": [runner.exe,out/"calibration.csv",Path(__file__)],
+        "auto": [runner.exe,out/"samples.csv",Path(__file__),Path("bench/auto_study.py"),Path("bench/auto_policy.py")],
         "diagnostics": [runner.exe,args.build/"gpu_tests",Path("bench/diagnostics.py")]
     }
     products = {
         "ctest": ["ctest.txt"], "convergence": ["convergence.csv","convergence.log"],
-        "auto": ["auto-samples.csv"],
+        "auto": ["auto-samples.csv","calibration.csv","admission/manifest.json"],
         "diagnostics":["diagnostics/timing.csv","diagnostics/timing.md","diagnostics/timing-commands.txt",
                        "diagnostics/sanitizer.txt","diagnostics/profile-archive.csv","diagnostics/limits.md"]
     }
@@ -340,7 +336,7 @@ def finish(args):
     checkpoint()
     with (out/"validation-context.txt").open("a") as f:
         print("attempt",attempt,"UTC",now(),"commit",probe(["git","rev-parse","HEAD"]),file=f)
-        print("binary SHA256",identity[0],"table SHA256",identity[1],file=f)
+        print("binary SHA256",identity[0],"nominees SHA256",identity[1],file=f)
     try:
         if not completed("ctest"):
             preserve(["ctest.txt"])
@@ -360,7 +356,10 @@ def finish(args):
             status(out,"convergence","passed","convergence.csv")
             done("convergence")
         if not completed("auto"):
-            preserve(["auto-samples.csv"])
+            preserve(["auto-samples.csv","calibration.csv","admission"])
+            subprocess.run([sys.executable,"bench/auto_study.py",args.profile,str(args.build),
+                            str(out/"samples.csv"),str(out/"admission")],check=True)
+            shutil.copyfile(out/"admission"/"calibration.csv",out/"calibration.csv")
             verify_auto(args,runner)
             status(out,"auto","passed","auto-samples.csv")
             done("auto")
@@ -384,13 +383,14 @@ def verify_auto(args,runner):
         selected = {(int(r["steps"]),int(r["batch"])):r["method"] for r in csv.DictReader(stream)}
     times = groups(read_table(out/"samples.csv"),["steps","batch"])
     def distance(shape):
-        _,t = recommend(times[tuple(map(str,shape))])
+        _,t = nominate_explicit(times[tuple(map(str,shape))])
         return abs(math.log(t[CPU]/min(t[ROLL],t[FUSED])))
     boundary = min((shape for shape in selected if shape != TARGET),key=distance)
     for n,b in (TARGET,boundary):
         picked = selected[n,b]
         controls = (CPU, FUSED if picked==CPU else picked, "auto")
-        runner.run("auto-validation",n,b,controls,3,2,5,expected=picked)
+        runner.run("auto-validation",n,b,controls,3,2,5,expected=picked,
+                   expected_reason="calibrated-cpu" if picked==CPU else "calibrated")
     runner.run("auto-missing",256,1,("auto",),1,1,2,calibration=out/"missing-table.csv",
                expected=CPU,expected_reason="missing-calibration")
     runner.run("auto-outside",255,3,("auto",),1,1,2,expected=CPU,expected_reason="unmeasured-shape")

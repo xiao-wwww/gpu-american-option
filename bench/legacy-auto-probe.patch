@@ -1,0 +1,114 @@
+diff --git a/bench/benchmark.cpp b/bench/benchmark.cpp
+index 26eaee4..a1eab6e 100644
+--- a/bench/benchmark.cpp
++++ b/bench/benchmark.cpp
+@@ -17,6 +17,7 @@
+ #include <string_view>
+ #include <utility>
+ #include <vector>
++namespace legacy_probe { extern thread_local double ms[5]; }
+ 
+ namespace {
+ int positive(std::string_view text) {
+@@ -118,6 +119,7 @@ int main(int argc, char** argv) try {
+                  "workspace_bytes,device_allocated_bytes,max_abs_error,fused_levels,threads_per_block,"
+                  "active_blocks_per_sm,shared_bytes,shared_limit_bytes,fallback,actual_method,selection_reason";
+     if (probe) std::cout << ",host_event_window_ms,raw_event_window_ms";
++    std::cout << ",read_ms,parse_ms,identity_ms,route_ms,price_ms";
+     std::cout << '\n' << std::setprecision(17);
+     for (int i = -warmups; i < reps; ++i) {
+         const auto start = std::chrono::steady_clock::now();
+@@ -140,6 +142,7 @@ int main(int argc, char** argv) try {
+                       << ',' << run.shared_bytes << ',' << run.shared_limit_bytes << ',' << run.fallback
+                       << ',' << run.actual_method << ',' << run.selection_reason;
+             if (probe) std::cout << ',' << run.host_window_ms << ',' << run.raw_window_ms;
++            for (double value : legacy_probe::ms) std::cout << ',' << value;
+             std::cout << '\n';
+         }
+         if (error > 1e-8) throw std::runtime_error("absolute tolerance exceeded");
+diff --git a/src/auto.cpp b/src/auto.cpp
+index 1ebd94a..fae27df 100644
+--- a/src/auto.cpp
++++ b/src/auto.cpp
+@@ -7,6 +7,31 @@
+ #include <stdexcept>
+ #include <string_view>
+ #include <utility>
++#include <chrono>
++
++// Instrumented parent revision. Timers nest; each interval has one owner.
++namespace legacy_probe {
++using Clock = std::chrono::steady_clock;
++enum Stage { read, parse, identity, route, price };
++thread_local double ms[5]{};
++thread_local int active = -1;
++thread_local Clock::time_point start;
++void change(int next) {
++    const auto t = Clock::now();
++    if (active >= 0) ms[active] += std::chrono::duration<double,std::milli>(t-start).count();
++    active = next;
++    start = t;
++}
++struct Scope {
++    int previous;
++    explicit Scope(Stage stage): previous(active) { change(stage); }
++    ~Scope() { change(previous); }
++};
++struct Input : std::ifstream {
++    explicit Input(const std::string& path) { Scope timed(legacy_probe::read); open(path); }
++    ~Input() { Scope timed(legacy_probe::read); if (is_open()) close(); }
++};
++}
+ 
+ namespace crr {
+ namespace {
+@@ -16,6 +41,7 @@ struct Decision {
+ };
+ 
+ bool line(std::istream& in, std::string& s) {
++    legacy_probe::Scope timed(legacy_probe::read);
+     if (!std::getline(in,s)) return false;
+     if (!s.empty() && s.back() == '\r') s.pop_back();
+     return true;
+@@ -29,12 +55,14 @@ bool positive(std::string_view field, Int& value) {
+ }
+ 
+ Decision lookup(const std::string& path, int n, std::size_t batch) {
+-    std::ifstream input(path);
++    legacy_probe::Scope parsing(legacy_probe::parse);
++    legacy_probe::Input input(path);
+     if (!input) return {"cpu-rolling","missing-calibration"};
+     std::string s, identity;
+     if (!line(input,s) || s != "CRR_CALIBRATION_V1" || !line(input,identity) ||
+         !line(input,s) || s != "steps,batch,method") return {"cpu-rolling","invalid-calibration"};
+-    const std::string current = calibration_fingerprint();
++    std::string current;
++    { legacy_probe::Scope timed(legacy_probe::identity); current = calibration_fingerprint(); }
+     if (identity != current) return {"cpu-rolling","stale-calibration"};
+ 
+     std::map<std::pair<int,std::size_t>, std::string> table;
+@@ -54,6 +82,7 @@ Decision lookup(const std::string& path, int n, std::size_t batch) {
+             return {"cpu-rolling","invalid-calibration"};
+     }
+     if (!input.eof() || table.empty()) return {"cpu-rolling","invalid-calibration"};
++    legacy_probe::Scope routing(legacy_probe::route);
+     const auto hit = table.find({n,batch});
+     if (hit == table.end()) return {"cpu-rolling","unmeasured-shape"};
+     if (hit->second != "cpu-rolling" && current.find("|gpu=none") != std::string::npos)
+@@ -64,6 +93,8 @@ Decision lookup(const std::string& path, int n, std::size_t batch) {
+ 
+ AutoResult price_auto(const std::vector<Option>& options, int steps,
+                       const std::string& calibration_path) {
++    std::fill_n(legacy_probe::ms,5,0.0);
++    legacy_probe::Scope routing(legacy_probe::route);
+     if (steps <= 0) throw std::invalid_argument("steps must be positive");
+     const auto eligible = [](const Option& o) {
+         return o.style == Style::American && o.maturity > 0 && o.volatility > 0;
+@@ -72,6 +103,7 @@ AutoResult price_auto(const std::vector<Option>& options, int steps,
+         ? lookup(calibration_path, steps, options.size())
+         : Decision{"cpu-rolling","unsupported-portfolio"};
+     AutoResult run{{}, choice.method, choice.reason};
++    legacy_probe::Scope pricing(legacy_probe::price);
+ #ifdef CRR_ENABLE_CUDA
+     if (choice.method != "cpu-rolling") {
+         auto method = choice.method == "gpu-rolling" ? GpuMethod::Rolling : GpuMethod::Values256;
