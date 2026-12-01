@@ -121,6 +121,7 @@ def render(folder):
     folder = Path(folder)
     raw=read_table(folder/"samples.csv")
     shape=measured_cells(raw); target=shape[TARGET]; all_target=sum(target.values(),[])
+    admission = folder/"admission"/"manifest.json"
     rounds=read_table(folder/"rounds.csv")
     session=json.loads((folder/"session.json").read_text())
     figures(folder,shape,all_target,rounds)
@@ -253,5 +254,11 @@ def render(folder):
         lines.append("| Sanitizer、第二 GPU 环境与其他限制 | 见实测状态 | [诊断说明](diagnostics/limits.md) |")
     if (folder/"diagnostics/profile-archive.csv").exists():
         lines.append("| 大型报告位置、字节数、校验值与备份状态 | 已登记 | [原始文件清单](diagnostics/profile-archive.csv) |")
+    if admission.exists():
+        release=json.loads(admission.read_text())["release"]
+        lines = [line.replace("独立校准采用更保守的规则", "显式提名采用以下规则")
+                 .replace("才在该精确格点启用最快的合格 GPU 方法", "才将该格点较快的 GPU 方法送入准入实验")
+                 for line in lines]
+        lines += ["",f"V2 校准表已通过完整 auto 与复用 auto 的独立复核。[逐格准入和冻结后的验收](admission/{release}/REPORT.md)"]
     lines += ["","[校准表](calibration.csv) · [测量会话标识](session.json)"]
     (folder/"REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")

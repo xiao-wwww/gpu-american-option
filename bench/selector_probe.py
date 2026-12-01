@@ -24,10 +24,17 @@ def run(version, exe, table, out):
         f"start_utc={now()}\ncommand={clean(' '.join(sys.argv))}\n"
         f"binary_sha256={hashlib.sha256(exe.read_bytes()).hexdigest()}\n"
         f"table_sha256={hashlib.sha256(table.read_bytes()).hexdigest()}\n")
-    cases = [("gpu",256,256,table,"gpu-values256"), ("cpu",256,32,table,"cpu-rolling"),
+    routes = {(int(r["steps"]),int(r["batch"])):r["method"] for r in csv.DictReader(lines[2:])}
+    original_gpu = routes.get((256,256),"cpu-rolling")
+    cases = [("gpu",256,256,table,original_gpu), ("cpu",256,32,table,"cpu-rolling"),
              ("missing",256,64,out/"missing.csv","cpu-rolling"),
              ("stale",256,256,stale,"cpu-rolling"), ("unmeasured",255,3,table,"cpu-rolling"),
              ("edge",256,64,table,None)]
+    if original_gpu == "cpu-rolling":
+        active = [shape for shape,method in routes.items() if method.startswith("gpu-")]
+        if active:
+            n,b = min(active,key=lambda s:s[0]*s[0]*s[1])
+            cases.append(("accepted-gpu",n,b,table,routes[n,b]))
     samples = []
     for round_no in range(1,4):
         for scenario,n,b,path,expected in cases:
@@ -42,7 +49,10 @@ def run(version, exe, table, out):
                     (out/"failure.txt").write_text(proc.stdout+proc.stderr)
                     raise RuntimeError(f"probe failed: {scenario}/{method}")
                 for row in block:
-                    if (expected and row["actual_method"]!=expected) or not 0<=float(row["max_abs_error"])<=1e-8:
+                    reasons = {"missing":"missing-calibration","stale":"stale-calibration","unmeasured":"unmeasured-shape"}
+                    if (expected and row["actual_method"]!=expected or
+                        scenario in reasons and row["selection_reason"]!=reasons[scenario] or
+                        not 0<=float(row["max_abs_error"])<=1e-8):
                         raise ValueError(f"unexpected prices/path {row}")
                     r = dict(scenario=scenario,round=round_no,**row)
                     append_row(out/"samples.csv",r)

@@ -18,20 +18,21 @@ python3 bench/study.py full build-study build-study/run-full
 
 ## 校准表与 auto
 
-校准阶段单独运行 CPU rolling、GPU rolling 和 GPU values256，同一格点使用同轮同批的单线程 CPU 作为性能基线。每个已测的 (N,batch) 只存一个选择。GPU 需要在该格点的每一个独立轮次领先 CPU，且总体中位数比值至少为 1.05。满足条件的实现中选择中位数最低者。触发共享内存回退的融合样本不作为融合候选。无满足条件的 GPU 时选择 CPU。这是有限样本下的保守选择规则，置信不足的区间见报告。
+显式 CPU rolling、GPU rolling 和 GPU values256 的结果用于提名。每个提名还要用实际的 `auto`、`auto-reuse` 和显式 CPU 做独立进程对照。同一精确格点的两条 auto 路径都须在每轮领先，且各自总体中位加速比至少为 1.05，才保留 GPU。随后冻结表，用全新进程复测所有格点。若验收中 GPU 失去优势，保留这次反例、改选 CPU、冻结新表并重测整个矩阵。CPU 控制格分别列出功能结果和相对显式 CPU 的成本。每个版本的提名、冻结和发布文件分开保存。[本轮复测与诊断命令](AUTO.md)
 
 ```bash
 build-study/crr_bench --fingerprint
 build-study/crr_bench auto 1024 1024 2 11 build-study/run-full/calibration.csv
+build-study/crr_bench auto-reuse 1024 1024 2 11 build-study/run-full/calibration.csv
 build-study/crr_bench gpu-rolling 1024 1024 2 11
 build-study/crr_bench gpu-values256 1024 1024 2 11
 ```
 
-表头包含格式版本和实测时的指纹。指纹覆盖 CPU 型号、Linux 内核、GPU 型号/计算能力/SM 数/共享内存和显存容量、CUDA runtime/driver API、可读的 NVML 驱动版本、定价源码哈希、编译器、目标架构与编译配置。运行环境的负载、温度和供电会影响耗时，校准适用的运行条件应与采样记录一起检查。每个格点只针对全批有正期限、正波动率的美式合约，实验输入分布见 [benchmark 约定](BENCHMARK.md)。其他合约仍按其原有金融语义定价。
+V2 指纹覆盖 CPU/内核、GPU UUID 与设备属性、CUDA runtime/driver、可读的驱动版本、编译配置和相关源码。适用域逐份比对确定性基准生成器，包括顺序、现价、执行价、期限、利率、股息率、波动率、看涨/看跌及行权方式。所有字段均须匹配。其余合约走 CPU rolling，并沿用原有数值与输入校验。[负载定义](../include/crr_workload.hpp)
 
-库入口为 `crr::price_auto(options, steps, calibration_path)`。返回价格和资源记录，以及 `actual_method`、`selection_reason`。每次调用在主机计时范围内检查表、环境与格点，首次进程初始化和预热口径与显式方法相同。文件缺失、格式错误、指纹变化、未覆盖的格点和不适合校准组合的输入均走 CPU rolling。显式 GPU 方法仍可直接调用。设备资源不足导致的融合回退报告实际 GPU rolling 和 fallback 标志。样本只支持实测设备、负载和输入范围，未测格点不作插值。
+原库入口 `crr::price_auto(options,steps,path)` 在域内逐次读取当前表。可复用入口为 `crr::CalibrationContext ctx(path)` 和 `ctx.price(options,steps)`。构造或显式 `refresh()` 发布不可变快照。调用只在预备派发 GPU 时检查调用线程的当前设备。缺表、失效或域外均有可观察的 CPU 路径；资源不足触发 GPU 内部回退时返回实际方法和 fallback 标志。[生命周期与并发约定](AUTO.md)
 
-定价实现指纹在构建时按源码和构建选项生成。`crr-v1` 与 `CRR_CALIBRATION_V1` 标识本轮校准约定，修改输入生成、显式计时边界或择优规则时应更新相应版本并重新生成校准表。发布文档、图表和报告不会触发重新校准。供电与热状态单独记录；运行条件发生变化时应在新条件下复测。
+构建会重新计算定价器、选择器、负载定义、benchmark、准入策略和调度源码的哈希。V1 表在 V2 程序上返回 stale-calibration。Markdown 和归档结果未计入指纹。供电与热状态单独记录，运行条件发生变化时应在新条件下复测。
 
 完整测量得到的性能交界描述显式方法。auto 的独立对照另列，包含每次读取校准表和检查指纹的成本，交界处实测胜负也可能反转。复现实验时同时查看 `auto-samples.csv` 与 `samples.csv`。[本机交界复核](../results/repro-20261201/REPORT.md#自动选择复核)
 
